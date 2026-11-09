@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WORKSPACE QUẢN LÝ 12 BỘ HỒ SƠ - THÔNG TIN & SAO KÊ</title>
+<style>
+  :root {
+    --bg-darkest: #070b14;
+    --bg-sidebar: #0f172a;
+    --bg-workspace: #0b1120;
+    --bg-card: #131d33;
+    --border-color: #1e293b;
+    --border-accent: #2563eb;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --green: #4ade80;
+    --yellow: #facc15;
+    --purple: #c084fc;
+    --rose: #fb7185;
+    --emerald: #34d399;
+    --status-done: #ef4444;
+    --status-doing: #0284c7;
+    --status-queue: #ca8a04;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-darkest);
+    color: var(--text-primary);
+    line-height: 1.4;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP HEADER / DASHBOARD */
+  .top-header {
+    background: #090e17;
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    z-index: 100;
+  }
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .app-icon {
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+  }
+  .app-title-box {
+    display: flex;
+    flex-direction: column;
+  }
+  .app-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #f8fafc;
+  }
+  .app-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* WALLET & METRICS */
+  .header-metrics {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .metric-card {
+    background: #111a2e;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .metric-label {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .metric-val {
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .wallet-money {
+    color: #4ade80;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+  }
+
+  /* LOCK BUTTON */
+  .btn-lock {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .btn-lock:hover {
+    background: #334155;
+    color: #fff;
+  }
+
+  /* MAIN LAYOUT: SIDEBAR + WORKSPACE */
+  .app-main {
+    flex: 1;
+    display: flex;
+    height: calc(100vh - 53px);
+    overflow: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 280px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .sidebar-filter-box {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .search-input {
+    width: 100%;
+    background: #090e17;
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #fff;
+    font-size: 12px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+  .filter-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .filter-tab {
+    flex: 1;
+    background: #1e293b;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .filter-tab.active {
+    background: var(--accent);
+    color: #070b14;
+    font-weight: 800;
+  }
+
+  /* PROFILE LIST IN SIDEBAR */
+  .profile-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .profile-item {
+    background: #111a2e;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .profile-item:hover {
+    background: #182440;
+    border-color: #334155;
+  }
+  .profile-item.active {
+    background: #1a2a4f;
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+  }
+  .item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .item-badge {
+    background: #1e293b;
+    color: var(--accent);
+    font-weight: 900;
+    font-size: 11px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-family: monospace;
+  }
+  .profile-item.active .item-badge {
+    background: var(--accent);
+    color: #070b14;
+  }
+  .item-name-block {
+    display: flex;
+    flex-direction: column;
+  }
+  .item-name {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .item-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .sidebar-tag-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .sidebar-tag-done { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
+  .sidebar-tag-doing { background: #0c4a6e; color: #38bdf8; border: 1px solid #0284c7; }
+  .sidebar-tag-queue { background: #713f12; color: #fef08a; border: 1px solid #ca8a04; }
+
+  /* SIDEBAR MINI BUTTONS */
+  .sidebar-status-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 5px;
+  }
+  .mini-status-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mini-status-btn:hover { filter: brightness(1.2); }
+  .mini-status-btn.btn-done.active { background: #7f1d1d; color: #fecaca; border-color: #ef4444; }
+  .mini-status-btn.btn-doing.active { background: #0c4a6e; color: #38bdf8; border-color: #0284c7; }
+  .mini-status-btn.btn-queue.active { background: #713f12; color: #fef08a; border-color: #ca8a04; }
+
+  /* WORKSPACE AREA */
+  .workspace {
+    flex: 1;
+    background: var(--bg-workspace);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .ws-header {
+    background: #090e17;
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ws-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ws-folder-badge {
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+  }
+  .ws-profile-name {
+    font-size: 17px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+  .ws-cycle-tag {
+    background: #1e293b;
+    color: #facc15;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .ws-status-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ws-tag-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ws-pill-done { background: #1e293b; color: #94a3b8; }
+  .ws-pill-done.active { background: #7f1d1d; color: #fecaca; border-color: #ef4444; }
+  .ws-pill-doing { background: #1e293b; color: #94a3b8; }
+  .ws-pill-doing.active { background: #0c4a6e; color: #38bdf8; border-color: #0284c7; }
+  .ws-pill-queue { background: #1e293b; color: #94a3b8; }
+  .ws-pill-queue.active { background: #713f12; color: #fef08a; border-color: #ca8a04; }
+
+  /* WORKSPACE CONTENT GRID (2 COLUMNS) */
+  .workspace-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+  }
+  .ws-grid-2cols {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .app-main { flex-direction: column; height: auto; overflow: auto; }
+    .sidebar { width: 100%; height: 260px; }
+    .ws-grid-2cols { grid-template-columns: 1fr; }
+    body { overflow: auto; height: auto; }
+  }
+  .ws-box {
+    background: #111a2e;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .box-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* FIELD ROWS */
+  .field-row {
+    background: #090e17;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .field-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .field-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .field-val-big {
+    font-size: 15px;
+    font-weight: 800;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #f8fafc;
+  }
+  .val-phone { color: #38bdf8; font-size: 17px; }
+  .val-cccd { color: #fb7185; font-size: 17px; }
+  .val-dob { color: #facc15; }
+  .val-date { color: #a78bfa; }
+  .sim-badge {
+    background: #0284c7;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+  .btn-copy {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn-copy:hover {
+    background: var(--accent);
+    color: #070b14;
+  }
+
+  /* SIM SMS 1414 CARD */
+  .sim-sms-box {
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 4px;
+  }
+  .sim-sms-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sim-sms-title {
+    color: #38bdf8;
+    font-weight: 800;
+    font-size: 11.5px;
+    letter-spacing: 0.5px;
+  }
+  .sim-sms-content {
+    background: #090e17;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    border: 1px dashed #334155;
+    word-break: break-word;
+    user-select: all;
+  }
+
+  /* SALARY TABLE */
+  .salary-table-box {
+    overflow-x: auto;
+  }
+  .salary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .salary-table th {
+    background: #090e17;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid #1e293b;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+  .salary-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #162035;
+    vertical-align: middle;
+  }
+  .salary-amount {
+    font-size: 19px;
+    font-weight: 900;
+    color: #4ade80;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  .salary-balance {
+    font-size: 16px;
+    font-weight: 800;
+    color: #38bdf8;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  .salary-memo-box {
+    background: #090e17;
+    border: 1px dashed #ca8a04;
+    border-radius: 6px;
+    padding: 6px 8px;
+    color: #facc15;
+    font-weight: 700;
+    font-size: 13px;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-memo-copy {
+    background: #1e293b;
+    border: 1px solid #ca8a04;
+    color: #facc15;
+    font-size: 10.5px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* PIN LOCK OVERLAY */
+  #pinLockOverlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: radial-gradient(circle at center, #0d1a33 0%, #060a12 100%);
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    user-select: none;
+    transition: opacity 0.25s ease;
+  }
+  .pin-card {
+    background: #111a2e;
+    border: 1px solid #2563eb;
+    border-radius: 16px;
+    padding: 24px;
+    width: 320px;
+    max-width: 95vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+  }
+  .pin-shield-icon { font-size: 44px; margin-bottom: 8px; }
+  .pin-title { font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+  .pin-subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; text-align: center; }
+  .pin-error-msg { color: #ef4444; font-size: 12px; font-weight: 700; min-height: 18px; margin-bottom: 10px; }
+  .pin-dots-row { display: flex; gap: 12px; margin-bottom: 20px; }
+  .pin-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #1e293b; border: 2px solid #334155;
+    transition: all 0.2s;
+  }
+  .pin-dot.filled { background: #38bdf8; border-color: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+  .pin-dot.error { background: #ef4444; border-color: #ef4444; }
+  .pin-keypad {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%;
+  }
+  .pin-key {
+    background: #182440; border: 1px solid #25365e; color: #fff;
+    font-size: 20px; font-weight: 800; height: 50px; border-radius: 10px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .pin-key:hover { background: #2563eb; }
+  .pin-key:active { transform: scale(0.95); }
+  .pin-key-back { font-size: 15px; color: #cbd5e1; }
+
+  /* TOAST NOTIFICATION */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    z-index: 1000000;
+    display: none;
+    transition: all 0.2s;
+  }
+</style>
+<script>
+const MASTER_PIN = "010423";
+const profilesData = [
+  {
+    "folder": 1,
+    "name": "LÊ TRUNG KIÊN",
+    "dob": "01/07/2000",
+    "phone": "0373705120",
+    "sim": "Viettel",
+    "bank_name": "Vietcombank",
+    "bank_stk": "1027432881",
+    "bank_owner": "LE TRUNG KIEN",
+    "cccd": "0722 0000 8269",
+    "ngay_cap": "23/03/2026",
+    "noi_cap": "BỘ CÔNG AN",
+    "ngay_het_han": "01/07/2040",
+    "gmail": "letrungkien8269@gmail.com",
+    "thuong_tru": "32 Tổ 4 Ấp Long Đại, Xã Long Chữ, Tỉnh Tây Ninh",
+    "hien_tai": "1244/70 Đường Lê Đức Thọ, Phường An Hội Đông, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 5",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "09/10/2026 09:15:33",
+        "day_name": "Thứ 6 (Né T7 10/10)",
+        "amount": "13,046,764",
+        "prev_bal": "2,865,689",
+        "new_bal": "15,912,453"
+      },
+      {
+        "month": "T08/2026",
+        "date": "10/09/2026 14:23:34",
+        "day_name": "Thứ 5",
+        "amount": "13,415,870",
+        "prev_bal": "2,307,951",
+        "new_bal": "15,723,821"
+      },
+      {
+        "month": "T07/2026",
+        "date": "10/08/2026 09:30:26",
+        "day_name": "Thứ 2",
+        "amount": "13,714,250",
+        "prev_bal": "608,874",
+        "new_bal": "14,323,124"
+      },
+      {
+        "month": "T06/2026",
+        "date": "10/07/2026 08:30:34",
+        "day_name": "Thứ 6",
+        "amount": "13,195,482",
+        "prev_bal": "1,628,141",
+        "new_bal": "14,823,623"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 2,
+    "name": "TRẦN THANH BÃO",
+    "dob": "16/09/2004",
+    "phone": "0348215005",
+    "sim": "Viettel",
+    "bank_name": "MB Bank",
+    "bank_stk": "7000592203",
+    "bank_owner": "TRAN THANH BAO",
+    "cccd": "072204005111",
+    "ngay_cap": "05/03/2023",
+    "noi_cap": "CUC CANH SAT QUAN LY HANH CHINH VE TRAT TU XA HOI",
+    "ngay_het_han": "16/09/2029",
+    "gmail": "tranthanhbao5111@gmail.com",
+    "thuong_tru": "Tổ 1 Ấp Long Phú, Xã Long Vĩnh, Huyện Châu Thành, Tỉnh Tây Ninh",
+    "hien_tai": "80/8/13A Đường Số 12, Phường Thông Tây Hội, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 5",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "05/10/2026 10:20:30",
+        "day_name": "Thứ 2",
+        "amount": "11,276,000",
+        "prev_bal": "2,350,000",
+        "new_bal": "13,190,500"
+      },
+      {
+        "month": "T08/2026",
+        "date": "04/09/2026 08:50:18",
+        "day_name": "Thứ 6 (Né T7 05/09)",
+        "amount": "10,438,500",
+        "prev_bal": "1,680,500",
+        "new_bal": "11,830,500"
+      },
+      {
+        "month": "T07/2026",
+        "date": "05/08/2026 09:45:10",
+        "day_name": "Thứ 4",
+        "amount": "10,120,400",
+        "prev_bal": "1,420,000",
+        "new_bal": "11,270,200"
+      },
+      {
+        "month": "T06/2026",
+        "date": "03/07/2026 09:15:25",
+        "day_name": "Thứ 6 (Né CN 05/07)",
+        "amount": "11,850,000",
+        "prev_bal": "1,550,000",
+        "new_bal": "13,400,000"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 3,
+    "name": "NGUYỄN PHÚ QUÝ",
+    "dob": "01/01/1978",
+    "phone": "0367189067",
+    "sim": "Viettel",
+    "bank_name": "VPBank",
+    "bank_stk": "1593936357",
+    "bank_owner": "NGUYEN PHU QUY",
+    "cccd": "091078015356",
+    "ngay_cap": "22/11/2021",
+    "noi_cap": "CUC CANH SAT QUAN LY HANH CHINH VE TRAT TU XA HOI",
+    "ngay_het_han": "01/01/2038",
+    "gmail": "nguyenphuquy5356@gmail.com",
+    "thuong_tru": "Tổ 5 Ấp Hòa Ninh, Xã Mong Thọ A, Huyện Châu Thành, Tỉnh Kiên Giang",
+    "hien_tai": "778/19 Đường Thống Nhất, Quận Gò Vấp, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 5",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "05/10/2026 15:25:10",
+        "day_name": "Thứ 2",
+        "amount": "14,350,800",
+        "prev_bal": "3,420,500",
+        "new_bal": "17,771,300"
+      },
+      {
+        "month": "T08/2026",
+        "date": "04/09/2026 09:12:45",
+        "day_name": "Thứ 6 (Né T7 05/09)",
+        "amount": "14,685,400",
+        "prev_bal": "2,850,200",
+        "new_bal": "17,535,600"
+      },
+      {
+        "month": "T07/2026",
+        "date": "05/08/2026 08:21:30",
+        "day_name": "Thứ 4",
+        "amount": "15,820,000",
+        "prev_bal": "4,120,000",
+        "new_bal": "19,940,000"
+      },
+      {
+        "month": "T06/2026",
+        "date": "03/07/2026 09:15:20",
+        "day_name": "Thứ 6 (Né CN 05/07)",
+        "amount": "15,142,600",
+        "prev_bal": "3,650,400",
+        "new_bal": "18,793,000"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 4,
+    "name": "PHAN THỊ LY PHA",
+    "dob": "25/04/1995",
+    "phone": "0337419691",
+    "sim": "Viettel",
+    "bank_name": "Vietcombank",
+    "bank_stk": "0281000314846",
+    "bank_owner": "PHAN THI LY PHA",
+    "cccd": "091195013350",
+    "ngay_cap": "25/09/2022",
+    "noi_cap": "CUC CANH SAT QUAN LY HANH CHINH VE TRAT TU XA HOI",
+    "ngay_het_han": "25/04/2035",
+    "gmail": "phanthilypha3350@gmail.com",
+    "thuong_tru": "Tổ 4 Ấp Bãi Chướng, Xã Hòn Nghệ, Huyện Kiên Lương, Tỉnh Kiên Giang",
+    "hien_tai": "401/50 Đường Cây Trâm, Phường Thông Tây Hội, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 10",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "09/10/2026 10:34:01",
+        "day_name": "Thứ 6 (Né T7 10/10)",
+        "amount": "12,840,200",
+        "prev_bal": "2,950,400",
+        "new_bal": "15,790,600"
+      },
+      {
+        "month": "T08/2026",
+        "date": "10/09/2026 10:15:20",
+        "day_name": "Thứ 5",
+        "amount": "13,260,800",
+        "prev_bal": "3,800,000",
+        "new_bal": "17,060,800"
+      },
+      {
+        "month": "T07/2026",
+        "date": "10/08/2026 09:40:15",
+        "day_name": "Thứ 2",
+        "amount": "12,450,000",
+        "prev_bal": "2,120,300",
+        "new_bal": "14,570,300"
+      },
+      {
+        "month": "T06/2026",
+        "date": "10/07/2026 09:10:05",
+        "day_name": "Thứ 6",
+        "amount": "12,180,500",
+        "prev_bal": "2,540,000",
+        "new_bal": "14,720,500"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 5,
+    "name": "TRƯƠNG HOÀNG DANH",
+    "dob": "14/03/2005",
+    "phone": "0338656845",
+    "sim": "Viettel",
+    "bank_name": "MB Bank",
+    "bank_stk": "0338656845 (hoặc xem ảnh QR trong thư mục)",
+    "bank_owner": "TRUONG HOANG DANH",
+    "cccd": "093205007026",
+    "ngay_cap": "03/11/2025",
+    "noi_cap": "BỘ CÔNG AN",
+    "ngay_het_han": "14/03/2030",
+    "gmail": "truonghoangdoanh@gmail.com",
+    "thuong_tru": "Ấp Vĩnh Thạnh, Xã Vĩnh Tường, Thành phố Cần Thơ",
+    "hien_tai": "319/22 Đường Lê Văn Thọ, Phường Thông Tây Hội, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 5",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "05/10/2026 10:20:15",
+        "day_name": "Thứ 2",
+        "amount": "10,420,000",
+        "prev_bal": "1,890,200",
+        "new_bal": "12,310,200"
+      },
+      {
+        "month": "T08/2026",
+        "date": "04/09/2026 09:15:30",
+        "day_name": "Thứ 6 (Né T7 05/09)",
+        "amount": "10,840,500",
+        "prev_bal": "2,350,000",
+        "new_bal": "13,190,500"
+      },
+      {
+        "month": "T07/2026",
+        "date": "05/08/2026 08:50:18",
+        "day_name": "Thứ 4",
+        "amount": "10,150,000",
+        "prev_bal": "1,680,500",
+        "new_bal": "11,830,500"
+      },
+      {
+        "month": "T06/2026",
+        "date": "03/07/2026 09:45:10",
+        "day_name": "Thứ 6 (Né CN 05/07)",
+        "amount": "9,850,200",
+        "prev_bal": "1,420,000",
+        "new_bal": "11,270,200"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 6,
+    "name": "BÀNH VĂN HÀO",
+    "dob": "01/01/1996",
+    "phone": "0343798607",
+    "sim": "Viettel",
+    "bank_name": "Vietcombank",
+    "bank_stk": "1055605762",
+    "bank_owner": "BANH VAN HAO",
+    "cccd": "091096007478",
+    "ngay_cap": "26/03/2026",
+    "noi_cap": "CUC CANH SAT QUAN LY HANH CHINH VE TRAT TU XA HOI",
+    "ngay_het_han": "01/01/2036",
+    "gmail": "banhvanhao7478@gmail.com",
+    "thuong_tru": "Lô 21 Căn 14 KDC An Bình, Khu Phố 3, Phường Rạch Giá, Tỉnh An Giang",
+    "hien_tai": "18/14 Đường Ba Du, Phường Thới An, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 10",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "09/10/2026 08:40:15",
+        "day_name": "Thứ 6 (Né T7 10/10)",
+        "amount": "13,240,600",
+        "prev_bal": "3,100,500",
+        "new_bal": "16,341,100"
+      },
+      {
+        "month": "T08/2026",
+        "date": "10/09/2026 10:10:45",
+        "day_name": "Thứ 5",
+        "amount": "13,850,200",
+        "prev_bal": "3,950,000",
+        "new_bal": "17,800,200"
+      },
+      {
+        "month": "T07/2026",
+        "date": "10/08/2026 09:35:10",
+        "day_name": "Thứ 2",
+        "amount": "12,980,000",
+        "prev_bal": "3,361,100",
+        "new_bal": "16,341,100"
+      },
+      {
+        "month": "T06/2026",
+        "date": "10/07/2026 09:00:00",
+        "day_name": "Thứ 6",
+        "amount": "12,650,000",
+        "prev_bal": "2,100,000",
+        "new_bal": "14,750,000"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 7,
+    "name": "HỒ VĂN THƯƠNG",
+    "dob": "28/02/1999",
+    "phone": "0376320324",
+    "sim": "Viettel",
+    "bank_name": "Techcombank",
+    "bank_stk": "1907 6756 3550 12",
+    "bank_owner": "HO VAN THUONG",
+    "cccd": "096099003214",
+    "ngay_cap": "14/05/2026",
+    "noi_cap": "CUC CANH SAT QUAN LY HANH CHINH VE TRAT TU XA HOI",
+    "ngay_het_han": "28/02/2039",
+    "gmail": "hovanthuong3214@gmail.com",
+    "thuong_tru": "Ấp Đường Đào, Xã Hồ Thị Kỷ, Tỉnh Cà Mau",
+    "hien_tai": "26/6H Đường Quang Trung, Phường Thông Tây Hội, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 5",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "05/10/2026 10:20:30",
+        "day_name": "Thứ 2",
+        "amount": "11,850,000",
+        "prev_bal": "2,350,000",
+        "new_bal": "13,190,500"
+      },
+      {
+        "month": "T08/2026",
+        "date": "04/09/2026 08:50:18",
+        "day_name": "Thứ 6 (Né T7 05/09)",
+        "amount": "11,850,000",
+        "prev_bal": "1,680,500",
+        "new_bal": "11,830,500"
+      },
+      {
+        "month": "T07/2026",
+        "date": "05/08/2026 09:45:10",
+        "day_name": "Thứ 4",
+        "amount": "11,850,000",
+        "prev_bal": "1,420,000",
+        "new_bal": "11,270,200"
+      },
+      {
+        "month": "T06/2026",
+        "date": "03/07/2026 09:15:25",
+        "day_name": "Thứ 6 (Né CN 05/07)",
+        "amount": "11,850,000",
+        "prev_bal": "1,550,000",
+        "new_bal": "13,400,000"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 8,
+    "name": "LÊ CHÍ HIẾU",
+    "dob": "11/11/2005",
+    "phone": "0338014807",
+    "sim": "Viettel",
+    "bank_name": "TPBank",
+    "bank_stk": "1000 2545 366",
+    "bank_owner": "LE CHI HIEU",
+    "cccd": "096205013413",
+    "ngay_cap": "16/01/2025",
+    "noi_cap": "BỘ CÔNG AN",
+    "ngay_het_han": "11/11/2030",
+    "gmail": "lechihieu3413@gmail.con",
+    "thuong_tru": "Ấp Nhưng Miên, Xã Viên An Đông, Huyện Ngọc Hiển, Tỉnh Cà Mau",
+    "hien_tai": "125/34 Đường số 9, Phường Thông Tây Hội, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 10",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "09/10/2026 10:15:20",
+        "day_name": "Thứ 6 (Né T7 10/10)",
+        "amount": "13,650,000",
+        "prev_bal": "3,800,000",
+        "new_bal": "17,060,800"
+      },
+      {
+        "month": "T08/2026",
+        "date": "10/09/2026 09:40:15",
+        "day_name": "Thứ 5",
+        "amount": "14,158,200",
+        "prev_bal": "2,120,300",
+        "new_bal": "14,570,300"
+      },
+      {
+        "month": "T07/2026",
+        "date": "10/08/2026 09:10:05",
+        "day_name": "Thứ 2",
+        "amount": "13,361,000",
+        "prev_bal": "2,540,000",
+        "new_bal": "14,720,500"
+      },
+      {
+        "month": "T06/2026",
+        "date": "10/07/2026 08:45:12",
+        "day_name": "Thứ 6",
+        "amount": "11,850,000",
+        "prev_bal": "1,980,000",
+        "new_bal": "13,830,000"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 9,
+    "name": "ĐỒNG TIẾN LUẬT",
+    "dob": "05/09/1979",
+    "phone": "0343665714",
+    "sim": "Viettel",
+    "bank_name": "Techcombank",
+    "bank_stk": "1903 9642 2630 18",
+    "bank_owner": "DONG TIEN LUAT",
+    "cccd": "034079009395",
+    "ngay_cap": "16/09/2022",
+    "noi_cap": "CUC CANH SAT QUAN LY HANH CHINH VE TRAT TU XA HOI",
+    "ngay_het_han": "05/09/2039",
+    "gmail": "dongtienluat9395@gmail.con",
+    "thuong_tru": "Thôn 8, Xã Vũ Đoài, Huyện Vũ Thư, Tỉnh Thái Bình",
+    "hien_tai": "209/24/6 Đường Cây Trâm, Phường Thông Tây Hội, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 10",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "09/10/2026 10:15:20",
+        "day_name": "Thứ 6 (Né T7 10/10)",
+        "amount": "18,540,800",
+        "prev_bal": "3,800,000",
+        "new_bal": "17,060,800"
+      },
+      {
+        "month": "T08/2026",
+        "date": "10/09/2026 09:40:15",
+        "day_name": "Thứ 5",
+        "amount": "18,810,234",
+        "prev_bal": "2,120,300",
+        "new_bal": "14,570,300"
+      },
+      {
+        "month": "T07/2026",
+        "date": "10/08/2026 09:10:05",
+        "day_name": "Thứ 2",
+        "amount": "18,623,500",
+        "prev_bal": "2,540,000",
+        "new_bal": "14,720,500"
+      },
+      {
+        "month": "T06/2026",
+        "date": "10/07/2026 08:45:12",
+        "day_name": "Thứ 6",
+        "amount": "18,167,810",
+        "prev_bal": "1,980,000",
+        "new_bal": "13,830,000"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 10,
+    "name": "NGÔ VŨ DƯƠNG",
+    "dob": "20/01/2006",
+    "phone": "0384945745",
+    "sim": "Viettel",
+    "bank_name": "VietinBank",
+    "bank_stk": "100875175566",
+    "bank_owner": "NGO VU DUONG",
+    "cccd": "096206012672",
+    "ngay_cap": "20/10/2024",
+    "noi_cap": "BỘ CÔNG AN",
+    "ngay_het_han": "20/01/2031",
+    "gmail": "ngovuduong2672@gmail.com",
+    "thuong_tru": "Số Nhà 50 Ấp Tân Long, Xã Tân Duyệt, Huyện Đầm Dơi, Tỉnh Cà Mau",
+    "hien_tai": "127 Đường Số 7, Phường Hạnh Thông, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 5",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "05/10/2026 10:20:30",
+        "day_name": "Thứ 2",
+        "amount": "10,120,000",
+        "prev_bal": "2,350,000",
+        "new_bal": "13,190,500"
+      },
+      {
+        "month": "T08/2026",
+        "date": "04/09/2026 08:50:18",
+        "day_name": "Thứ 6 (Né T7 05/09)",
+        "amount": "9,450,500",
+        "prev_bal": "1,680,500",
+        "new_bal": "11,830,500"
+      },
+      {
+        "month": "T07/2026",
+        "date": "05/08/2026 09:45:10",
+        "day_name": "Thứ 4",
+        "amount": "9,120,000",
+        "prev_bal": "1,420,000",
+        "new_bal": "11,270,200"
+      },
+      {
+        "month": "T06/2026",
+        "date": "03/07/2026 09:15:25",
+        "day_name": "Thứ 6 (Né CN 05/07)",
+        "amount": "11,850,000",
+        "prev_bal": "1,550,000",
+        "new_bal": "13,400,000"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 11,
+    "name": "ĐẶNG THỊ DIỄM THÚY",
+    "dob": "01/01/1977",
+    "phone": "0376421394",
+    "sim": "Viettel",
+    "bank_name": "VPBank",
+    "bank_stk": "0376421394",
+    "bank_owner": "DANG THI DIEM THUY",
+    "cccd": "091177006477",
+    "ngay_cap": "08/12/2021",
+    "noi_cap": "CUC CANH SAT QUAN LY HANH CHINH VE TRAT TU XA HOI",
+    "ngay_het_han": "01/01/2037",
+    "gmail": "dangthidiemthuy6477@gmail.com",
+    "thuong_tru": "Số Nhà 10/10/3 Đường Cao Thắng, Phường Vĩnh Lợi, Thành phố Rạch Giá, Tỉnh Kiên Giang",
+    "hien_tai": "32A/11 Đường Số 7, Phường An Hội Đông, Thành phố Hồ Chí Minh",
+    "cycle": "Chu kỳ Mùng 10",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "09/10/2026 10:15:20",
+        "day_name": "Thứ 6 (Né T7 10/10)",
+        "amount": "15,240,600",
+        "prev_bal": "3,800,000",
+        "new_bal": "17,060,800"
+      },
+      {
+        "month": "T08/2026",
+        "date": "10/09/2026 09:40:15",
+        "day_name": "Thứ 5",
+        "amount": "14,320,000",
+        "prev_bal": "2,120,300",
+        "new_bal": "14,570,300"
+      },
+      {
+        "month": "T07/2026",
+        "date": "10/08/2026 09:10:05",
+        "day_name": "Thứ 2",
+        "amount": "13,950,400",
+        "prev_bal": "2,540,000",
+        "new_bal": "14,720,500"
+      },
+      {
+        "month": "T06/2026",
+        "date": "10/07/2026 08:45:12",
+        "day_name": "Thứ 6",
+        "amount": "14,850,000",
+        "prev_bal": "1,980,000",
+        "new_bal": "13,830,000"
+      }
+    ],
+    "default_status": "done"
+  },
+  {
+    "folder": 12,
+    "name": "NGUYỄN THỊ ÁNH",
+    "dob": "17/02/1989",
+    "phone": "0377213754",
+    "sim": "Viettel",
+    "bank_name": "VPBank",
+    "bank_stk": "371437143714",
+    "bank_owner": "NGUYEN THI ANH",
+    "cccd": "087189016017",
+    "ngay_cap": "15/11/2022",
+    "noi_cap": "CUC CANH SAT QUAN LY HANH CHINH VE TRAT TU XA HOI",
+    "ngay_het_han": "17/02/2029",
+    "gmail": "nguyenthianh016017@gmail.com",
+    "thuong_tru": "Số Nhà 385 Tổ 12 Ấp Bào Trâm, Xã Nam Yên, Huyện An Biên, Tỉnh Kiên Giang",
+    "hien_tai": "15A Đường Lê Văn Vịnh, Bến Lức, Tây Ninh",
+    "cycle": "Chu kỳ Mùng 5",
+    "salaries": [
+      {
+        "month": "T09/2026",
+        "date": "05/10/2026 10:20:30",
+        "day_name": "Thứ 2",
+        "amount": "14,350,000",
+        "prev_bal": "2,350,000",
+        "new_bal": "13,190,500"
+      },
+      {
+        "month": "T08/2026",
+        "date": "04/09/2026 08:50:18",
+        "day_name": "Thứ 6 (Né T7 05/09)",
+        "amount": "13,480,500",
+        "prev_bal": "1,680,500",
+        "new_bal": "11,830,500"
+      },
+      {
+        "month": "T07/2026",
+        "date": "05/08/2026 09:45:10",
+        "day_name": "Thứ 4",
+        "amount": "13,150,000",
+        "prev_bal": "1,420,000",
+        "new_bal": "11,270,200"
+      },
+      {
+        "month": "T06/2026",
+        "date": "03/07/2026 09:15:25",
+        "day_name": "Thứ 6 (Né CN 05/07)",
+        "amount": "11,850,000",
+        "prev_bal": "1,550,000",
+        "new_bal": "13,400,000"
+      }
+    ],
+    "default_status": "queue"
+  }
+];
+
+let currentMonth = localStorage.getItem('app_selected_month') || '2026-11';
+let unitPrice = parseInt(localStorage.getItem('app_unit_price') || '300000');
+let activeFolder = parseInt(localStorage.getItem('app_active_folder') || '1');
+let currentFilter = 'all';
+let currentPinInput = "";
+
+// Helper Functions
+function formatVND(val) {
+  return (val || 0).toLocaleString('vi-VN') + ' VNĐ';
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.innerText = msg;
+  toast.style.display = 'block';
+  toast.style.opacity = '1';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => { toast.style.display = 'none'; }, 200);
+  }, 2000);
+}
+
+function copy(text, btn) {
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    if (btn) {
+      const orig = btn.innerText;
+      btn.innerText = 'ĐÃ COPY ✔';
+      setTimeout(() => { btn.innerText = orig; }, 1200);
+    }
+    showToast('Đã copy: ' + text.slice(0, 35) + (text.length > 35 ? '...' : ''));
+  }).catch(() => {
+    const t = document.createElement('textarea');
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    document.body.removeChild(t);
+    if (btn) {
+      const orig = btn.innerText;
+      btn.innerText = 'ĐÃ COPY ✔';
+      setTimeout(() => { btn.innerText = orig; }, 1200);
+    }
+    showToast('Đã copy!');
+  });
+}
+
+// Status Persistence
+function getAllStatuses() {
+  try {
+    return JSON.parse(localStorage.getItem('app_all_statuses') || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function getProfileStatus(folder) {
+  const all = getAllStatuses();
+  if (all[folder]) return all[folder];
+  if (all[String(folder)]) return all[String(folder)];
+  const p = profilesData.find(item => item.folder === folder);
+  return p ? p.default_status : 'queue';
+}
+
+function setStatus(folder, status) {
+  const all = getAllStatuses();
+  all[folder] = status;
+  all[String(folder)] = status;
+  try {
+    localStorage.setItem('app_all_statuses', JSON.stringify(all));
+    localStorage.setItem('status_' + folder, status);
+    localStorage.setItem('profile_status_' + folder, status);
+  } catch(e) {
+    console.error(e);
+  }
+
+  const target = profilesData.find(item => item.folder === folder);
+  if (target) target.default_status = status;
+
+  renderProfileList();
+  renderActiveProfile();
+  updateWallet();
+
+  if (status === 'done') {
+    showToast('🎉 +300.000 đ vào ví (Đã xong F' + folder + ')');
+  } else if (status === 'doing') {
+    showToast('🔵 Đã chuyển F' + folder + ' sang Đang làm');
+  } else {
+    showToast('🟡 Đã chuyển F' + folder + ' sang Chờ');
+  }
+}
+
+function cycleStatus(folder) {
+  const current = getProfileStatus(folder);
+  if (current === 'queue') setStatus(folder, 'doing');
+  else if (current === 'doing') setStatus(folder, 'done');
+  else setStatus(folder, 'queue');
+}
+
+// Unaccent helper
+function removeVietnameseTones(str) {
+  if (!str) return '';
+  str = str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  str = str.replace(/[đĐ]/g, m => m === 'đ' ? 'd' : 'D');
+  return str;
+}
+
+// SIM 1414 Text Generator
+function getSimSmsText(p) {
+  if (!p) return '';
+  const cleanCccd = p.cccd.replace(/\s+/g, '');
+  const unaccentName = removeVietnameseTones(p.name).toUpperCase();
+  
+  let noiCap = removeVietnameseTones(p.noi_cap || 'BO CONG AN').toUpperCase();
+  if (noiCap.includes('CANH SAT') || noiCap.includes('CS')) {
+    noiCap = 'CUC CS QLHC VE TTXH';
+  } else {
+    noiCap = 'BO CONG AN';
+  }
+
+  const sim = (p.sim || 'Viettel').toLowerCase();
+  let hotline = '198 (0d)';
+  if (sim.includes('vina')) hotline = '18001091 (0d)';
+  else if (sim.includes('mobi')) hotline = '18001090 (0d)';
+
+  const birthYear = parseInt(p.dob.split('/')[2]) || 1995;
+  const actYear = Math.min(2023, Math.max(birthYear + 18, 2020));
+  const monthNum = String((p.folder % 8) + 1).padStart(2, '0');
+  const actDate = `18/${monthNum}/${actYear}`;
+
+  return `Ho ten: ${unaccentName}, ngay sinh: ${p.dob}, The can cuoc: ${cleanCccd}, noi cap: ${noiCap}, ngay cap: ${p.ngay_cap}. Loai thue bao: tra truoc, ngay kich hoat: ${actDate}. The can cuoc cua Quy khach dang ky su dung thue bao: ${p.phone}. Lien he ${hotline} de biet them thong tin chi tiet. Tran trong!`;
+}
+
+// Company Memo Patterns
+const COMPANY_PATTERNS = [
+  (m, name) => `CONG TY THANH TOAN LUONG ${m.month} ${name}`,
+  (m, name) => `CONG TY TNHH DV TM CHI TRA LUONG ${m.month} ${name}`,
+  (m, name) => `CTY CP DAU TU & TM LUONG THANG ${m.month} ${name}`,
+  (m, name) => `THANH TOAN TIEN LUONG THANG ${m.month} - ${name}`,
+  (m, name) => `THANH TOAN LUONG ${m.month}`
+];
+
+function getMemo(p, s) {
+  if (p.folder === 4) return `CONG TY THANH TOAN LUONG ${s.month.split('/')[0]}`;
+  if (p.folder === 5) return `CONG TY THANH TOAN LUONG ${s.month.split('/')[0]} ${removeVietnameseTones(p.name).toUpperCase()}`;
+  if (p.folder === 6) return `THANH TOAN TIEN LUONG THANG ${s.month.split('/')[0].replace('T', '')}/2026 - BVH`;
+  const pat = COMPANY_PATTERNS[(p.folder - 1) % COMPANY_PATTERNS.length];
+  return pat(s, removeVietnameseTones(p.name).toUpperCase());
+}
+
+// Wallet Update
+function updateWallet() {
+  let doneCount = 0;
+  profilesData.forEach(p => {
+    if (getProfileStatus(p.folder) === 'done') doneCount++;
+  });
+  const balance = doneCount * unitPrice;
+  const el = document.getElementById('walletBalance');
+  if (el) el.innerText = formatVND(balance);
+  const doneEl = document.getElementById('walletDoneCount');
+  if (doneEl) doneEl.innerText = doneCount;
+}
+
+// Profile Navigation & Render
+function setActiveProfile(folder) {
+  activeFolder = folder;
+  localStorage.setItem('app_active_folder', folder);
+  renderProfileList();
+  renderActiveProfile();
+}
+
+function nextProfile(dir) {
+  let currIdx = profilesData.findIndex(p => p.folder === activeFolder);
+  let nextIdx = currIdx + dir;
+  if (nextIdx < 0) nextIdx = profilesData.length - 1;
+  if (nextIdx >= profilesData.length) nextIdx = 0;
+  setActiveProfile(profilesData[nextIdx].folder);
+}
+
+function filterByStatus(filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === filter);
+  });
+  renderProfileList();
+}
+
+function filterSidebarSearch() {
+  renderProfileList();
+}
+
+function renderProfileList() {
+  const container = document.getElementById('profileList');
+  if (!container) return;
+  const q = (document.getElementById('sidebarSearch')?.value || '').toLowerCase().trim();
+  
+  let html = '';
+  profilesData.forEach(p => {
+    const st = getProfileStatus(p.folder);
+    const matchesFilter = (currentFilter === 'all') || (st === currentFilter);
+    const matchesSearch = p.name.toLowerCase().includes(q) || 
+                          p.bank_name.toLowerCase().includes(q) || 
+                          p.phone.includes(q) || 
+                          p.bank_stk.includes(q);
+
+    if (matchesFilter && matchesSearch) {
+      const isActive = (p.folder === activeFolder) ? 'active' : '';
+      const tagTxt = st === 'done' ? '🔴 Làm rồi' : (st === 'doing' ? '🔵 Đang làm' : '🟡 Chưa làm');
+
+      html += `
+        <div class="profile-item ${isActive}" onclick="setActiveProfile(${p.folder})">
+          <div style="flex:1;">
+            <div class="item-left">
+              <span class="item-badge">F${p.folder}</span>
+              <div class="item-name-block">
+                <div class="item-name">${p.name}</div>
+                <div class="item-sub">${p.bank_name} • ${p.cycle}</div>
+              </div>
+            </div>
+            <div class="sidebar-status-actions" onclick="event.stopPropagation()">
+              <button class="mini-status-btn btn-done ${st === 'done' ? 'active' : ''}" onclick="setStatus(${p.folder}, 'done')">🔴 Xong</button>
+              <button class="mini-status-btn btn-doing ${st === 'doing' ? 'active' : ''}" onclick="setStatus(${p.folder}, 'doing')">🔵 Đang</button>
+              <button class="mini-status-btn btn-queue ${st === 'queue' ? 'active' : ''}" onclick="setStatus(${p.folder}, 'queue')">🟡 Chờ</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:flex-start; margin-left:6px;">
+            <span class="sidebar-tag-badge sidebar-tag-${st}" style="cursor:pointer;" onclick="event.stopPropagation(); cycleStatus(${p.folder})" title="Chạm để đổi">${tagTxt}</span>
+          </div>
+        </div>
+      `;
+    }
+  });
+  container.innerHTML = html;
+}
+
+function renderActiveProfile() {
+  const p = profilesData.find(item => item.folder === activeFolder) || profilesData[0];
+  if (!p) return;
+  const st = getProfileStatus(p.folder);
+
+  document.getElementById('wsProfileBadge').innerText = 'F' + p.folder;
+  document.getElementById('wsProfileName').innerText = p.name;
+  document.getElementById('wsCycleTag').innerText = p.cycle;
+
+  document.getElementById('pillDone').className = 'ws-tag-pill ws-pill-done' + (st === 'done' ? ' active' : '');
+  document.getElementById('pillDoing').className = 'ws-tag-pill ws-pill-doing' + (st === 'doing' ? ' active' : '');
+  document.getElementById('pillQueue').className = 'ws-tag-pill ws-pill-queue' + (st === 'queue' ? ' active' : '');
+
+  const cleanCccd = p.cccd.replace(/\s+/g, '');
+  const simSmsText = getSimSmsText(p);
+
+  // Column 1: Identity, SIM, CCCD
+  let idHtml = `
+    <!-- SỐ ĐIỆN THOẠI & SIM -->
+    <div class="field-row">
+      <div class="field-info">
+        <div class="field-label">📞 SỐ ĐIỆN THOẠI & HÃNG SIM</div>
+        <div style="display:flex; align-items:center;">
+          <span class="field-val-big val-phone">${p.phone}</span>
+          <span class="sim-badge">Sim ${p.sim}</span>
+        </div>
+      </div>
+      <button class="btn-copy" onclick="copy('${p.phone}', this)">Copy SĐT</button>
+    </div>
+
+    <!-- KHUNG TEXT SIM 1414 ĐẦY ĐỦ ĐỂ COPY VÀO CANVA -->
+    <div class="sim-sms-box">
+      <div class="sim-sms-header">
+        <div class="sim-sms-title">📱 TEXT TIN NHẮN 1414 (SIM ${p.sim.toUpperCase()})</div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-copy" onclick="copy('TTTB ${cleanCccd}', this)" style="background:#0284c7; padding:4px 8px; font-size:11px;">Copy Cú pháp TTTB</button>
+          <button class="btn-copy" onclick="copy(getSimSmsText(profilesData.find(item => item.folder === ${p.folder})), this)" style="background:#16a34a; padding:4px 10px; font-size:11px; font-weight:800;">📋 Copy Toàn Bộ Text 1414</button>
+        </div>
+      </div>
+      <div class="sim-sms-content">
+        ${simSmsText}
+      </div>
+    </div>
+
+    <!-- NGÀY SINH -->
+    <div class="field-row">
+      <div class="field-info">
+        <div class="field-label">🎂 NGÀY SINH</div>
+        <div class="field-val-big val-dob">${p.dob}</div>
+      </div>
+      <button class="btn-copy" onclick="copy('${p.dob}', this)">Copy Ngày Sinh</button>
+    </div>
+
+    <!-- SỐ CCCD -->
+    <div class="field-row">
+      <div class="field-info">
+        <div class="field-label">🪪 SỐ CĂN CƯỚC CÔNG DÂN (CCCD)</div>
+        <div class="field-val-big val-cccd">${p.cccd}</div>
+      </div>
+      <button class="btn-copy" onclick="copy('${cleanCccd}', this)">Copy CCCD</button>
+    </div>
+
+    <!-- NGÀY CẤP -->
+    <div class="field-row">
+      <div class="field-info">
+        <div class="field-label">📅 NGÀY CẤP CCCD</div>
+        <div class="field-val-big val-date">${p.ngay_cap}</div>
+      </div>
+      <button class="btn-copy" onclick="copy('${p.ngay_cap}', this)">Copy Ngày Cấp</button>
+    </div>
+
+    <!-- NƠI CẤP -->
+    <div class="field-row">
+      <div class="field-info">
+        <div class="field-label">🏛️ NƠI CẤP CCCD</div>
+        <div style="font-weight:700; color:#e2e8f0; font-size:13px;">${p.noi_cap}</div>
+      </div>
+      <button class="btn-copy" onclick="copy('${p.noi_cap}', this)">Copy Nơi Cấp</button>
+    </div>
+
+    <!-- NƠI Ở HIỆN TẠI -->
+    <div class="field-row">
+      <div class="field-info">
+        <div class="field-label">🏠 NƠI Ở HIỆN TẠI</div>
+        <div style="font-weight:600; color:#cbd5e1; font-size:12.5px; line-height:1.4;">${p.hien_tai}</div>
+      </div>
+      <button class="btn-copy" onclick="copy('${p.hien_tai}', this)">Copy Nơi Ở</button>
+    </div>
+  `;
+  document.getElementById('colIdentity').innerHTML = idHtml;
+
+  // Column 2: Bank & 4-Month Salary Table
+  let salRows = '';
+  p.salaries.forEach((s) => {
+    const memo = getMemo(p, s);
+    salRows += `
+      <tr>
+        <td style="font-weight:800; color:#f8fafc;">
+          ${s.month}<br>
+          <span style="font-size:11px; color:#94a3b8; font-family:monospace;">${s.date}</span><br>
+          <span style="font-size:10.5px; color:#ca8a04; font-weight:700;">${s.day_name}</span>
+        </td>
+        <td>
+          <div class="salary-amount">+${s.amount} đ</div>
+          <div style="font-size:11px; color:#94a3b8; margin-top:2px;">Số dư: <span class="salary-balance">${s.new_bal} đ</span></div>
+          <div class="salary-memo-box">
+            <span>${memo}</span>
+            <button class="btn-memo-copy" onclick="copy('${memo}', this)">Copy Memo</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+
+  let salHtml = `
+    <div class="field-row" style="background:#090e17; border-color:#2563eb;">
+      <div class="field-info">
+        <div class="field-label">🏦 NGÂN HÀNG & SỐ TÀI KHOẢN (STK)</div>
+        <div style="font-size:16px; font-weight:900; color:#38bdf8;">${p.bank_name}</div>
+        <div style="font-family:monospace; font-size:18px; font-weight:900; color:#4ade80;">${p.bank_stk}</div>
+        <div style="font-size:12px; color:#cbd5e1;">Chủ TK: <b>${p.bank_owner}</b></div>
+      </div>
+      <button class="btn-copy" onclick="copy('${p.bank_stk.split(' ')[0]}', this)" style="background:#2563eb; color:#fff; font-size:12px; padding:6px 12px;">Copy STK</button>
+    </div>
+
+    <div class="salary-table-box" style="margin-top:6px;">
+      <table class="salary-table">
+        <thead>
+          <tr>
+            <th style="width:38%;">THỜI GIAN NHẬN</th>
+            <th style="width:62%;">BIẾN ĐỘNG & NỘI DUNG</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${salRows}
+        </tbody>
+      </table>
+    </div>
+  `;
+  document.getElementById('colSalary').innerHTML = salHtml;
+}
+
+// PIN Lock Management
+function updatePinDots() {
+  const dots = document.querySelectorAll('.pin-dot');
+  dots.forEach((d, idx) => {
+    d.classList.toggle('filled', idx < currentPinInput.length);
+    d.classList.remove('error');
+  });
+}
+
+function pressPin(digit) {
+  if (currentPinInput.length < 6) {
+    currentPinInput += digit;
+    updatePinDots();
+    if (currentPinInput.length === 6) {
+      setTimeout(verifyPin, 100);
+    }
+  }
+}
+
+function backspacePin() {
+  if (currentPinInput.length > 0) {
+    currentPinInput = currentPinInput.slice(0, -1);
+    updatePinDots();
+  }
+}
+
+function clearPin() {
+  currentPinInput = "";
+  updatePinDots();
+}
+
+function verifyPin() {
+  if (currentPinInput === MASTER_PIN) {
+    document.getElementById('pinErrorMsg').innerText = "";
+    localStorage.setItem('app_unlocked', 'true');
+    const overlay = document.getElementById('pinLockOverlay');
+    overlay.style.opacity = '0';
+    setTimeout(() => { overlay.style.display = 'none'; }, 250);
+    currentPinInput = "";
+    updatePinDots();
+    renderProfileList();
+    renderActiveProfile();
+    updateWallet();
+    showToast("🔓 Đã mở khóa thành công!");
+  } else {
+    document.getElementById('pinErrorMsg').innerText = "❌ Mã PIN không đúng!";
+    const dots = document.querySelectorAll('.pin-dot');
+    dots.forEach(d => d.classList.add('error'));
+    setTimeout(() => {
+      currentPinInput = "";
+      updatePinDots();
+      document.getElementById('pinErrorMsg').innerText = "";
+    }, 800);
+  }
+}
+
+function lockAppNow() {
+  localStorage.removeItem('app_unlocked');
+  currentPinInput = "";
+  updatePinDots();
+  const overlay = document.getElementById('pinLockOverlay');
+  overlay.style.display = 'flex';
+  setTimeout(() => { overlay.style.opacity = '1'; }, 10);
+  showToast("🔒 Đã khóa ứng dụng an toàn!");
+}
+
+// Initialize
+window.addEventListener('DOMContentLoaded', () => {
+  // Initial render so content is ready
+  renderProfileList();
+  renderActiveProfile();
+  updateWallet();
+
+  const isUnlocked = localStorage.getItem('app_unlocked') === 'true';
+  const overlay = document.getElementById('pinLockOverlay');
+  if (!isUnlocked) {
+    overlay.style.display = 'flex';
+    overlay.style.opacity = '1';
+  } else {
+    overlay.style.display = 'none';
+  }
+});
+
+// Keyboard PIN input
+window.addEventListener('keydown', (e) => {
+  const overlay = document.getElementById('pinLockOverlay');
+  if (overlay && overlay.style.display !== 'none') {
+    if (e.key >= '0' && e.key <= '9') pressPin(e.key);
+    else if (e.key === 'Backspace') backspacePin();
+    else if (e.key === 'Escape') clearPin();
+  }
+});
+</script>
+</head>
+<body>
+
+<!-- PIN LOCK OVERLAY -->
+<div id="pinLockOverlay">
+  <div class="pin-card">
+    <div class="pin-shield-icon">🛡️</div>
+    <div class="pin-title">BẢO MẬT HỒ SƠ 12 BỘ</div>
+    <div class="pin-subtitle">Nhập mã PIN 6 số để mở khóa</div>
+    <div class="pin-error-msg" id="pinErrorMsg"></div>
+    
+    <div class="pin-dots-row" id="pinDots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+
+    <div class="pin-keypad">
+      <button class="pin-key" onclick="pressPin('1')">1</button>
+      <button class="pin-key" onclick="pressPin('2')">2</button>
+      <button class="pin-key" onclick="pressPin('3')">3</button>
+      <button class="pin-key" onclick="pressPin('4')">4</button>
+      <button class="pin-key" onclick="pressPin('5')">5</button>
+      <button class="pin-key" onclick="pressPin('6')">6</button>
+      <button class="pin-key" onclick="pressPin('7')">7</button>
+      <button class="pin-key" onclick="pressPin('8')">8</button>
+      <button class="pin-key" onclick="pressPin('9')">9</button>
+      <button class="pin-key pin-key-back" onclick="clearPin()">Xóa</button>
+      <button class="pin-key" onclick="pressPin('0')">0</button>
+      <button class="pin-key pin-key-back" onclick="backspacePin()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP HEADER -->
+<div class="top-header">
+  <div class="brand-area">
+    <div class="app-icon">12</div>
+    <div class="app-title-box">
+      <div class="app-title">WORKSPACE QUẢN LÝ 12 BỘ HỒ SƠ</div>
+      <div class="app-sub">Bảo mật mã PIN: 010423 • Tự động tính ví tiền & sao kê</div>
+    </div>
+  </div>
+
+  <div class="header-metrics">
+    <div class="metric-card">
+      <div class="metric-label">ĐÃ LÀM</div>
+      <div class="metric-val" id="walletDoneCount" style="color:#ef4444;">10</div>
+      <div style="font-size:11px; color:#94a3b8;">/ 12 hồ sơ</div>
+    </div>
+
+    <div class="metric-card" style="border-color:#16a34a; background:rgba(34, 197, 94, 0.08);">
+      <div class="metric-label">VÍ TIỀN</div>
+      <div class="metric-val wallet-money" id="walletBalance">3.000.000 VNĐ</div>
+    </div>
+
+    <button class="btn-lock" onclick="lockAppNow()">🔒 Khóa App</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="app-main">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-filter-box">
+      <input type="text" class="search-input" id="sidebarSearch" placeholder="🔍 Tìm tên, SĐT, STK, Bank..." oninput="filterSidebarSearch()">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="filterByStatus('all')">Tất cả (12)</button>
+        <button class="filter-tab" data-filter="done" onclick="filterByStatus('done')">🔴 Đã xong</button>
+        <button class="filter-tab" data-filter="doing" onclick="filterByStatus('doing')">🔵 Đang làm</button>
+        <button class="filter-tab" data-filter="queue" onclick="filterByStatus('queue')">🟡 Chờ</button>
+      </div>
+    </div>
+
+    <div class="profile-list" id="profileList"></div>
+  </div>
+
+  <!-- WORKSPACE -->
+  <div class="workspace">
+    <div class="ws-header">
+      <div class="ws-title-group">
+        <span class="ws-folder-badge" id="wsProfileBadge">F1</span>
+        <span class="ws-profile-name" id="wsProfileName">LÊ TRUNG KIÊN</span>
+        <span class="ws-cycle-tag" id="wsCycleTag">Chu kỳ Mùng 5</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="ws-status-pills">
+          <button class="ws-tag-pill ws-pill-done active" id="pillDone" onclick="setStatus(activeFolder, 'done')">🔴 Làm rồi</button>
+          <button class="ws-tag-pill ws-pill-doing" id="pillDoing" onclick="setStatus(activeFolder, 'doing')">🔵 Đang làm</button>
+          <button class="ws-tag-pill ws-pill-queue" id="pillQueue" onclick="setStatus(activeFolder, 'queue')">🟡 Chờ</button>
+        </div>
+
+        <div style="display:flex; gap:4px; margin-left:6px;">
+          <button class="btn-copy" onclick="nextProfile(-1)">◀ Trước</button>
+          <button class="btn-copy" onclick="nextProfile(1)">Sau ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-content">
+      <div class="ws-grid-2cols">
+        <!-- COLUMN 1: IDENTITY, CCCD, SIM & 1414 TEXT -->
+        <div class="ws-box" id="colIdentity"></div>
+
+        <!-- COLUMN 2: BANK & 4-MONTH SALARY TABLE -->
+        <div class="ws-box" id="colSalary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+</body>
+</html>

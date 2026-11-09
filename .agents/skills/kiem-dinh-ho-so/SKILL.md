@@ -14,12 +14,12 @@ Tài liệu hướng dẫn quy chuẩn và quy trình thẩm định hồ sơ t�
 
 ### 🔴 NGUYÊN TẮC 1: TUYỆT ĐỐI NÉ THỨ 7 VÀ CHỦ NHẬT (100% WEEKDAYS ONLY)
 * **Quy định**: Mọi giao dịch nhận lương, chi trả thu nhập của doanh nghiệp bắt buộc phải diễn ra vào **ngày làm việc hành chính (từ Thứ Hai đến Thứ Sáu)**.
-* **Quy tắc dịch chuyển ngày linh hoạt (Lùi hoặc Tiến tùy mức lương & chính sách)**:
-  * Khi ngày chốt lương rơi vào cuối tuần, **tùy thuộc vào mức lương và quy chế công ty có thể linh hoạt LÙI về Thứ Sáu hoặc TĂNG/TIẾN lên Thứ Hai kế tiếp**:
-    * **Lựa chọn 1 (Chi trả sớm trước cuối tuần)**: Lùi về **Thứ Sáu** ngay trước đó (ví dụ: ngày 05/09 Thứ Bảy ➔ lùi về Thứ Sáu ngày `04/09/2026`).
-    * **Lựa chọn 2 (Chi trả sau khi duyệt công đầu tuần)**: Tiến lên **Thứ Hai** ngay sau đó (ví dụ: ngày 10/05 Chủ Nhật ➔ tiến lên Thứ Hai ngày `11/05/2026`).
-  * ⚠️ **Điều kiện tiên quyết**: Dù lùi hay tiến, ngày giao dịch cuối cùng **BẮT BUỘC PHẢI LÀ NGÀY HÀNH CHÍNH (THỨ 2 ĐẾN THỨ 6)**, TUYỆT ĐỐI KHÔNG BAO GIỜ ĐƯỢC ĐỂ DÍNH THỨ 7 HOẶC CHỦ NHẬT!
-* **Biến động mức lương**: Mức lương các tháng linh hoạt tăng hoặc giảm tùy theo hồ sơ (tăng ca, thưởng KPI, hoa hồng doanh số hoặc ngày công thực tế) để tạo sự tự nhiên và uy tín nhất.
+* **Quy tắc lên / xuống ngày linh hoạt (ĐÂU NHẤT THIẾT PHẢI TRẢ SỚM)**:
+  * Khi ngày chốt lương định kỳ rơi vào cuối tuần (Thứ Bảy hoặc Chủ Nhật), **hoàn toàn có thể linh hoạt LÙI XUỐNG hoặc TIẾN LÊN**, không hề bắt buộc lúc nào cũng phải trả sớm:
+    * 🔻 **Lùi xuống (Trả trước ngày nghỉ)**: Chi trả vào **Thứ Sáu** ngay trước đó (ví dụ: ngày chốt là 05/09 Thứ Bảy ➔ lùi về Thứ Sáu ngày `04/09/2026`).
+    * 🔺 **Tiến lên (Trả sau ngày nghỉ)**: Chi trả vào **Thứ Hai** hoặc **Thứ Ba** ngay sau cuối tuần khi kế toán đi làm lại và duyệt công (ví dụ: ngày chốt là 10/05 Chủ Nhật ➔ tiến lên Thứ Hai ngày `11/05/2026` hoặc Thứ Ba ngày `12/05/2026`).
+  * ⚠️ **Điều kiện cốt lõi duy nhất**: Dù chọn lên hay xuống, ngày hiển thị trên giao dịch sao kê **BẮT BUỘC PHẢI LÀ NGÀY HÀNH CHÍNH (THỨ 2 ĐẾN THỨ 6)**, TUYỆT ĐỐI KHÔNG BAO GIỜ ĐƯỢC ĐỂ DÍNH THỨ 7 HOẶC CHỦ NHẬT!
+* **Biến động mức lương**: Mức lương các tháng linh hoạt lên hoặc xuống tùy theo hồ sơ (tính theo ngày công, phụ cấp, tăng ca, thưởng KPI hoặc trừ nghỉ phép) để tạo sự tự nhiên và uy tín nhất.
 
 ---
 

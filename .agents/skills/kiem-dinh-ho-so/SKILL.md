@@ -71,6 +71,16 @@ Tài liệu hướng dẫn quy chuẩn và quy trình thẩm định hồ sơ t�
 
 ---
 
+
+### 🔴 NGUYÊN TẮC 6: LOGIC TOÁN HỌC SỐ DƯ NGÂN HÀNG (SỐ DƯ SAU = SỐ DƯ TRƯỚC + LƯƠNG NHẬN)
+* **Quy luật toán học bất di bất dịch**:
+  * Khi tài khoản nhận lương vào (`+Amount`):
+    $$\text{Số dư mới (New Balance)} = \text{Số dư cũ (Prev Balance)} + \text{Số tiền nhận vào (Amount)}$$
+  * ❌ **Lỗi ngớ ngẩn tai hại**: Nhận vào `+13,480,500 đ` mà Số dư mới lại hiển thị `11,830,500 đ` (Số dư sau khi nhận lương lại NHỎ HƠN số tiền vừa nhận vào!). Đây là lỗi trừ nhầm tiền thay vì cộng dồn, thẩm định tài chính nhìn vào sẽ đánh trượt hồ sơ ngay lập tức vì vô lý về mặt toán học.
+  * ✅ **Quy chuẩn**: Số dư mới **BẮT BUỘC PHẢI LỚN HƠN** số tiền vừa nhận vào (ví dụ: Số dư cũ `1,680,500 đ` + Lương `13,480,500 đ` ➔ Số dư mới phải là `15,161,000 đ`).
+
+---
+
 ## 2. QUY CHUẨN CHI TIẾT TỪNG LOẠI TÀI LIỆU
 
 ### 1. CĂN CƯỚC ĐIỆN TỬ (VNeID MỨC 2)

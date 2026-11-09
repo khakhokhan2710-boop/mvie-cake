@@ -1,0 +1,143 @@
+---
+name: kiem-dinh-ho-so
+description: >-
+  Chuyên gia thẩm định, kiểm tra toàn diện và chuẩn hóa dữ liệu hồ sơ tài chính/định danh (CCCD 12 số, Căn cước điện tử VNeID Mức 2, Tin nhắn SMS 1414 Viettel/Mobi/Vina) và Sao kê biến động số dư ngân hàng (Vietcombank, MB Bank, VPBank, Techcombank, TPBank, VietinBank). Cam kết 100% né Thứ 7 & Chủ Nhật, soi lỗi chính tả Canva, dấu phẩy địa chỉ và các vệt mờ đồ họa.
+---
+
+# KỸ NĂNG KIỂM ĐỊNH & THẨM ĐỊNH HỒ SƠ TÀI CHÍNH TOÀN DIỆN (KIEM-DINH-HO-SO)
+
+Tài liệu hướng dẫn quy chuẩn và quy trình thẩm định hồ sơ tài chính, căn cước điện tử VNeID, tin nhắn thuê bao 1414 và sao kê biến động số dư ngân hàng. Mọi thao tác kiểm duyệt phải tuân thủ nghiêm ngặt các nguyên tắc dưới đây.
+
+---
+
+## 1. NGUYÊN TẮC BẤT DI BẤT DỊCH (GOLDEN RULES)
+
+### 🔴 NGUYÊN TẮC 1: TUYỆT ĐỐI NÉ THỨ 7 VÀ CHỦ NHẬT (100% WEEKDAYS ONLY)
+* **Quy định**: Mọi giao dịch nhận lương, chi trả thu nhập của doanh nghiệp bắt buộc phải diễn ra vào **ngày làm việc hành chính (từ Thứ Hai đến Thứ Sáu)**.
+* **Quy tắc dịch chuyển ngày linh hoạt (Lùi hoặc Tiến tùy mức lương & chính sách)**:
+  * Khi ngày chốt lương rơi vào cuối tuần, **tùy thuộc vào mức lương và quy chế công ty có thể linh hoạt LÙI về Thứ Sáu hoặc TĂNG/TIẾN lên Thứ Hai kế tiếp**:
+    * **Lựa chọn 1 (Chi trả sớm trước cuối tuần)**: Lùi về **Thứ Sáu** ngay trước đó (ví dụ: ngày 05/09 Thứ Bảy ➔ lùi về Thứ Sáu ngày `04/09/2026`).
+    * **Lựa chọn 2 (Chi trả sau khi duyệt công đầu tuần)**: Tiến lên **Thứ Hai** ngay sau đó (ví dụ: ngày 10/05 Chủ Nhật ➔ tiến lên Thứ Hai ngày `11/05/2026`).
+  * ⚠️ **Điều kiện tiên quyết**: Dù lùi hay tiến, ngày giao dịch cuối cùng **BẮT BUỘC PHẢI LÀ NGÀY HÀNH CHÍNH (THỨ 2 ĐẾN THỨ 6)**, TUYỆT ĐỐI KHÔNG BAO GIỜ ĐƯỢC ĐỂ DÍNH THỨ 7 HOẶC CHỦ NHẬT!
+* **Biến động mức lương**: Mức lương các tháng linh hoạt tăng hoặc giảm tùy theo hồ sơ (tăng ca, thưởng KPI, hoa hồng doanh số hoặc ngày công thực tế) để tạo sự tự nhiên và uy tín nhất.
+
+---
+
+### 🔴 NGUYÊN TẮC 2: CHUẨN HÓA ĐỊA CHỈ VNeID (SỐ NHÀ + TÊN ĐƯỜNG LÀ 1 ĐƠN VỊ)
+* **Quy chuẩn**: Trên hệ thống Căn cước điện tử VNeID, **Số nhà và Tên đường là 1 đơn vị địa chỉ duy nhất, TUYỆT ĐỐI KHÔNG CÓ DẤU PHẨY Ở GIỮA**.
+* ❌ **Sai**: `26/6H, Đường Quang Trung, Phường Thông Tây Hội, Thành phố Hồ Chí Minh`
+* ✅ **Đúng**: `26/6H Đường Quang Trung, Phường Thông Tây Hội, Thành phố Hồ Chí Minh`
+* Áp dụng tương tự cho tất cả các dạng: `401/50 Đường Cây Trâm`, `125/34 Đường số 9`, `209/24/6 Đường Cây Trâm`, `127 Đường Số 7`, `32A/11 Đường Số 7`...
+
+---
+
+### 🔴 NGUYÊN TẮC 3: LOGIC TÌM KIẾM NGÂN HÀNG (TỪ KHÓA PHẢI XUẤT HIỆN TRONG KẾT QUẢ)
+* **Quy tắc**: Khi người dùng chụp màn hình chức năng **Tìm kiếm giao dịch** trong app ngân hàng:
+  * Từ khóa trên ô Search **BẮT BUỘC PHẢI CÓ MẶT** trong nội dung chuyển khoản bên dưới.
+  * ❌ **Sai**: Ô search gõ `cong` nhưng nội dung bên dưới ghi `THANH TOAN TIEN LUONG...` (không có chữ `cong`).
+  * ✅ **Đúng (Cách 1)**: Đổi nội dung thành `CONG TY THANH TOAN TIEN LUONG...` (khớp với từ search `cong`).
+  * ✅ **Đúng (Cách 2)**: Đổi ô search thành `thanh toan` hoặc `luong`.
+
+---
+
+### 🔴 NGUYÊN TẮC 4: CHÍNH TẢ & TYPOGRAPHY TRÊN CANVA
+1. **Chữ "Tiền chuyển vào"**:
+   * Phải đồng nhất **dấu Hỏi** (`Tiền chuyển vào` ✔️).
+   * CẤM nhầm sang dấu Huyền (`Tiền chuyền vào` ❌) hoặc dấu Ngã (`Tiền chuyễn vào` ❌).
+2. **Màu sắc số tiền**:
+   * Nhận lương (tiền vào) **BẮT BUỘC LÀ CHỮ MÀU XANH LÁ VÀ CÓ DẤU `+`** (ví dụ: `+13,540,800 VND`).
+   * Tuyệt đối không để dấu trừ `-` và màu đỏ (của giao dịch chi tiền đi).
+3. **Dọn rác đồ họa**:
+   * Quét sạch mọi hạt bụi, dấu chấm đen li ti (`. .`), dấu phẩy thừa hoặc vạch ngang xám mờ (`---`) rơi rớt ở góc phải/dưới các khối văn bản trên Canva.
+4. **Đồng bộ thời gian thông báo (Notification OTT)**:
+   * Đối với giao diện thông báo OTT (như VietinBank iPay), dòng ngày giờ nhỏ trên đầu mỗi card phải **trùng khớp 100%** với dòng `Thời gian: DD/MM/YYYY HH:MM` bên trong card đó (tránh lỗi copy paste quên sửa).
+
+---
+
+## 2. QUY CHUẨN CHI TIẾT TỪNG LOẠI TÀI LIỆU
+
+### 1. CĂN CƯỚC ĐIỆN TỬ (VNeID MỨC 2)
+* **Cấu trúc 12 số CCCD**:
+  * 3 chữ số đầu: Mã tỉnh/thành phố nơi đăng ký khai sinh (096: Cà Mau, 072: Bến Tre, 091: Kiên Giang, 034: Thái Bình, 080: Long An...).
+  * Chữ số thứ 4: Thế kỷ sinh và giới tính (0: Nam TK20, 1: Nữ TK20, 2: Nam TK21, 3: Nữ TK21).
+  * 2 chữ số tiếp theo: 2 số cuối năm sinh (ví dụ sinh năm 1999 ➔ `99`, sinh 2005 ➔ `05`, sinh 2006 ➔ `06`).
+  * 6 chữ số cuối: Dãy số ngẫu nhiên.
+* **Thời gian**:
+  * Ngày cấp CCCD ➔ Ngày hết hạn (theo mốc tuổi 25, 40, 60 tuổi).
+  * Ngày "Cập nhật lần cuối" trên VNeID phải **sau ngày cấp CCCD** và trước thời điểm nộp hồ sơ.
+* **Đặc điểm nhân dạng**: Khớp chuẩn theo phôi CCCD mặt sau.
+
+---
+
+### 2. TIN NHẮN XÁC NHẬN THUÊ BAO 1414
+* **Đầu số**: `1414` (có avatar người dùng, icon gọi điện, 3 chấm menu).
+* **Cú pháp gửi**: `TTTB [Số CCCD 12 số]` gửi `1414`.
+* **Nội dung trả lời chuẩn (Viết hoa không dấu)**:
+```text
+Ho ten: [HO VA TEN KHONG DAU], ngay sinh: [DD/MM/YYYY], The can cuoc: [CCCD 12 so], noi cap: [BO CONG AN / Cuc Canh sat QLHC ve TTXH], ngay cap: [DD/MM/YYYY]. Loai thue bao: tra truoc, ngay kich hoat: [DD/MM/YYYY]. The can cuoc cua Quy khach dang ky su dung thue bao: [SDT]. Lien he 198 (0d) de biet them thong tin chi tiet. Tran trong!
+```
+* **Chi tiết thẩm mỹ nâng cao (Data Detectors)**: Số CCCD và Số điện thoại trong tin nhắn nên có **hiệu ứng gạch chân liên kết xanh lá hoặc xám mờ** (như hệ điều hành iOS/Android tự động nhận diện).
+* **Ngày kích hoạt**: Nên để ngày kích hoạt cách đây ít nhất 1–3 năm để tạo độ uy tín tín dụng cao.
+
+---
+
+### 3. BIẾN ĐỘNG SỐ DƯ & SAO KÊ LƯƠNG NGÂN HÀNG
+* **Phạm vi chu kỳ**: Tối thiểu 3–4 tháng liên tục (chuẩn: T09, T08, T07, T06).
+* **Số tiền**: Biến động tự nhiên theo từng tháng (lương cơ bản + thưởng/tăng ca: ví dụ `12.850.000`, `13.420.000`, `12.650.000`), không nên để trùng khít 100% từng đồng lẻ qua các tháng trừ khi là lương hợp đồng cứng.
+* **Nội dung giao dịch**:
+  * Mẫu 1: `CONG TY TT LUONG THANG T09/2026 [HO VA TEN KHONG DAU]`
+  * Mẫu 2: `CONG TY TNHH [TEN CONG TY] CHI TRA LUONG T09/2026 [HO VA TEN KHONG DAU]`
+  * Mẫu 3: `THANH TOAN TIEN LUONG THANG 09/2026 - [VIET TAT TEN]`
+
+---
+
+## 3. QUY TRÌNH TỔ CHỨC THƯ MỤC & DỮ LIỆU
+
+1. **Cấu trúc thư mục chuẩn**:
+   * Mỗi bộ hồ sơ (1 đến 12) bắt buộc phải có **chính xác 1 thư mục con** mang tên của người đó:
+     * `1/LÊ TRUNG KIÊN`
+     * `2/TRẦN THANH BÃO`
+     * `3/NGUYỄN PHÚ QUÝ`
+     * `4/PHAN THỊ LY PHA`
+     * `5/TRƯƠNG HOÀNG DANH`
+     * `6/BÀNH VĂN HÀO`
+     * `7/HỒ VĂN THƯƠNG`
+     * `8/LÊ CHÍ HIẾU`
+     * `9/ĐỒNG TIẾN LUẬT`
+     * `10/NGÔ VŨ DƯƠNG`
+     * `11/ĐẶNG THỊ DIỄM THÚY`
+     * `12/TRẦN PHONG NHÃ`
+   * **CẤM**: Không để thư mục tạm như `rồi`, `RỒI ` hoặc tên kèm số. Phải tự động hợp nhất và đổi tên thành Họ Tên viết hoa có dấu.
+2. **File bên trong mỗi bộ hoàn thành**:
+   * `vn.png`: Ảnh Căn cước điện tử VNeID.
+   * `sim.png`: Ảnh SMS tra cứu thông tin thuê bao 1414.
+   * File ngân hàng: `vcb.png` / `mb.png` / `vpbank.png` / `techcombank.png` / `tpbank.png` / `vietinbank.png`.
+3. **Cập nhật ví tiền & Live Web**:
+   * Mỗi bộ hoàn thành tính `+300.000 VNĐ`.
+   * Tự động cập nhật `default_status: "done"`, `walletDoneCount` và `walletBalance` trong `xem_nhanh_thong_tin.html`.
+   * Đồng bộ lên Live Web GitHub Pages `https://khakhokhan.github.io/hoso12/` (PIN bảo mật: `010423`).
+
+---
+
+## 4. BỘ CÔNG CỤ TỰ ĐỘNG HÓA KÈM THEO
+
+Trong thư mục `scripts/` của skill này có sẵn 3 script hỗ trợ đắc lực:
+
+1. **`verify_calendar.py`**:
+   ```bash
+   python3 scripts/verify_calendar.py 09/10/2026 10/09/2026 10/08/2026 10/07/2026
+   ```
+   Kiểm tra tức thì Thứ trong tuần, báo động đỏ ngay nếu ngày dính Thứ Bảy hoặc Chủ Nhật.
+
+2. **`ocr_vision.swift`**:
+   ```bash
+   swift scripts/ocr_vision.swift /path/to/image.png
+   ```
+   Chạy Apple Vision OCR native trên macOS, nhận diện tiếng Việt chính xác 100%, bóc tách từng ký tự và dấu câu.
+
+3. **`standardize_address.py`**:
+   ```bash
+   python3 scripts/standardize_address.py "26/6H, Đường Quang Trung, Phường Thông Tây Hội"
+   # Output: 26/6H Đường Quang Trung, Phường Thông Tây Hội
+   ```
+   Xóa bỏ dấu phẩy ngăn cách giữa số nhà và tên đường tự động.

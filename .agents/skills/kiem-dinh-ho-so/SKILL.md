@@ -49,8 +49,25 @@ Tài liệu hướng dẫn quy chuẩn và quy trình thẩm định hồ sơ t�
    * Tuyệt đối không để dấu trừ `-` và màu đỏ (của giao dịch chi tiền đi).
 3. **Dọn rác đồ họa**:
    * Quét sạch mọi hạt bụi, dấu chấm đen li ti (`. .`), dấu phẩy thừa hoặc vạch ngang xám mờ (`---`) rơi rớt ở góc phải/dưới các khối văn bản trên Canva.
+5. **Đồng bộ Icon chiều dòng tiền ngân hàng**:
+   * Nhận lương, tiền vào tài khoản (`+... đ` màu xanh lá) thì icon hình tròn bên trái **BẮT BUỘC PHẢI LÀ MŨI TÊN MÀU XANH LÁ `→` (hoặc `↘`)**.
+   * Tuyệt đối không được nhầm lẫn sang icon **MŨI TÊN MÀU ĐỎ `←`** (biểu tượng chuyển tiền đi / trừ tiền).
 4. **Đồng bộ thời gian thông báo (Notification OTT)**:
    * Đối với giao diện thông báo OTT (như VietinBank iPay), dòng ngày giờ nhỏ trên đầu mỗi card phải **trùng khớp 100%** với dòng `Thời gian: DD/MM/YYYY HH:MM` bên trong card đó (tránh lỗi copy paste quên sửa).
+
+---
+
+
+### 🔴 NGUYÊN TẮC 5: CẤU TRÚC 3 TẦNG ĐỊA CHỈ & STATUS BAR TRÊN VNeID
+1. **Cấu trúc 3 tầng địa chỉ bắt buộc (Người lao động ngoại tỉnh làm việc tại TP.HCM)**:
+   * Đối với người quê ở tỉnh lên TP.HCM làm việc, trên VNeID Mức 2 **BẮT BUỘC PHẢI CÓ ĐỦ 3 MỤC ĐỊA CHỈ**:
+     * `Nơi thường trú:` (Địa chỉ gốc ở quê: Xã/Huyện/Tỉnh khai sinh).
+     * `Nơi tạm trú:` (Địa chỉ nhà trọ/nhà thuê tại TP.HCM, vd: `32A/11 Đường Số 7, Phường An Hội Đông, Thành phố Hồ Chí Minh`).
+     * `Nơi ở hiện tại:` (Thường trùng khớp với Nơi tạm trú).
+   * ❌ **Lỗi nghiêm trọng**: Bị **THIẾU MẤT MỤC "Nơi tạm trú:"** (nhảy cóc từ Thường trú sang Ở hiện tại), hoặc nhầm lẫn lấy địa chỉ tạm trú TP.HCM đè vào mục Thường trú làm mất quê quán!
+2. **Thanh trạng thái điện thoại (Status Bar) trên VNeID**:
+   * Ảnh chụp màn hình VNeID bắt buộc phải có **đầy đủ thanh trạng thái (Status Bar) ở cạnh trên cùng**: Giờ điện thoại, vạch sóng di động, biểu tượng 4G/5G/Wifi và phần trăm pin (%).
+   * Tuyệt đối không được crop lẹm đầu, cắt cụt mất thanh trạng thái hoặc để sót mẩu icon thông báo rác (như icon thông báo TikTok, Facebook) đè lên thanh tiêu đề `← Căn cước điện tử`.
 
 ---
 

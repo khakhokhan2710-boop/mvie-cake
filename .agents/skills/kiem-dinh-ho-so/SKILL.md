@@ -86,7 +86,12 @@ Tài liệu hướng dẫn quy chuẩn và quy trình thẩm định hồ sơ t�
 * **Chỉ thị từ cấp trên / Bản chất nghiệp vụ ngân hàng & kế toán thực tế**:
   * ❌ **CẤM TUYỆT ĐỐI**: Tuyệt đối không để số tiền lương nhận về hay số dư tài khoản là số tròn chục, tròn trăm hay tròn nghìn có đuôi `000` (ví dụ: `13,500,000 đ`, `14,320,000 đ`, `17,000,000 đ`...). Thẩm định tín dụng/ngân hàng nhìn thấy số tròn vo đuôi `000` sẽ thấy giả tạo và nghi vấn ngay là ảnh tự chế/Canva!
   * ✅ **QUY CHUẨN BẮT BUỘC**: Cả **Số tiền lương nhận về** và **Số dư tài khoản** bắt buộc phải có **CÁC CHỮ SỐ LẺ NHỎ TẬN HÀNG ĐƠN VỊ ĐỒNG**:
-    * Ví dụ tiền nhận về (Net Salary): `+13,562,829 đ`, `+14,281,473 đ`, `+15,194,836 đ`, `+12,748,192 đ`...
+    * Ví dụ tiền nhận về (Net Salary) trải rộng ngẫu nhiên từ 001 đến 999:
+      - Đuôi có số 0 ở hàng trăm: `+13,562,015 đ`, `+14,280,048 đ`, `+15,194,007 đ`...
+      - Đuôi số lẻ 3 chữ số: `+13,562,829 đ`, `+12,748,105 đ`, `+14,831,473 đ`...
+    * ⚠️ **LƯU Ý ĐẶC BIỆT VỀ DẢI SỐ LẺ (001 - 999)**:
+      - Tham số ngẫu nhiên là từ **`001` đến `999`**, KHÔNG phải lúc nào cũng bắt buộc là 3 số lớn khác 0 (full 3 số)!
+      - Được phép và khuyến khích xuất hiện các đuôi có số 0 nhỏ như: `...005 đ`, `...012 đ`, `...048 đ`, `...103 đ`, `...829 đ`... để tạo cảm giác tự nhiên và thực tế nhất (chỉ né DUY NHẤT số tròn chục nghìn/tròn trăm nghìn có đuôi `000`).
     * Ví dụ số dư tài khoản (Account Balance): `17,823,419 đ`, `15,482,903 đ`, `14,195,627 đ`...
   * **Bản chất thực tế**:
     1. Lương thực nhận (Net) của nhân viên luôn qua khâu tính công thực tế, trừ BHXH (8%), BHYT (1.5%), BHTN (1%), trừ phí đoàn thể, thuế TNCN, cộng phụ cấp ăn trưa/xăng xe và giờ làm thêm tăng ca lẻ từng phút... nên kết quả chi trả chuyển khoản **LUÔN LUÔN LẺ TẬN TỪNG ĐỒNG**.

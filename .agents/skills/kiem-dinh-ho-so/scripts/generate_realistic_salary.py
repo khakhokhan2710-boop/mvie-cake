@@ -13,11 +13,11 @@ def adjust_to_weekday(dt, shift="earlier"):
 
 def generate_schedule(target_day=10, base_salary=14000000, months_count=4, start_year=2026, start_month=9):
     results = []
-    # prev balance starting around 1.5M - 3.5M with odd units
-    current_prev_bal = random.randint(1234567, 3456789)
     
-    # We go from latest to oldest or vice versa
-    # Let generate 4 months: T09, T08, T07, T06
+    # prev balance starting around 1.2M - 3.5M with odd units from 001 to 999
+    base_prev = random.randint(1200, 3500) * 1000
+    current_prev_bal = base_prev + random.randint(1, 999)
+    
     curr_y = start_year
     curr_m = start_month
     
@@ -26,11 +26,14 @@ def generate_schedule(target_day=10, base_salary=14000000, months_count=4, start
         raw_dt = datetime.date(curr_y, curr_m, target_day)
         actual_dt = adjust_to_weekday(raw_dt)
         
-        # salary with slight variation +/- 10% and small odd numbers down to unit VND
+        # salary with slight variation +/- 8%
         var_percent = random.uniform(-0.08, 0.08)
-        salary_amt = int(base_salary * (1.0 + var_percent))
-        # Ensure single digits are not zero
-        salary_amt = (salary_amt // 1000) * 1000 + random.randint(111, 999)
+        salary_base = int(base_salary * (1.0 + var_percent))
+        
+        # Random tail 001 - 999 (avoiding 000)
+        # Allows tails like 005, 018, 042, 305, 829
+        tail = random.randint(1, 999)
+        salary_amt = (salary_base // 1000) * 1000 + tail
         
         m_str = f"T{curr_m:02d}/{curr_y}"
         month_data.append((m_str, actual_dt, salary_amt))
@@ -59,8 +62,9 @@ def generate_schedule(target_day=10, base_salary=14000000, months_count=4, start
             "prev_bal": f"{current_prev_bal:,} đ",
             "new_bal": f"{new_bal:,} đ"
         })
-        # For the next month in loop, generate a different realistic prev_bal
-        current_prev_bal = random.randint(1123456, 3245678)
+        
+        # Next realistic prev_bal with random tail 001 - 999
+        current_prev_bal = random.randint(1100, 3200) * 1000 + random.randint(1, 999)
         
     return results
 
@@ -70,6 +74,6 @@ if __name__ == "__main__":
         base = int(sys.argv[1].replace(".", "").replace(",", ""))
     
     sched = generate_schedule(target_day=10, base_salary=base)
-    print(f"=== BẢNG LƯƠNG GỢI Ý CHUẨN SỐ LẺ (BASE: {base:,} VNĐ) ===")
+    print(f"=== BẢNG LƯƠNG GỢI Ý CHUẨN SỐ LẺ (BASE: {base:,} VNĐ, TAIL 001-999) ===")
     for s in sched:
         print(f"[{s['month']}] Ngày: {s['date']} ({s['day_name']}) | Nhận: +{s['amount']} | Số dư: {s['new_bal']}")

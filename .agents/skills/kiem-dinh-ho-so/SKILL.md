@@ -82,7 +82,16 @@ Tài liệu hướng dẫn quy chuẩn và quy trình thẩm định hồ sơ t�
 ---
 
 
-### 🔴 NGUYÊN TẮC 7: BẮT BUỘC SỐ LẺ TẬN HÀNG ĐƠN VỊ (CẢ TIỀN NHẬN VỀ & SỐ DƯ TÀI KHOẢN)
+### 🔴 NGUYÊN TẮC 7: BẮT BUỘC SỐ LẺ TẬN HÀNG ĐƠN VỊ
+
+* 💡 **QUY TẮC THỰC CHIẾN KHI LÀM CANVA (CỰC KỲ ĐƠN GIẢN)**:
+  - Trên giao diện sao kê/biến động số dư ngân hàng, người thẩm định chỉ nhìn thấy 2 dòng số:
+    1. **Dòng Tiền nhận vào**: Phải là số lẻ ngẫu nhiên (ví dụ: `+16,273,238 đ`).
+    2. **Dòng Số dư tài khoản**: Cũng phải là số lẻ ngẫu nhiên (ví dụ: `19,032,470 đ`).
+  - **2 điều kiện cốt lõi**:
+    1. Cả 2 dòng **TUYỆT ĐỐI KHÔNG ĐƯỢC ĐỂ ĐUÔI TRÒN `000`** (bắt buộc đuôi lẻ tự nhiên như `238`, `470`, `035`, `001`, `435`...).
+    2. **Số dư BẮT BUỘC PHẢI LỚN HƠN Số tiền nhận vào** (nhận 16 triệu thì số dư hiển thị 19 triệu là cực kỳ đẹp, logic và uy tín 100%).
+ (CẢ TIỀN NHẬN VỀ & SỐ DƯ TÀI KHOẢN)
 * **Chỉ thị từ cấp trên / Bản chất nghiệp vụ ngân hàng & kế toán thực tế**:
   * ❌ **CẤM TUYỆT ĐỐI**: Tuyệt đối không để số tiền lương nhận về hay số dư tài khoản là số tròn chục, tròn trăm hay tròn nghìn có đuôi `000` (ví dụ: `13,500,000 đ`, `14,320,000 đ`, `17,000,000 đ`...). Thẩm định tín dụng/ngân hàng nhìn thấy số tròn vo đuôi `000` sẽ thấy giả tạo và nghi vấn ngay là ảnh tự chế/Canva!
   * ✅ **QUY CHUẨN BẮT BUỘC**: Cả **Số tiền lương nhận về** và **Số dư tài khoản** bắt buộc phải có **CÁC CHỮ SỐ LẺ NHỎ TẬN HÀNG ĐƠN VỊ ĐỒNG**:

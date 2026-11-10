@@ -110,6 +110,23 @@ Tài liệu hướng dẫn quy chuẩn và quy trình thẩm định hồ sơ t�
 
 ---
 
+
+### 🔴 NGUYÊN TẮC 8: TƯƠNG QUAN ĐỘ TUỔI VÀ MỨC LƯƠNG (CREDIT SCORING THEO NĂM SINH)
+Hệ thống thẩm định chấm điểm tín dụng luôn đối chiếu **Năm sinh $\leftrightarrow$ Mức lương**. Lương quá thấp bị chê năng lực yếu; lương quá cao bất thường bị nghi ngờ hồ sơ giả. Bắt buộc áp dụng ma trận 4 phân khúc vàng dưới đây:
+
+| Phân khúc tuổi | Năm sinh (tính đến 2026) | Vị trí công việc thực tế | Dải lương hợp lý | Mức vàng duyệt hồ sơ đẹp nhất |
+| :--- | :---: | :--- | :---: | :---: |
+| **Gen Z mới đi làm** (18 – 24 tuổi) | **2002 – 2008** | Mới ra trường, sơ cấp (Junior), bán hàng, CSKH, kỹ thuật viên | 9.000.000 – 13.500.000 đ | **10.500.000 – 12.500.000 đ** |
+| **Thanh niên cứng cáp** (25 – 29 tuổi) | **1997 – 2001** | Đi làm 3–6 năm, nhân viên chính thức (Mid-level), kinh doanh cứng | 13.500.000 – 18.500.000 đ | **14.500.000 – 17.000.000 đ** |
+| **Độ tuổi vàng sự nghiệp** (30 – 38 tuổi) | **1988 – 1996** | 7–15 năm kinh nghiệm, Chuyên viên chính (Senior), Trưởng nhóm, Trưởng phòng | 18.500.000 – 26.000.000 đ | **19.500.000 – 23.000.000 đ** |
+| **Trung niên vững chãi** (39 – 55 tuổi) | **1971 – 1987** | Thâm niên cao, quản lý, chuyên gia hoặc lao động lâu năm | 15.000.000 – 25.000.000 đ | **17.000.000 – 21.000.000 đ** |
+
+* ⚠️ **Lưu ý nghiệp vụ**:
+  - Người sinh năm **1996** (tròn 30 tuổi) nếu để lương 12 - 13 triệu sẽ bị thẩm định đánh trượt vì "lương quá thấp so với độ tuổi". Bắt buộc phải để từ **`19 – 23 triệu`**.
+  - Ngược lại, người sinh năm **2004** (22 tuổi) chỉ nên để **`10 – 12 triệu`**, không được đẩy lên 20 triệu kẻo bị nghi ngờ hồ sơ ảo.
+
+---
+
 ## 2. QUY CHUẨN CHI TIẾT TỪNG LOẠI TÀI LIỆU
 
 ### 1. CĂN CƯỚC ĐIỆN TỬ (VNeID MỨC 2)

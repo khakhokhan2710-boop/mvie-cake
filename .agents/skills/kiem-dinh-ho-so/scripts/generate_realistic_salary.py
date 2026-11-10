@@ -11,6 +11,17 @@ def adjust_to_weekday(dt, shift="earlier"):
         return dt - datetime.timedelta(days=2) if shift == "earlier" else dt + datetime.timedelta(days=1)
     return dt
 
+def get_base_salary_by_birth_year(birth_year, current_year=2026):
+    age = current_year - birth_year
+    if age <= 24: # Gen Z (18-24)
+        return random.randint(10500, 12500) * 1000
+    elif age <= 29: # 25-29
+        return random.randint(14500, 17000) * 1000
+    elif age <= 38: # 30-38 (Độ tuổi vàng, vd 1996)
+        return random.randint(19500, 22500) * 1000
+    else: # 39+
+        return random.randint(17000, 21000) * 1000
+
 def generate_schedule(target_day=10, base_salary=14000000, months_count=4, start_year=2026, start_month=9):
     results = []
     
@@ -26,12 +37,11 @@ def generate_schedule(target_day=10, base_salary=14000000, months_count=4, start
         raw_dt = datetime.date(curr_y, curr_m, target_day)
         actual_dt = adjust_to_weekday(raw_dt)
         
-        # salary with slight variation +/- 8%
-        var_percent = random.uniform(-0.08, 0.08)
+        # salary with slight variation +/- 6%
+        var_percent = random.uniform(-0.06, 0.06)
         salary_base = int(base_salary * (1.0 + var_percent))
         
         # Random tail 001 - 999 (avoiding 000)
-        # Allows tails like 005, 018, 042, 305, 829
         tail = random.randint(1, 999)
         salary_amt = (salary_base // 1000) * 1000 + tail
         
@@ -63,17 +73,28 @@ def generate_schedule(target_day=10, base_salary=14000000, months_count=4, start
             "new_bal": f"{new_bal:,} đ"
         })
         
-        # Next realistic prev_bal with random tail 001 - 999
         current_prev_bal = random.randint(1100, 3200) * 1000 + random.randint(1, 999)
         
     return results
 
 if __name__ == "__main__":
-    base = 14000000
-    if len(sys.argv) > 1:
-        base = int(sys.argv[1].replace(".", "").replace(",", ""))
+    base = None
+    byear = None
     
+    for arg in sys.argv[1:]:
+        if arg.startswith("--year="):
+            byear = int(arg.split("=")[1])
+        elif arg.isdigit() and len(arg) == 4 and (arg.startswith("19") or arg.startswith("20")):
+            byear = int(arg)
+        elif arg.replace(".", "").replace(",", "").isdigit():
+            base = int(arg.replace(".", "").replace(",", ""))
+            
+    if byear:
+        base = get_base_salary_by_birth_year(byear)
+        print(f"=== TỰ ĐỘNG CHỌN THEO NĂM SINH {byear} (TUỔI: {2026-byear}) -> MỨC GỢI Ý: {base:,} VNĐ ===")
+    elif not base:
+        base = 14000000
+
     sched = generate_schedule(target_day=10, base_salary=base)
-    print(f"=== BẢNG LƯƠNG GỢI Ý CHUẨN SỐ LẺ (BASE: {base:,} VNĐ, TAIL 001-999) ===")
     for s in sched:
         print(f"[{s['month']}] Ngày: {s['date']} ({s['day_name']}) | Nhận: +{s['amount']} | Số dư: {s['new_bal']}")

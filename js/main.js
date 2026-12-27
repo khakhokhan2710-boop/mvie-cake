@@ -1,9 +1,8 @@
 // ============================================================================
-// M'Vie Cake — Hero Slider & GSAP Cinematic Animations (Glacé Architecture)
+// M'Vie Cake — Hero Slider & GSAP Cinematic Animations (Baby Blue Pastel Edition)
 // ============================================================================
 (() => {
   const cakes = window.HERO_CAKES;
-  const PSRC = window.PARTICLE_SRC;
   const AUTOPLAY_MS = 6000;
 
   const $ = (s) => document.querySelector(s);
@@ -29,6 +28,14 @@
       i.onload = i.onerror = res;
       i.src = src;
     });
+
+  // ---------- Crisp inline SVG pastry sparkles / petals (NO coffee beans!) ----------
+  const PARTICLE_SVG = {
+    blue: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 3L23.5 16.5L37 20L23.5 23.5L20 37L16.5 23.5L3 20L16.5 16.5L20 3Z" fill="rgba(255,255,255,0.85)" stroke="rgba(37,80,116,0.22)" stroke-width="1"/></svg>`,
+    berry: `<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" fill="rgba(255,255,255,0.72)" stroke="rgba(155,199,232,0.55)" stroke-width="1.5"/><circle cx="15" cy="14" r="4" fill="rgba(255,255,255,0.95)"/></svg>`,
+    matcha: `<svg viewBox="0 0 40 40" fill="none"><path d="M32 8C20 8 10 16 8 32C24 30 32 20 32 8Z" fill="rgba(130,174,116,0.45)" stroke="rgba(53,92,50,0.28)" stroke-width="1.2"/></svg>`,
+    butter: `<svg viewBox="0 0 40 40" fill="none"><rect x="10" y="10" width="20" height="20" rx="6" transform="rotate(20 20 20)" fill="rgba(255,244,214,0.82)" stroke="rgba(184,120,56,0.28)" stroke-width="1.2"/></svg>`,
+  };
 
   // ---------- Thumbnails ----------
   cakes.forEach((d, i) => {
@@ -74,51 +81,45 @@
     return el;
   }
 
-  // ---------- Hạt / lá bay tạo chiều sâu ----------
+  // ---------- Hạt ánh sáng / cánh lá pastel bay nhẹ ----------
   const LAYOUT = [
-    { x: 3, y: 18, s: 64, depth: 0.9, r: -30 },
-    { x: 26, y: 8, s: 32, depth: 0.3, r: 20 },
-    { x: 33, y: 30, s: 28, depth: 0.25, r: 60 },
-    { x: 62, y: 26, s: 44, depth: 0.5, r: -10 },
-    { x: 88, y: 6, s: 58, depth: 0.85, r: 40 },
-    { x: 8, y: 86, s: 58, depth: 0.95, r: 15 },
-    { x: 52, y: 6, s: 26, depth: 0.2, r: -40 },
-    { x: 80, y: 62, s: 28, depth: 0.25, r: 75 },
-    { x: 58, y: 90, s: 48, depth: 0.7, r: -60 },
-    { x: 44, y: 60, s: 22, depth: 0.15, r: 30 },
+    { x: 5, y: 20, s: 28, depth: 0.85, r: -15 },
+    { x: 25, y: 12, s: 20, depth: 0.35, r: 20 },
+    { x: 35, y: 78, s: 24, depth: 0.5, r: 40 },
+    { x: 64, y: 22, s: 26, depth: 0.55, r: -10 },
+    { x: 88, y: 12, s: 32, depth: 0.85, r: 30 },
+    { x: 10, y: 84, s: 30, depth: 0.9, r: 15 },
+    { x: 78, y: 72, s: 22, depth: 0.4, r: 50 },
+    { x: 56, y: 88, s: 26, depth: 0.65, r: -35 },
   ];
   const LAYOUT_MOBILE = [
-    { x: -4, y: 42, s: 54, depth: 0.9, r: -30 },
-    { x: 84, y: 38, s: 48, depth: 0.85, r: 40 },
-    { x: 12, y: 54, s: 26, depth: 0.3, r: 20 },
-    { x: 74, y: 52, s: 28, depth: 0.35, r: 60 },
-    { x: 28, y: 44, s: 20, depth: 0.2, r: -40 },
-    { x: 64, y: 66, s: 22, depth: 0.25, r: 75 },
-    { x: 4, y: 70, s: 36, depth: 0.6, r: -60 },
-    { x: 88, y: 72, s: 32, depth: 0.55, r: 30 },
+    { x: 4, y: 42, s: 24, depth: 0.8, r: -15 },
+    { x: 86, y: 38, s: 24, depth: 0.8, r: 30 },
+    { x: 12, y: 66, s: 18, depth: 0.4, r: 20 },
+    { x: 80, y: 68, s: 20, depth: 0.5, r: 45 },
   ];
 
   function spawnParticles(d, { instant = false } = {}) {
     const isMobile = window.innerWidth < 720;
-    const list = (isMobile ? LAYOUT_MOBILE : LAYOUT).map((p, idx) => {
+    const svg = PARTICLE_SVG[d.particle] || PARTICLE_SVG.blue;
+    return (isMobile ? LAYOUT_MOBILE : LAYOUT).map((p, idx) => {
       const el = document.createElement("div");
       el.className = "particle" + (p.depth > 0.8 ? " is-front" : "");
-      const size = p.s * (d.particle === "lemon" ? 0.9 : d.particle === "leaf" ? 0.8 : 0.82);
-      el.style.width = size + "px";
+      el.style.width = p.s + "px";
       el.style.left = p.x + "vw";
       el.style.top = p.y + "vh";
-      el.style.filter = `blur(${((1 - p.depth) * 3).toFixed(1)}px) brightness(${0.55 + p.depth * 0.45})`;
-      el.innerHTML = `<img src="${PSRC[d.particle]}" alt="">`;
+      el.style.opacity = (0.45 + p.depth * 0.45).toFixed(2);
+      el.innerHTML = svg;
       el.dataset.depth = p.depth;
       particlesEl.appendChild(el);
 
       const inner = el.firstElementChild;
       gsap.set(inner, { rotation: p.r });
       const float = gsap.to(inner, {
-        y: `+=${8 + p.depth * 14}`,
-        x: `+=${(idx % 2 ? -1 : 1) * (4 + p.depth * 6)}`,
-        rotation: p.r + (idx % 2 ? -14 : 14),
-        duration: 3 + (idx % 4) * 0.7,
+        y: `+=${8 + p.depth * 12}`,
+        x: `+=${(idx % 2 ? -1 : 1) * (4 + p.depth * 5)}`,
+        rotation: p.r + (idx % 2 ? -16 : 16),
+        duration: 3.4 + (idx % 4) * 0.7,
         ease: "sine.inOut",
         yoyo: true,
         repeat: -1,
@@ -129,26 +130,23 @@
       if (!instant) {
         gsap.fromTo(
           el,
-          { y: window.innerHeight * (0.35 + p.depth * 0.4), opacity: 0, rotation: (idx % 2 ? 1 : -1) * 120, scale: 0.6 },
-          { y: 0, opacity: 1, rotation: 0, scale: 1, duration: 1.4 + p.depth * 0.4, ease: "expo.out", delay: 0.25 + idx * 0.045 }
+          { y: 60, opacity: 0, scale: 0.5 },
+          { y: 0, opacity: 0.45 + p.depth * 0.45, scale: 1, duration: 1.1, ease: "expo.out", delay: 0.15 + idx * 0.04 }
         );
       }
       return el;
     });
-    return list;
   }
 
   function removeParticles(list) {
     list.forEach((el, idx) => {
-      const depth = +el.dataset.depth;
       gsap.to(el, {
-        y: -window.innerHeight * (0.35 + depth * 0.5),
-        x: (idx % 2 ? 1 : -1) * 60 * depth,
-        rotation: (idx % 2 ? -1 : 1) * 160,
+        y: -70,
         opacity: 0,
-        duration: 1 + depth * 0.3,
-        ease: "power3.in",
-        delay: idx * 0.025,
+        scale: 0.5,
+        duration: 0.7,
+        ease: "power2.in",
+        delay: idx * 0.02,
         onComplete: () => {
           el._float && el._float.kill();
           el.remove();
@@ -182,20 +180,17 @@
 
     const tl = gsap.timeline({ defaults: { ease: "power3.inOut" }, onComplete: () => (busy = false) });
 
-    // 1. Chữ cũ bay lên + mờ
-    tl.to(titleEl.querySelectorAll(".line > span"), { yPercent: -110, opacity: 0, duration: 0.6, stagger: 0.08, ease: "power3.in" }, 0);
-    tl.to(descEl.querySelectorAll(".w"), { y: -12, opacity: 0, filter: "blur(4px)", duration: 0.45, stagger: 0.006, ease: "power2.in" }, 0);
-    tl.to(".hero__actions", { opacity: 0, y: -10, duration: 0.4, ease: "power2.in" }, 0.1);
+    tl.to(titleEl.querySelectorAll(".line > span"), { yPercent: -110, opacity: 0, duration: 0.55, stagger: 0.07, ease: "power3.in" }, 0);
+    tl.to(descEl.querySelectorAll(".w"), { y: -10, opacity: 0, duration: 0.4, stagger: 0.005, ease: "power2.in" }, 0);
+    tl.to(".hero__actions", { opacity: 0, y: -8, duration: 0.35, ease: "power2.in" }, 0.08);
 
-    // 2. Marquee phía sau
-    tl.to(marqueeTrack, { opacity: 0, filter: "blur(10px)", duration: 0.6, ease: "power2.in" }, 0);
-    tl.add(() => renderMarquee(next), 0.65);
-    tl.fromTo(marqueeTrack, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "power2.out" }, 0.7);
+    tl.to(marqueeTrack, { opacity: 0, duration: 0.5, ease: "power2.in" }, 0);
+    tl.add(() => renderMarquee(next), 0.55);
+    tl.fromTo(marqueeTrack, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.6);
 
-    // 3. Bánh cũ bay lên, bánh mới trồi lên
     const oldCup = currentCup;
     if (oldCup) {
-      tl.to(oldCup, { yPercent: -35 * dir, opacity: 0, scale: 0.86, rotation: -6 * dir, filter: "blur(8px)", duration: 0.95, ease: "power3.in" }, 0.05);
+      tl.to(oldCup, { yPercent: -50 - 28 * dir, opacity: 0, scale: 0.88, rotation: -5 * dir, duration: 0.8, ease: "power3.in" }, 0.05);
       tl.add(() => oldCup.remove());
     }
     const newCup = makeCup(next);
@@ -203,23 +198,21 @@
     gsap.set(newCup, { xPercent: -50, yPercent: -50, left: "50%", top: "50%" });
     tl.fromTo(
       newCup,
-      { yPercent: -50 + 60 * dir, opacity: 0, scale: 0.9, rotation: 8 * dir, filter: "blur(6px)" },
-      { yPercent: -50, opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 1.4, ease: "expo.out" },
-      0.55
+      { yPercent: -50 + 42 * dir, opacity: 0, scale: 0.9, rotation: 6 * dir },
+      { yPercent: -50, opacity: 1, scale: 1, rotation: 0, duration: 1.2, ease: "expo.out" },
+      0.45
     );
 
-    // 4. Hạt bay
     removeParticles(currentParticles);
-    tl.add(() => (currentParticles = spawnParticles(next)), 0.35);
+    tl.add(() => (currentParticles = spawnParticles(next)), 0.3);
 
-    // 5. Chữ mới
     tl.add(() => {
       const lines = renderTitle(next);
       const words = renderDesc(next);
-      gsap.fromTo(lines, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "expo.out" });
-      gsap.fromTo(words, { y: 14, opacity: 0, filter: "blur(4px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.8, stagger: 0.01, ease: "power3.out", delay: 0.2 });
-      gsap.fromTo(".hero__actions", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.35 });
-    }, 0.7);
+      gsap.fromTo(lines, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.09, ease: "expo.out" });
+      gsap.fromTo(words, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.008, ease: "power3.out", delay: 0.16 });
+      gsap.fromTo(".hero__actions", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: 0.28 });
+    }, 0.58);
   }
 
   // ---------- Autoplay + thanh tiến độ ----------
@@ -280,13 +273,13 @@
   const cupRot = gsap.quickTo(cupStage, "rotation", { duration: 1.2, ease: "power3.out" });
   const mqY = gsap.quickTo(".marquee", "y", { duration: 1.4, ease: "power3.out" });
   gsap.ticker.add(() => {
-    cupX(mouse.x * 16);
-    cupRot(mouse.x * 2.0);
-    mqY(mouse.y * -14);
+    cupX(mouse.x * 14);
+    cupRot(mouse.x * 1.8);
+    mqY(mouse.y * -12);
     currentParticles.forEach((el) => {
       const d = +el.dataset.depth;
-      const img = el.firstElementChild;
-      img.style.translate = `${(-mouse.x * 54 * d).toFixed(1)}px ${(-mouse.y * 36 * d).toFixed(1)}px`;
+      const svg = el.firstElementChild;
+      if (svg) svg.style.translate = `${(-mouse.x * 46 * d).toFixed(1)}px ${(-mouse.y * 32 * d).toFixed(1)}px`;
     });
   });
 
@@ -301,7 +294,7 @@
     resume: () => autoplay && autoplay.resume(),
   };
 
-  // ---------- Intro mở đầu (Nhanh & mượt, không giữ ẩn header khi vào subpage) ----------
+  // ---------- Intro mở đầu nhanh & mượt ----------
   async function init() {
     const d = cakes[0];
     setActive(0);
@@ -311,28 +304,27 @@
     currentCup = makeCup(d);
     gsap.set(currentCup, { xPercent: -50, yPercent: -50, left: "50%", top: "50%" });
 
-    // Preload ảnh đầu tiên ngay, các ảnh sau tải ngầm
     await preload(d.image);
-    Promise.all([...cakes.slice(1).map((c) => preload(c.image)), ...Object.values(PSRC).map(preload)]);
+    Promise.all(cakes.slice(1).map((c) => preload(c.image)));
 
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.from(".bg", { opacity: 0, duration: 0.7, ease: "power2.out" }, 0)
-      .from(marqueeTrack, { opacity: 0, x: 140, duration: 1.3, ease: "power3.out" }, 0.05)
-      .from(currentCup, { yPercent: 18, opacity: 0, scale: 0.9, rotation: 4, duration: 1.15 }, 0.1)
-      .from(".hero__eyebrow", { y: 12, opacity: 0, duration: 0.65 }, 0.18)
-      .from(lines, { yPercent: 105, opacity: 0, duration: 0.85, stagger: 0.08 }, 0.22)
-      .from(words, { y: 10, opacity: 0, duration: 0.55, stagger: 0.008, ease: "power3.out" }, 0.35)
-      .from(".hero__actions", { y: 12, opacity: 0, duration: 0.7 }, 0.48)
-      .from(".tagline", { y: 14, opacity: 0, duration: 0.75 }, 0.3)
-      .from(".tagline-desc", { y: 14, opacity: 0, duration: 0.75 }, 0.38)
-      .from(".thumb", { y: 26, opacity: 0, duration: 0.75, stagger: 0.06, clearProps: "transform,opacity" }, 0.45)
-      .from(".progress, .socials a", { opacity: 0, duration: 0.7, stagger: 0.06 }, 0.6)
-      .add(() => (currentParticles = spawnParticles(d)), 0.2)
+    tl.from(".bg", { opacity: 0, duration: 0.6, ease: "power2.out" }, 0)
+      .from(marqueeTrack, { opacity: 0, x: 120, duration: 1.1, ease: "power3.out" }, 0.05)
+      .from(currentCup, { yPercent: 14, opacity: 0, scale: 0.92, duration: 1.0 }, 0.08)
+      .from(".hero__eyebrow", { y: 10, opacity: 0, duration: 0.6 }, 0.14)
+      .from(lines, { yPercent: 105, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.18)
+      .from(words, { y: 10, opacity: 0, duration: 0.5, stagger: 0.006, ease: "power3.out" }, 0.3)
+      .from(".hero__actions", { y: 10, opacity: 0, duration: 0.65 }, 0.42)
+      .from(".tagline", { y: 12, opacity: 0, duration: 0.7 }, 0.25)
+      .from(".tagline-desc", { y: 12, opacity: 0, duration: 0.7 }, 0.32)
+      .from(".thumb", { y: 22, opacity: 0, duration: 0.7, stagger: 0.06, clearProps: "transform,opacity" }, 0.38)
+      .from(".progress, .socials a", { opacity: 0, duration: 0.6, stagger: 0.05 }, 0.55)
+      .add(() => (currentParticles = spawnParticles(d)), 0.18)
       .add(() => {
         busy = false;
         restartAutoplay();
         if (!onHome()) autoplay.pause();
-      }, 0.95);
+      }, 0.85);
   }
 
   init();

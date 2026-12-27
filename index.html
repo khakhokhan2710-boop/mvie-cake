@@ -1,1691 +1,241 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>M’Vie Cake - Tiệm Gato Flan, Panna Cotta, Cupcake & Bánh Sinh Nhật | Thuận An</title>
-  <meta name="description" content="M'Vie Cake - Chuyên Gato Flan (Choco, Matcha, Full Matcha), Panna Cotta thơm mát, Flan truyền thống, Cupcake và bánh trang trí sinh nhật theo yêu cầu tại An Thạnh 73, Thuận An.">
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'mvie-blue': '#9BC7E8',
-            'mvie-blue-hover': '#82b9df',
-            'mvie-blue-light': '#EEF7FD',
-            'mvie-blue-soft': '#D7ECFB',
-            'mvie-yellow': '#FEF08A',
-            'mvie-yellow-light': '#FEFCE8',
-            'mvie-pink': '#FDA4AF',
-            'mvie-pink-light': '#FFF1F2',
-            'mvie-choco': '#2D231E',
-            'mvie-choco-light': '#6B5E57',
-            'mvie-cream': '#FCFBF7',
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Plus Jakarta Sans (Haute Pâtisserie Typography) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M’Vie Cake — Ngọt Dịu Thanh Mát · Tiệm Bánh Tươi Thuận An</title>
+  <meta name="description" content="M’Vie Cake chuyên Gato Flan Choco & Matcha, Panna Cotta sốt trái cây tươi, Su Kem, Bông Lan Trứng Muối và Bánh Sinh Nhật đặt trước tại An Thạnh 73, Thuận An." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/pages.css?v=5" />
 </head>
-<body class="bg-mvie-cream text-mvie-choco selection:bg-mvie-blue selection:text-white relative min-h-screen">
-
-
-
-  <!-- Top Editorial Announcement Ribbon -->
-  <div class="bg-gradient-to-r from-[#9BC7E8]/10 via-[#FEF08A]/20 to-[#9BC7E8]/10 border-b border-[#EAE3D9]/60 py-1.5 px-4 text-center text-[11px] sm:text-xs font-medium text-[#4A3E39] flex items-center justify-center gap-2 tracking-wide">
-    <span class="inline-flex items-center gap-1.5">
-      <img src="assets/icons/sparkling.png" class="w-3 h-3 object-contain inline-block" alt="">
-      <span id="announcement-bar-text">Tiệm Bánh Homemade M'Vie Cake • Giao Hàng Tận Nơi Thuận An & TP.HCM</span>
-    </span>
-    <span class="hidden md:inline text-stone-300">•</span>
-    <span class="hidden md:inline-flex items-center gap-1.5 text-stone-500">
-      <img src="assets/icons/clock.png" class="w-3 h-3 object-contain inline-block" alt="Clock">
-      <span id="announcement-sub-text">Vui lòng đặt trước 1-2 ngày để shop chuẩn bị chu đáo nhất</span>
-    </span>
+<body data-theme="gatoflan">
+  <!-- Nền studio theo 4 dòng bánh đặc trưng M'Vie Cake -->
+  <div class="bg">
+    <div class="bg__layer" data-bg="gatoflan"></div>
+    <div class="bg__layer" data-bg="pannacotta"></div>
+    <div class="bg__layer" data-bg="matcha"></div>
+    <div class="bg__layer" data-bg="bltm"></div>
+    <div class="bg__grain"></div>
   </div>
 
-  <!-- Floating Liquid Glass Dynamic Dock Navigation -->
-  <header class="sticky top-2 sm:top-4 z-50 px-3 sm:px-6 transition-all duration-300 pointer-events-none">
-    <div 
-      id="liquid-glass-dock"
-      class="max-w-6xl mx-auto liquid-glass-dock rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between pointer-events-auto"
-    >
-      
-      <!-- Brand / Logo Area -->
-      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#D4AF37]/50 shadow-xs ring-2 ring-white/90 group-hover:scale-105 transition-transform duration-300 bg-white">
-          <img src="assets/logo.jpg" alt="M'Vie Cake Logo" class="store-logo-img w-full h-full object-cover">
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5 leading-none">
-            <span class="store-name-text font-serif-luxury text-base sm:text-lg font-bold text-[#1E1612] group-hover:text-[#3B6998] transition-colors">M’Vie Cake</span>
-            <span class="text-[9px] uppercase tracking-wider bg-gradient-to-r from-[#FEFCE8] to-[#FEF08A] text-amber-950 px-2 py-0.5 rounded-full font-bold border border-[#D4AF37]/30 shadow-xs flex items-center gap-1">
-              <img src="assets/icons/sparkling.png" class="w-2.5 h-2.5 object-contain" alt="">
-              <span class="store-badge-text">Atelier</span>
-            </span>
-          </div>
-          <p class="store-tagline-text text-[10px] text-stone-500 font-medium tracking-wide mt-0.5 hidden sm:block">Haute Pâtisserie Homemade</p>
-        </div>
-      </a>
+  <!-- Chữ lớn chạy ngang phía sau -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marqueeTrack"></div>
+  </div>
 
-      <!-- Desktop Curated Liquid Glass Nav Links (Clean & Uncluttered) -->
-      <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
-        <a href="#menu-section" class="liquid-glass-pill group">
-          <img src="assets/icons/cake.png" class="w-3.5 h-3.5 object-contain opacity-70 group-hover:opacity-100 transition-opacity" alt="">
-          <span>Menu Bánh</span>
-        </a>
-        <a href="#flavors-section" class="liquid-glass-pill group">
-          <img src="assets/icons/cookie.png" class="w-3.5 h-3.5 object-contain opacity-70 group-hover:opacity-100 transition-opacity" alt="">
-          <span>Hương Vị</span>
-        </a>
-        <a href="#price-table" class="liquid-glass-pill group">
-          <img src="assets/icons/price-tag.png" class="w-3.5 h-3.5 object-contain opacity-70 group-hover:opacity-100 transition-opacity" alt="">
-          <span>Bảng Giá & Combo</span>
-        </a>
-        <a href="#custom-cake" class="liquid-glass-pill group">
-          <img src="assets/icons/birthday-cake.png" class="w-3.5 h-3.5 object-contain opacity-70 group-hover:opacity-100 transition-opacity" alt="">
-          <span>Bánh Custom</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
-        </a>
-        <a href="#about" class="liquid-glass-pill group">
-          <img src="assets/icons/heart.png" class="w-3.5 h-3.5 object-contain opacity-70 group-hover:opacity-100 transition-opacity" alt="">
-          <span>Về Gian Bếp</span>
-        </a>
-        <a href="#map" class="liquid-glass-pill group bg-amber-50/70 border border-amber-200/60 hover:bg-amber-100">
-          <img src="assets/icons/marker.png" class="w-3.5 h-3.5 object-contain" alt="">
-          <span class="font-bold text-amber-950">Bản Đồ</span>
-        </a>
+  <!-- Hạt / lá bay tạo chiều sâu -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Header tối giản -->
+  <header class="header">
+    <a href="#home" class="logo" data-link="home">
+      <img src="assets/mvie-logo-transparent.png" alt="M’Vie Cake" class="logo__img" />
+      <span>M’Vie Cake</span>
+    </a>
+    <div class="header__right">
+      <nav class="nav" id="nav">
+        <a href="#home" data-link="home" class="is-active">Trang Chủ</a>
+        <a href="#menu" data-link="menu">Thực Đơn</a>
+        <a href="#shop" data-link="shop">Đặt Bánh</a>
+        <a href="#contact" data-link="contact">Liên Hệ</a>
       </nav>
-
-      <!-- Right Action Cluster -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        
-        <!-- Cart Liquid Bubble Button -->
-        <button 
-          onclick="toggleCart(true)"
-          class="liquid-bubble relative w-10 h-10 rounded-full flex items-center justify-center text-[#1E1612] group"
-          title="Giỏ hàng đã chọn"
-          aria-label="Giỏ hàng"
-        >
-          <img src="assets/icons/shopping-bag.png" class="w-4 h-4 object-contain group-hover:scale-110 transition-transform" alt="Giỏ hàng">
-          <span 
-            id="cart-badge" 
-            class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs border border-white hidden"
-          >0</span>
+      <div class="header__tools">
+        <button class="cart-btn" id="cartBtn" aria-label="Giỏ hàng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
         </button>
-
-        <!-- CTA Order Pill Button (Editorial Espresso Noir with Gold Sheen) -->
-        <a 
-          href="#menu-section"
-          class="relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#1E1612] hover:bg-[#2D231E] text-[#FAF8F5] text-xs uppercase tracking-[0.14em] font-bold shadow-[0_4px_16px_rgba(30,22,18,0.18)] hover:shadow-[0_8px_24px_rgba(30,22,18,0.28)] hover:-translate-y-0.5 transition-all duration-300 border border-[#D4AF37]/35 group overflow-hidden"
-        >
-          <span class="shimmer-effect"></span>
-          <span class="relative z-10 hidden sm:inline">Đặt Bánh</span>
-          <span class="relative z-10 sm:hidden">Menu</span>
-          <span class="relative z-10 w-4 h-4 rounded-full bg-white/10 group-hover:bg-[#FEF08A] group-hover:text-[#1E1612] flex items-center justify-center text-[10px] text-[#FEF08A] transition-all">→</span>
+        <a href="admin.html" class="icon-btn" title="Quản trị CMS" aria-label="Quản trị CMS">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </a>
-
-        <!-- Admin Portal Icon Button -->
-        <a 
-          href="admin.html" 
-          target="_blank"
-          class="liquid-bubble w-10 h-10 rounded-full flex items-center justify-center text-stone-500 hover:text-[#3B6998] group"
-          title="Trang quản trị & đổi ảnh"
-          aria-label="Trang quản trị"
-        >
-          <img src="assets/icons/settings.png" class="w-4 h-4 object-contain group-hover:rotate-45 transition-transform" alt="Admin">
-        </a>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button 
-          id="mobile-menu-btn"
-          class="liquid-bubble lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-[#1E1612] focus:outline-none"
-          aria-label="Toggle menu"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-
-    </div>
-
-    <!-- Mobile Dropdown Navigation (Floating Liquid Glass Sheet) -->
-    <div 
-      id="mobile-menu" 
-      class="hidden lg:hidden max-w-lg mx-auto mt-2.5 liquid-glass-sheet p-5 space-y-1.5 pointer-events-auto"
-    >
-      <div class="px-3 pb-3 mb-2 border-b border-[#EAE3D9]/70 flex items-center justify-between">
-        <span class="font-serif-luxury text-sm font-bold text-[#1E1612]">Danh Mục Tiệm Bánh</span>
-        <span class="text-[10px] uppercase tracking-wider text-[#8C7A6B] font-semibold bg-white/70 px-2.5 py-0.5 rounded-full border border-stone-200/50">M'Vie Cake</span>
-      </div>
-
-      <a href="#hero" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-stone-700 hover:text-[#1E1612] hover:bg-white/80 transition-all font-medium text-xs">
-        <img src="assets/icons/sparkling.png" class="w-4 h-4 object-contain" alt="">
-        <span>Trang Chủ</span>
-      </a>
-      <a href="#menu-section" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-stone-700 hover:text-[#1E1612] hover:bg-white/80 transition-all font-medium text-xs">
-        <img src="assets/icons/cake.png" class="w-4 h-4 object-contain" alt="">
-        <span>Menu Bánh Nhà M'Vie</span>
-      </a>
-      <a href="#flavors-section" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-stone-700 hover:text-[#1E1612] hover:bg-white/80 transition-all font-medium text-xs">
-        <img src="assets/icons/cookie.png" class="w-4 h-4 object-contain" alt="">
-        <span>Hương Vị Đặc Trưng</span>
-      </a>
-      <a href="#price-table" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-stone-700 hover:text-[#1E1612] hover:bg-white/80 transition-all font-medium text-xs">
-        <img src="assets/icons/price-tag.png" class="w-4 h-4 object-contain" alt="">
-        <span>Bảng Giá & Combo Tiết Kiệm</span>
-      </a>
-      <a href="#custom-cake" class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-stone-700 hover:text-[#1E1612] hover:bg-white/80 transition-all font-medium text-xs">
-        <div class="flex items-center gap-3">
-          <img src="assets/icons/birthday-cake.png" class="w-4 h-4 object-contain" alt="">
-          <span>Bánh Sinh Nhật Theo Yêu Cầu</span>
-        </div>
-        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
-      </a>
-      <a href="#about" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-stone-700 hover:text-[#1E1612] hover:bg-white/80 transition-all font-medium text-xs">
-        <img src="assets/icons/heart.png" class="w-4 h-4 object-contain" alt="">
-        <span>Câu Chuyện Gian Bếp M'Vie</span>
-      </a>
-      <a href="#feedbacks" class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-stone-700 hover:text-[#1E1612] hover:bg-white/80 transition-all font-medium text-xs">
-        <img src="assets/icons/star.png" class="w-4 h-4 object-contain" alt="">
-        <span>Cảm Nhận Khách Hàng</span>
-      </a>
-      <a href="#map" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-[#1E1612] bg-[#FEF08A]/40 border border-[#FEF08A] hover:bg-[#FEF08A]/60 transition-all font-bold text-xs">
-        <div class="flex items-center gap-3">
-          <img src="assets/icons/marker.png" class="w-4 h-4 object-contain" alt="">
-          <span>Bản Đồ & Vị Trí Tiệm M'Vie</span>
-        </div>
-        <span class="text-[10px] bg-[#FEF08A] text-amber-950 px-2 py-0.5 rounded-full font-bold shadow-2xs">Google Maps</span>
-      </a>
-
-      <!-- Quick Action Row at bottom of mobile sheet -->
-      <div class="pt-3 mt-2 border-t border-[#EAE3D9]/70 grid grid-cols-2 gap-2">
-        <a 
-          href="https://m.me/61589434797320" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-[#1E1612] text-white text-[11px] font-bold uppercase tracking-wider shadow-xs hover:bg-[#3B6998] transition-colors"
-        >
-          <img src="assets/icons/messenger.png" class="w-3.5 h-3.5 object-contain brightness-0 invert" alt="">
-          <span>Nhắn Tin</span>
-        </a>
-        <a 
-          href="admin.html" 
-          target="_blank"
-          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full bg-white/90 border border-stone-200 text-stone-700 text-[11px] font-bold shadow-xs hover:bg-white transition-colors"
-        >
-          <img src="assets/icons/settings.png" class="w-3.5 h-3.5 object-contain" alt="">
-          <span>Quản Trị</span>
-        </a>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section: Haute Pâtisserie Editorial Luxury Experience -->
-  <section id="hero" class="relative overflow-hidden pt-12 pb-18 lg:pt-20 lg:pb-28 bg-[#FAF8F5]">
-    
-    <!-- Editorial Atmosphere Ambient Lighting (Subtle Champagne Gold & Atelier Blue Auras) -->
-    <div class="luxury-glow-blue absolute -top-24 -left-20 w-[34rem] h-[34rem] rounded-full blur-3xl pointer-events-none -z-10"></div>
-    <div class="luxury-glow-champagne absolute top-1/4 right-0 w-[32rem] h-[32rem] rounded-full blur-3xl pointer-events-none -z-10"></div>
-    <div class="absolute bottom-0 left-1/3 w-[26rem] h-[26rem] bg-[#FFF1F2]/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <!-- Màn chuyển trang mượt mà -->
+  <div class="curtain" id="curtain"></div>
 
-    <!-- Architectural Micro Dot Grid (Haute Pâtisserie Canvas Texture) -->
-    <div class="absolute inset-0 bg-[radial-gradient(#1E1612_0.75px,transparent_0.75px)] [background-size:24px_24px] opacity-[0.035] pointer-events-none -z-10"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-        
-        <!-- Left Column: Editorial Brand Story & Haute Pâtisserie Call-to-Action -->
-        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
-          
-          <!-- Atelier Haute Pâtisserie Tagline Eyebrow -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full atelier-seal backdrop-blur-md">
-            <span class="flex h-2 w-2 relative">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]"></span>
-            </span>
-            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-semibold text-[#8C7A6B]">
-              Haute Pâtisserie Artisanale
-            </span>
-            <span class="text-[#D4AF37] text-xs leading-none">•</span>
-            <span id="hero-badge-text" class="text-xs font-semibold text-[#2D231E] tracking-tight">
-              Tiệm Bánh Homemade M’Vie Cake • An Thạnh 73, Thuận An
-            </span>
-          </div>
-
-          <!-- Editorial Main Headline (Couture Serif Typography) -->
-          <h1 class="font-serif-luxury text-3xl sm:text-5xl lg:text-[3.75rem] text-[#1E1612] font-normal tracking-tight leading-[1.14]">
-            <span id="hero-title-line1" class="block font-medium drop-shadow-xs">Ngọt Lành Từng Giây,</span>
-            <span class="block mt-1 sm:mt-2 text-[#2D231E]">
-              Thăng Hoa Cùng 
-              <span class="relative inline-block font-normal italic text-[#3B6998] hover:text-[#234974] transition-colors duration-300" id="hero-title-highlight">
-                M’Vie Cake
-                <span class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-[#9BC7E8] via-[#FEF08A] to-[#9BC7E8] rounded-full opacity-80"></span>
-              </span>
-            </span>
-            <span id="hero-title-line2" class="block font-sans text-xs sm:text-sm uppercase tracking-[0.22em] text-[#8C7A6B] font-bold mt-4">
-              Bánh Tươi Nướng Mới Mỗi Ngày • Công Thức Thanh Ngọt Thủ Công
-            </span>
-          </h1>
-
-          <!-- Trau Chuốt Editorial Description (Vogue Gourmet Style) -->
-          <p id="hero-subtitle-text" class="text-[#655952] text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
-            Mời bạn thưởng thức những món tráng miệng homemade ngọt dịu đặc trưng của M’Vie Cake: Gato Flan đậm vị Choco & Matcha, Panna Cotta hũ sốt trái cây tươi mát, Bánh Flan truyền thống béo mịn và Set Cupcake xinh xắn.
-          </p>
-
-          <!-- Hidden storage for policy bindings to preserve Admin CMS editing -->
-          <div class="hidden">
-            <span id="hero-policy-title">Lưu ý đặt bánh từ M'Vie Cake:</span>
-            <div id="hero-policy-note">• Đối với bánh trang trí sinh nhật, giá có thể thay đổi tùy theo mẫu trang trí và yêu cầu riêng của khách hàng.<br>• Bạn vui lòng <strong>đặt bánh trước 1-2 ngày</strong> để shop chuẩn bị chu đáo hơn cho mình ạ!</div>
-          </div>
-
-          <!-- Luxury Haute Pâtisserie CTA Buttons -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-            <!-- Primary CTA Button: Deep Espresso Noir with Gold Edge & Shimmer -->
-            <a 
-              href="#menu-section"
-              class="relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#1E1612] hover:bg-[#2D231E] text-[#FAF8F5] text-xs uppercase tracking-[0.16em] font-bold shadow-[0_12px_28px_rgba(30,22,18,0.22)] hover:shadow-[0_18px_36px_rgba(30,22,18,0.32)] hover:-translate-y-0.5 transition-all duration-300 border border-[#D4AF37]/40 group overflow-hidden"
-            >
-              <span class="shimmer-effect"></span>
-              <span id="hero-cta-primary" class="relative z-10">Xem Menu & Bảng Giá</span>
-              <span class="relative z-10 w-6 h-6 rounded-full bg-white/10 group-hover:bg-[#FEF08A] group-hover:text-[#1E1612] flex items-center justify-center text-xs text-[#FEF08A] group-hover:translate-x-1 transition-all duration-300">→</span>
-            </a>
-
-            <!-- Secondary CTA Button: Atelier Glass Pearl Pill with Sparkling Accent -->
-            <a 
-              href="#custom-cake"
-              class="relative inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white/85 hover:bg-white text-[#2D231E] text-xs uppercase tracking-[0.16em] font-bold shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 border border-[#E8DCC8] hover:border-[#D4AF37]/60 group"
-            >
-              <img src="assets/icons/sparkling.png" class="w-4 h-4 object-contain group-hover:rotate-12 transition-transform opacity-90" alt="">
-              <span id="hero-cta-secondary">Đặt Bánh Sinh Nhật Custom</span>
-            </a>
-
-            <!-- Tertiary CTA: Direct Google Map Shortcut Button -->
-            <a 
-              href="#map"
-              class="relative inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-amber-50/90 hover:bg-amber-100 text-amber-950 text-xs uppercase tracking-[0.14em] font-bold shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 border border-amber-200/80 group"
-            >
-              <img src="assets/icons/marker.png" class="w-4 h-4 object-contain group-hover:scale-110 transition-transform" alt="">
-              <span>Xem Bản Đồ 📍</span>
-            </a>
-          </div>
-
-          <!-- 3 Huy Hiệu Cam Kết Thượng Hạng (3 Pillars of Haute Pâtisserie) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-8 mt-4 border-t border-[#EAE3D9] max-w-2xl mx-auto lg:mx-0">
-            
-            <!-- Pillar 1: Nguyên Liệu Thượng Hạng -->
-            <div class="commitment-card card-3d rounded-2xl p-4 sm:p-5 flex items-center sm:items-start text-left gap-3.5 group">
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#FEFCE8] to-[#FEF08A] flex items-center justify-center shrink-0 border border-[#D4AF37]/30 shadow-xs group-hover:scale-110 transition-transform layer-3d-z1">
-                <img src="assets/icons/guarantee.png" class="w-5 h-5 object-contain" alt="Nguyên liệu">
-              </div>
-              <div class="layer-3d-z1">
-                <p class="font-serif-luxury text-xs sm:text-[13px] font-bold text-[#1E1612] leading-tight">
-                  Nguyên Liệu Thượng Hạng
-                </p>
-                <p class="text-[10px] sm:text-[11px] text-[#7A6E65] font-medium leading-snug mt-1">
-                  100% bơ sữa nhập & trứng tươi loại 1
-                </p>
-              </div>
-            </div>
-
-            <!-- Pillar 2: Nướng Tươi Thủ Công -->
-            <div class="commitment-card card-3d rounded-2xl p-4 sm:p-5 flex items-center sm:items-start text-left gap-3.5 group">
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#EEF7FD] to-[#D7ECFB] flex items-center justify-center shrink-0 border border-[#9BC7E8]/40 shadow-xs group-hover:scale-110 transition-transform layer-3d-z1">
-                <img src="assets/icons/chef-hat.png" class="w-5 h-5 object-contain" alt="Nướng tươi">
-              </div>
-              <div class="layer-3d-z1">
-                <p class="font-serif-luxury text-xs sm:text-[13px] font-bold text-[#1E1612] leading-tight">
-                  Nướng Tươi Thủ Công
-                </p>
-                <p class="text-[10px] sm:text-[11px] text-[#7A6E65] font-medium leading-snug mt-1">
-                  Ra lò từng mẻ nhỏ ẩm mịn trong ngày
-                </p>
-              </div>
-            </div>
-
-            <!-- Pillar 3: Công Thức Thanh Ngọt Ít Đường -->
-            <div class="commitment-card card-3d rounded-2xl p-4 sm:p-5 flex items-center sm:items-start text-left gap-3.5 group">
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#FFF1F2] to-[#FFE4E6] flex items-center justify-center shrink-0 border border-[#FDA4AF]/40 shadow-xs group-hover:scale-110 transition-transform layer-3d-z1">
-                <img src="assets/icons/heart.png" class="w-5 h-5 object-contain" alt="Ít đường">
-              </div>
-              <div class="layer-3d-z1">
-                <p class="font-serif-luxury text-xs sm:text-[13px] font-bold text-[#1E1612] leading-tight">
-                  Thanh Ngọt Ít Đường
-                </p>
-                <p class="text-[10px] sm:text-[11px] text-[#7A6E65] font-medium leading-snug mt-1">
-                  Giảm 40% đường, vị thanh tao dịu nhẹ
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Right Column: Haute Pâtisserie Editorial Showcase Frame -->
-        <div class="lg:col-span-5 relative mt-6 lg:mt-0" id="hero-showcase-container">
-          
-          <!-- Top Floating French Atelier Medallion -->
-          <div class="absolute -top-6 -right-3 sm:-right-4 z-20 atelier-seal px-4 py-2 rounded-2xl shadow-[0_12px_30px_rgba(45,35,30,0.12)] animate-float flex items-center gap-3">
-            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FEF08A] to-[#FDE047] flex items-center justify-center shadow-xs shrink-0 border border-[#D4AF37]/40">
-              <img src="assets/icons/sparkling.png" class="w-4 h-4 object-contain" alt="Artisan">
-            </div>
-            <div class="text-left">
-              <p class="font-serif-luxury text-xs font-bold text-[#1E1612] tracking-wide leading-tight">Pâtisserie d’Art</p>
-              <p class="text-[9px] uppercase tracking-[0.18em] text-[#8C7A6B] font-semibold">Tươi Mới Mỗi Ngày</p>
-            </div>
-          </div>
-
-          <!-- Main Gallery Showcase Frame (Double Museum Passe-Partout Bevel) -->
-          <div class="luxury-passepartout luxury-shimmer-wrap relative rounded-[2.5rem] p-3 sm:p-4">
-            
-            <div id="hero-card-wrapper" class="rounded-[2rem] overflow-hidden aspect-[4/5] bg-stone-100 relative group cursor-pointer select-none ring-1 ring-black/5 shadow-inner">
-              
-              <!-- Main Rotating Cake Image -->
-              <img 
-                id="hero-main-img"
-                src="assets/gato-flan-choco.jpg" 
-                alt="Gato Flan M'Vie" 
-                class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out"
-              >
-              
-              <!-- Haute Pâtisserie Card Overlay -->
-              <div id="hero-card-overlay" class="absolute inset-0 bg-gradient-to-t from-[#120D0A]/92 via-[#1E1612]/40 to-transparent flex flex-col justify-end p-5 sm:p-7 text-white transition-all duration-300">
-                
-                <!-- Top Badge + Live Deal Indicator -->
-                <div class="flex items-center justify-between mb-2.5 gap-2">
-                  <span id="hero-img-badge-wrap" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-amber-950 text-xs font-bold shadow-sm tracking-wide">
-                    <img id="hero-badge-icon" src="assets/icons/sparkling.png" class="w-3.5 h-3.5 object-contain" alt="">
-                    <span id="hero-img-badge">Món Tủ Signature</span>
-                  </span>
-
-                  <!-- Live Deal Pill with Emerald Pulse -->
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-[10px] font-semibold text-white/95 border border-white/20 uppercase tracking-widest">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>Haute Sélection</span>
-                  </div>
-                </div>
-
-                <!-- Product Title in Elegant Editorial Serif -->
-                <h3 id="hero-img-title" class="font-serif-luxury text-xl sm:text-2xl lg:text-[1.75rem] font-medium leading-snug tracking-wide text-[#FAF8F5] drop-shadow-md">
-                  Gato Flan Choco & Matcha
-                </h3>
-                
-                <!-- Product Pricing / Subtitle -->
-                <p id="hero-img-sub" class="text-xs sm:text-[13px] text-stone-200 mt-1.5 leading-relaxed font-light tracking-wide">
-                  Size nhỏ 30k - 35k • Ổ lớn sinh nhật 160k - 200k
-                </p>
-
-                <!-- Footer with Deal Progress Dots & Haute Arrows -->
-                <div class="flex items-center justify-between pt-3.5 mt-3.5 border-t border-white/20 text-xs">
-                  <div id="hero-deal-dots" class="flex items-center gap-1.5">
-                    <!-- Dots dynamically rendered -->
-                  </div>
-                  
-                  <div class="flex items-center gap-2" onclick="event.stopPropagation()">
-                    <button 
-                      id="hero-deal-prev" 
-                      class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-sm font-semibold text-white transition-all active:scale-95 border border-white/25 shadow-xs"
-                      title="Deal trước"
-                      aria-label="Deal trước"
-                    >‹</button>
-                    <button 
-                      id="hero-deal-next" 
-                      class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-sm font-semibold text-white transition-all active:scale-95 border border-white/25 shadow-xs"
-                      title="Deal ngẫu nhiên kế tiếp"
-                      aria-label="Deal kế tiếp"
-                    >›</button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-
-          <!-- Floating Concierge Recommendation Card (Bottom Left) -->
-          <div id="hero-floating-badge" class="absolute -bottom-6 -left-3 sm:-left-6 z-20 bg-white/95 backdrop-blur-md p-3.5 sm:p-4 rounded-[1.75rem] shadow-[0_16px_36px_rgba(30,22,18,0.14)] border border-[#E8DCC8] max-w-[17rem] sm:max-w-xs cursor-pointer hover:scale-105 hover:-translate-y-1 transition-all duration-300 group">
-            <div class="flex items-center gap-3">
-              <div id="floating-badge-icon-box" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#EEF7FD] to-[#D7ECFB] flex items-center justify-center shrink-0 shadow-xs border border-[#9BC7E8]/30 group-hover:rotate-6 transition-transform">
-                <img id="floating-badge-icon" src="assets/icons/jelly.png" class="w-6 h-6 object-contain" alt="Flan">
-              </div>
-              <div class="text-left">
-                <div class="flex items-center gap-1.5 mb-0.5">
-                  <span class="text-[9px] uppercase tracking-wider font-bold text-[#8C7A6B] bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-[#E8DCC8]/70">Gợi Ý Hôm Nay</span>
-                </div>
-                <p id="floating-badge-title" class="font-serif-luxury font-bold text-xs sm:text-sm text-[#1E1612] leading-tight">Flan Caramel Béo Ngậy</p>
-                <p id="floating-badge-sub" class="text-[10px] sm:text-[11px] text-[#7A6E65] font-medium mt-0.5">Set 10 cái chỉ 85k ngọt dịu</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
+  <!-- ================= TRANG CHỦ (HERO 3 CỘT) ================= -->
+  <main class="hero view" data-view="home">
+    <section class="hero__left">
+      <p class="hero__eyebrow">An Thạnh 73 · Thuận An · 09:00 – 20:30</p>
+      <h1 class="title" id="title"></h1>
+      <p class="desc" id="desc"></p>
+      <div class="hero__actions">
+        <a href="#shop" class="btn" id="orderBtn"><span>Đặt Bánh Ngay</span></a>
+        <a href="#menu" class="btn--ghost-link">Xem Thực Đơn</a>
       </div>
+    </section>
+
+    <section class="hero__center">
+      <div class="cup-glow"></div>
+      <div class="cup-stage" id="cupStage"></div>
+    </section>
+
+    <section class="hero__right">
+      <h2 class="tagline">Ngọt Dịu Thanh Mát</h2>
+      <p class="tagline-desc">Made with love · Nướng mới thủ công mỗi ngày.<br />Ít ngọt, thanh béo từ bơ sữa nhập &amp; trứng tươi loại 1.</p>
+      <div class="thumbs" id="thumbs" role="tablist"></div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </section>
+  </main>
+
+  <!-- ================= THỰC ĐƠN (MENU V7 + SINH NHẬT) ================= -->
+  <section class="page view" data-view="menu" hidden>
+    <div class="page__inner">
+      <header class="page__head">
+        <p class="eyebrow" data-anim>Thực Đơn M’Vie Cake</p>
+        <h1 class="page__title" data-anim>Ngọt Dịu Thanh Mát, <em>Made With Love</em></h1>
+        <p class="page__lead" data-anim>Bánh tươi làm mới mỗi ngày từ nguyên liệu tuyển chọn. Đóng gói giữ lạnh cẩn thận giao khu vực Thuận An, Dĩ An &amp; TP.HCM.</p>
+      </header>
+
+      <div class="menu-section-head" data-anim>
+        <h2>Bánh Tươi Mỗi Ngày</h2>
+        <span>Nhận order 09:00 – 20:30</span>
+      </div>
+      <div class="menu-grid" id="menuDailyGrid"></div>
+
+      <div class="menu-section-head menu-section-head--spaced" data-anim>
+        <h2>Bánh Sinh Nhật Đặt Trước</h2>
+        <span>Vui lòng đặt trước 1–2 ngày · Kèm nến &amp; dao đĩa</span>
+      </div>
+      <div class="menu-grid" id="menuBirthdayGrid"></div>
     </div>
   </section>
 
-  <!-- SECTION: "OUR FLAVORS" (Món Bánh Nổi Bật - Clean Horizontal Strip like Scooply) -->
-  <section id="flavors-section" class="py-14 bg-white border-y border-stone-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-3">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2D231E]">Hương Vị Đặc Trưng</h2>
-          <p class="text-stone-500 text-xs sm:text-sm mt-1">Những món tráng miệng homemade được yêu thích nhất tại M'Vie Cake</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <span class="sm:hidden text-[11px] font-bold text-stone-400 bg-stone-100 px-2.5 py-1 rounded-full flex items-center gap-1">
-            <span>Vuốt ngang</span>
-            <span>👉</span>
-          </span>
-          <a href="#menu-section" class="text-xs font-bold text-[#6CAAD8] hover:underline flex items-center gap-1 group">
-            <span>Xem Toàn Bộ Menu</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </a>
-        </div>
+  <!-- ================= ĐẶT BÁNH (SHOP) ================= -->
+  <section class="page view" data-view="shop" hidden>
+    <div class="page__inner">
+      <header class="page__head">
+        <p class="eyebrow" data-anim>Đặt Bánh Online</p>
+        <h1 class="page__title" data-anim>Chọn Vị &amp; Size, <em>Gửi Đơn Nhanh</em></h1>
+        <p class="page__lead" data-anim>Chọn size trực tiếp trên từng món bánh, thêm vào giỏ và gửi đơn 1 chạm qua Messenger M’Vie Cake.</p>
+      </header>
+
+      <div class="filters" id="filters" data-anim>
+        <button class="filter is-active" data-filter="all">Tất Cả</button>
+        <button class="filter" data-filter="gatoflan">Gato Flan</button>
+        <button class="filter" data-filter="pannacotta">Panna Cotta</button>
+        <button class="filter" data-filter="sukem">Su Kem</button>
+        <button class="filter" data-filter="bltm">Bông Lan Trứng Muối</button>
+        <button class="filter" data-filter="birthday">Bánh Sinh Nhật</button>
       </div>
 
-      <!-- 8 Circular Flavor Items Row (Swipeable on mobile, Grid on tablet/desktop) -->
-      <div class="horizontal-scroll-fade">
-        <div class="flex overflow-x-auto no-scrollbar gap-4 sm:grid sm:grid-cols-4 lg:grid-cols-8 sm:gap-6 text-center pb-3 px-1 snap-x scroll-smooth">
-          
-          <!-- Flavor 1 -->
-        <button onclick="quickFilterFromFlavor('gatoflan')" class="group flex flex-col items-center shrink-0 w-20 sm:w-auto snap-start focus:outline-none">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-[#9BC7E8] to-[#FEF08A] shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all">
-            <img src="assets/gato-flan-choco.jpg" alt="Gato Flan Choco" class="w-full h-full rounded-full object-cover">
-          </div>
-          <span class="font-bold text-xs text-[#2D231E] group-hover:text-[#6CAAD8] transition-colors mt-2.5 line-clamp-1">Flan Choco</span>
-          <span class="text-[11px] font-semibold text-stone-400">30k / cái</span>
-        </button>
-
-        <!-- Flavor 2 -->
-        <button onclick="quickFilterFromFlavor('gatoflan')" class="group flex flex-col items-center shrink-0 w-20 sm:w-auto snap-start focus:outline-none">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-[#9BC7E8] to-emerald-200 shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all">
-            <img src="assets/cake-matcha.jpg" alt="Gato Flan Matcha" class="w-full h-full rounded-full object-cover">
-          </div>
-          <span class="font-bold text-xs text-[#2D231E] group-hover:text-[#6CAAD8] transition-colors mt-2.5 line-clamp-1">Flan Matcha</span>
-          <span class="text-[11px] font-semibold text-stone-400">30k / cái</span>
-        </button>
-
-        <!-- Flavor 3 -->
-        <button onclick="quickFilterFromFlavor('gatoflan')" class="group flex flex-col items-center shrink-0 w-20 sm:w-auto snap-start focus:outline-none">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-emerald-300 to-[#FEF08A] shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all">
-            <img src="assets/cake-matcha.jpg" alt="Full Matcha" class="w-full h-full rounded-full object-cover">
-          </div>
-          <span class="font-bold text-xs text-[#2D231E] group-hover:text-[#6CAAD8] transition-colors mt-2.5 line-clamp-1">Full Matcha</span>
-          <span class="text-[11px] font-semibold text-stone-400">35k / cái</span>
-        </button>
-
-        <!-- Flavor 4 -->
-        <button onclick="quickFilterFromFlavor('flan')" class="group flex flex-col items-center shrink-0 w-20 sm:w-auto snap-start focus:outline-none">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-amber-300 to-[#FEF08A] shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all">
-            <img src="assets/flan-caramel.jpg" alt="Flan Caramel" class="w-full h-full rounded-full object-cover">
-          </div>
-          <span class="font-bold text-xs text-[#2D231E] group-hover:text-[#6CAAD8] transition-colors mt-2.5 line-clamp-1">Flan Truyền Thống</span>
-          <span class="text-[11px] font-semibold text-stone-400">85k / Set 10</span>
-        </button>
-
-        <!-- Flavor 5 -->
-        <button onclick="quickFilterFromFlavor('pannacotta')" class="group flex flex-col items-center shrink-0 w-20 sm:w-auto snap-start focus:outline-none">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-rose-200 to-[#9BC7E8] shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all">
-            <img src="assets/panna-cotta-jars.jpg" alt="Panna Cotta 50ml" class="w-full h-full rounded-full object-cover">
-          </div>
-          <span class="font-bold text-xs text-[#2D231E] group-hover:text-[#6CAAD8] transition-colors mt-2.5 line-clamp-1">Panna Cotta 50ml</span>
-          <span class="text-[11px] font-semibold text-stone-400">8k / hũ</span>
-        </button>
-
-        <!-- Flavor 6 -->
-        <button onclick="quickFilterFromFlavor('pannacotta')" class="group flex flex-col items-center shrink-0 w-20 sm:w-auto snap-start focus:outline-none">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-[#9BC7E8] to-purple-200 shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all">
-            <img src="assets/panna-cotta.jpg" alt="Panna Cotta 120ml" class="w-full h-full rounded-full object-cover">
-          </div>
-          <span class="font-bold text-xs text-[#2D231E] group-hover:text-[#6CAAD8] transition-colors mt-2.5 line-clamp-1">Panna Cotta 120ml</span>
-          <span class="text-[11px] font-semibold text-stone-400">12k / hũ</span>
-        </button>
-
-        <!-- Flavor 7 -->
-        <button onclick="quickFilterFromFlavor('cupcake')" class="group flex flex-col items-center shrink-0 w-20 sm:w-auto snap-start focus:outline-none">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-pink-300 to-[#FEF08A] shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all">
-            <img src="assets/cupcake-set.jpg" alt="Set Cupcake" class="w-full h-full rounded-full object-cover">
-          </div>
-          <span class="font-bold text-xs text-[#2D231E] group-hover:text-[#6CAAD8] transition-colors mt-2.5 line-clamp-1">Set Cupcake</span>
-          <span class="text-[11px] font-semibold text-stone-400">110k / Set 4</span>
-        </button>
-
-        <!-- Flavor 8 -->
-        <button onclick="quickFilterFromFlavor('birthday')" class="group flex flex-col items-center shrink-0 w-20 sm:w-auto snap-start focus:outline-none">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-[#9BC7E8] to-amber-200 shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all">
-            <img src="assets/cake-custom-vintage.jpg" alt="Bánh Sinh Nhật" class="w-full h-full rounded-full object-cover">
-          </div>
-          <span class="font-bold text-xs text-[#2D231E] group-hover:text-[#6CAAD8] transition-colors mt-2.5 line-clamp-1">Bánh Custom</span>
-          <span class="text-[11px] font-semibold text-stone-400">Theo yêu cầu</span>
-        </button>
-
-      </div>
-      </div>
+      <div class="shop-grid" id="shopGrid"></div>
     </div>
   </section>
 
-  <!-- SECTION: 2-COLUMN PROMO BANNERS (Mirrors Scooply's "Special Today" & "Custom Cakes") -->
-  <section id="promos-section" class="py-20 lg:py-28 bg-[#FAF8F5]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-        
-        <!-- Promo Banner 1: Combo Tiệc Trà & Hũ Panna Cotta -->
-        <div class="card-3d rounded-[2.5rem] p-8 sm:p-10 lg:p-12 bg-[#EEF7FD] border border-[#9BC7E8]/40 shadow-[0_16px_36px_rgba(45,35,30,0.06)] hover:shadow-[0_24px_48px_rgba(45,35,30,0.12)] flex flex-col sm:flex-row items-center justify-between gap-6 overflow-hidden relative group">
-          <div class="space-y-4 z-10 sm:max-w-[60%] layer-3d-z1">
-            <span class="inline-block text-[11px] font-bold tracking-[0.2em] text-[#3B6998] uppercase bg-white/80 px-3 py-1 rounded-full border border-[#9BC7E8]/30">ƯU ĐÃI TIỆC TRÀ</span>
-            <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#1E1612] leading-tight">
-              Combo Panna Cotta & Flan Tiết Kiệm
-            </h3>
-            <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed">
-              Set 10 - 20 hũ sốt trái cây tươi mát & Flan thơm ngậy. Tiết kiệm đến 30k cho tiệc sinh nhật & hội họp gia đình!
-            </p>
-            <div class="pt-2 layer-3d-z2">
-              <a 
-                href="#price-table" 
-                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E1612] text-white text-xs uppercase tracking-wider font-bold hover:bg-[#3B6998] transition-all shadow-md hover:-translate-y-0.5"
-              >
-                <span>Xem Bảng Giá Combo</span>
-                <span>→</span>
-              </a>
-            </div>
+  <!-- ================= LIÊN HỆ & BẢN ĐỒ ================= -->
+  <section class="page view" data-view="contact" hidden>
+    <div class="page__inner contact">
+      <div class="contact__info">
+        <p class="eyebrow" data-anim>Liên Hệ &amp; Chỉ Đường</p>
+        <h1 class="page__title" data-anim>Ghé Tiệm <em>M’Vie Cake</em></h1>
+        <p class="page__lead" data-anim>Tư vấn mẫu bánh sinh nhật custom, combo tiệc trà số lượng lớn hoặc giao hỏa tốc giữ lạnh — inbox tiệm phản hồi nhanh nhất!</p>
+
+        <dl class="info-list">
+          <div data-anim>
+            <dt>Địa Chỉ</dt>
+            <dd>An Thạnh 73, Thuận An<br />Bình Dương / TP. HCM</dd>
           </div>
-          <div class="w-44 sm:w-52 aspect-square rounded-[2rem] overflow-hidden shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-500 border-2 border-white layer-3d-z1">
-            <img src="assets/panna-cotta-jars.jpg" alt="Combo Panna Cotta" class="w-full h-full object-cover">
+          <div data-anim>
+            <dt>Giờ Mở Cửa</dt>
+            <dd>09:00 – 20:30 mỗi ngày<br />Bánh sinh nhật đặt trước 1–2 ngày</dd>
           </div>
-        </div>
-
-        <!-- Promo Banner 2: Bánh Sinh Nhật Custom -->
-        <div class="card-3d rounded-[2.5rem] p-8 sm:p-10 lg:p-12 bg-white border border-[#E8DCC8] shadow-[0_16px_36px_rgba(45,35,30,0.06)] hover:shadow-[0_24px_48px_rgba(45,35,30,0.12)] flex flex-col sm:flex-row items-center justify-between gap-6 overflow-hidden relative group">
-          <div class="space-y-4 z-10 sm:max-w-[60%] layer-3d-z1">
-            <span class="inline-block text-[11px] font-bold tracking-[0.2em] text-[#9A6B3D] uppercase bg-[#FAF8F5] px-3 py-1 rounded-full border border-[#E8DCC8]">THIẾT KẾ RIÊNG</span>
-            <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#1E1612] leading-tight">
-              Bánh Sinh Nhật Trang Trí Theo Yêu Cầu
-            </h3>
-            <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed">
-              Nhận decor ổ Gato Flan lớn, Bánh Bento và Set Cupcake xinh xắn theo mẫu của bạn. Đặt trước 1-2 ngày để tiệm chuẩn bị chu đáo!
-            </p>
-            <div class="pt-2 layer-3d-z2">
-              <a 
-                href="#custom-cake" 
-                class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white border border-[#1E1612] text-[#1E1612] text-xs uppercase tracking-wider font-bold hover:bg-[#1E1612] hover:text-white transition-all shadow-xs hover:-translate-y-0.5"
-              >
-                <span>Gửi Mẫu Bánh Custom</span>
-                <span>→</span>
-              </a>
-            </div>
+          <div data-anim>
+            <dt>Messenger</dt>
+            <dd><a href="https://m.me/61589434797320" target="_blank" rel="noopener noreferrer">Nhắn tin M’Vie Cake ↗</a></dd>
           </div>
-          <div class="w-44 sm:w-52 aspect-square rounded-[2rem] overflow-hidden shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-500 relative border-2 border-white layer-3d-z1">
-            <img src="assets/cake-custom-vintage.jpg" alt="Bánh Sinh Nhật Custom" class="w-full h-full object-cover">
-            <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-full text-[10px] font-bold text-stone-800 shadow-xs border border-stone-200">
-              Decor theo mẫu ♡
-            </div>
+          <div data-anim>
+            <dt>Fanpage &amp; Maps</dt>
+            <dd>
+              <a href="https://www.facebook.com/profile.php?id=61589434797320" target="_blank" rel="noopener noreferrer">Facebook M’Vie</a> ·
+              <a href="https://maps.google.com/?cid=7208207137531774292" target="_blank" rel="noopener noreferrer">Chỉ đường ↗</a>
+            </dd>
           </div>
-        </div>
+        </dl>
 
-      </div>
-
-    </div>
-  </section>
-
-
-
-  <!-- Section 2: Menu Chuẩn Của M'Vie Cake -->
-  <section id="menu-section" class="py-20 lg:py-32 bg-white border-y border-stone-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header -->
-      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#3B6998] bg-[#EEF7FD] px-4 py-1.5 rounded-full border border-[#9BC7E8]/30 inline-block">
-          Menu Chính Thức
-        </span>
-        <h2 class="font-serif-luxury text-3xl sm:text-5xl font-medium text-[#1E1612]">
-          Thực Đơn Món Bánh Nhà M’Vie
-        </h2>
-        <p class="text-stone-500 text-sm sm:text-base leading-relaxed">
-          Menu chuẩn từ tiệm với giá niêm yết rõ ràng, nhiều phân loại size và set combo tiết kiệm.
-        </p>
-      </div>
-
-      <!-- Menu Quick Search & Taste Chips -->
-      <div class="max-w-xl mx-auto mb-10 px-2 space-y-4">
-        <div class="relative">
-          <input 
-            type="text" 
-            id="menu-search-input" 
-            oninput="handleMenuSearch(this.value)"
-            placeholder="Tìm theo tên bánh, vị matcha, choco, sốt đào..."
-            class="w-full pl-12 pr-10 py-3.5 rounded-full bg-stone-50/90 border border-stone-200/90 text-sm text-stone-800 placeholder-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#9BC7E8] focus:border-transparent transition-all shadow-xs"
-          >
-          <div class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          </div>
-          <button 
-            id="menu-search-clear" 
-            onclick="clearMenuSearch()"
-            class="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 hidden text-xs font-bold p-1 rounded-full hover:bg-stone-100"
-            title="Xóa tìm kiếm"
-          >✕</button>
-        </div>
-        
-        <!-- Quick Taste Filter Chips -->
-        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
-          <span class="text-[11px] font-bold text-stone-400 uppercase tracking-wider mr-1">Gu vị giác:</span>
-          <button onclick="filterByTaste('')" class="taste-chip active px-3.5 py-1.5 rounded-full font-bold bg-[#1E1612] text-white border border-[#1E1612] transition-all">Tất cả</button>
-          <button onclick="filterByTaste('matcha')" class="taste-chip px-3.5 py-1.5 rounded-full font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-all">Matcha 🍵</button>
-          <button onclick="filterByTaste('choco')" class="taste-chip px-3.5 py-1.5 rounded-full font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-all">Sô-cô-la 🍫</button>
-          <button onclick="filterByTaste('caramel')" class="taste-chip px-3.5 py-1.5 rounded-full font-semibold bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100 transition-all">Caramel béo 🍮</button>
-          <button onclick="filterByTaste('ít ngọt')" class="taste-chip px-3.5 py-1.5 rounded-full font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition-all">Ít ngọt thanh 🍃</button>
+        <div class="map-frame" data-anim>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2568.1132289326024!2d106.69651170981918!3d10.9481456260313!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d7005a9e705f%3A0x64087ad7c83fc554!2sM'Vie%20Cake!5e1!3m2!1svi!2s!4v1792040624750!5m2!1svi!2s"
+            loading="lazy"
+            allowfullscreen=""
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Bản đồ M'Vie Cake Thuận An"
+          ></iframe>
         </div>
       </div>
 
-      <!-- Categories Filter Tabs (Rendered dynamically by app.js) -->
-      <div id="category-tabs-container" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-14 sm:mb-16"></div>
-
-      <!-- Products Grid -->
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 lg:gap-10">
-        <!-- Rendered dynamically by app.js -->
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Section 3: Bảng Giá Chi Tiết Theo Menu Shop Gửi -->
-  <section id="price-table" class="py-20 lg:py-32 bg-[#FAF8F5]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-amber-900 bg-amber-100/80 px-4 py-1.5 rounded-full border border-amber-200/60">
-          <img src="assets/icons/price-tag.png" class="w-3.5 h-3.5 object-contain" alt="">
-          Bảng Giá Tiện Tra Cứu
-        </span>
-        <h2 class="font-serif-luxury text-3xl sm:text-5xl font-medium text-[#1E1612]">
-          Bảng Giá Bánh & Combo Tiết Kiệm
-        </h2>
-        <p class="text-stone-500 text-sm sm:text-base leading-relaxed">
-          Tổng hợp chi tiết từng món và từng mức số lượng theo menu niêm yết của tiệm M'Vie Cake.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-        
-        <!-- Cột 1: Gato Flan & Flan -->
-        <div class="card-3d bg-white rounded-[2.5rem] p-8 sm:p-9 shadow-[0_14px_36px_rgba(30,22,18,0.06)] border border-[#EAE3D9] flex flex-col justify-between hover:shadow-[0_24px_48px_rgba(30,22,18,0.12)] transition-all duration-300">
-          <div class="layer-3d-z1">
-            <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-[#F2ECE4]">
-              <div class="w-12 h-12 rounded-2xl bg-[#EEF7FD] flex items-center justify-center shrink-0 border border-[#9BC7E8]/30">
-                <img src="assets/icons/cake.png" class="w-6 h-6 object-contain" alt="Gato Flan">
-              </div>
-              <div>
-                <h3 class="font-serif-luxury font-bold text-lg text-[#1E1612]">Gato Flan & Flan</h3>
-                <p class="text-xs text-[#8C7A6B]">Món đặc trưng của tiệm</p>
-              </div>
-            </div>
-
-            <div class="space-y-5">
-              
-              <div>
-                <span class="text-xs font-bold text-[#3B6998] uppercase tracking-wider block mb-2.5">Size Nhỏ (1 cái)</span>
-                <ul class="text-xs sm:text-[13px] space-y-2.5 text-stone-600">
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Gato Flan Choco</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">30k</strong>
-                  </li>
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Gato Flan matcha</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">30k</strong>
-                  </li>
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Gato Flan full matcha</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">35k</strong>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <span class="text-xs font-bold text-[#3B6998] uppercase tracking-wider block mb-2.5">Size Lớn (Ổ sinh nhật/tiệc)</span>
-                <ul class="text-xs sm:text-[13px] space-y-2.5 text-stone-600">
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Gato Flan choco lớn</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">160k</strong>
-                  </li>
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Gato Flan matcha lớn</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">180k</strong>
-                  </li>
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Gato Flan full matcha lớn</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">200k</strong>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="pt-2">
-                <span class="text-xs font-bold text-amber-800 uppercase tracking-wider block mb-2.5">Bánh Flan Truyền Thống</span>
-                <div class="p-4 bg-[#FEFCE8] border border-amber-200/60 rounded-2xl flex justify-between items-center text-xs sm:text-[13px]">
-                  <span class="font-medium text-amber-950 flex items-center gap-2">
-                    <img src="assets/icons/jelly.png" class="w-4 h-4 object-contain" alt="">
-                    Set 10 Flan Béo Ngậy
-                  </span>
-                  <strong class="text-base text-amber-950 font-serif-luxury font-bold">85k</strong>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <div class="layer-3d-z2 pt-6">
-            <button 
-              onclick="renderProducts('gatoflan'); document.getElementById('menu-section').scrollIntoView({behavior: 'smooth'})"
-              class="w-full py-3.5 rounded-full bg-[#1E1612] hover:bg-[#3B6998] text-white text-xs uppercase tracking-wider font-bold transition-all text-center flex items-center justify-center gap-2 shadow-md hover:-translate-y-0.5"
-            >
-              <img src="assets/icons/cake.png" class="w-4 h-4 object-contain brightness-0 invert" alt="">
-              <span>Đặt Mua Gato Flan</span>
-            </button>
-          </div>
+      <form class="contact-form" id="contactForm" novalidate data-anim>
+        <div class="field">
+          <input id="cName" name="name" type="text" placeholder=" " required />
+          <label for="cName">Tên của bạn</label>
         </div>
-
-        <!-- Cột 2: Panna Cotta -->
-        <div class="card-3d bg-white rounded-[2.5rem] p-8 sm:p-9 shadow-[0_14px_36px_rgba(30,22,18,0.06)] border border-[#EAE3D9] flex flex-col justify-between hover:shadow-[0_24px_48px_rgba(30,22,18,0.12)] transition-all duration-300">
-          <div class="layer-3d-z1">
-            <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-[#F2ECE4]">
-              <div class="w-12 h-12 rounded-2xl bg-[#FFF1F2] flex items-center justify-center shrink-0 border border-rose-200/60">
-                <img src="assets/icons/dessert.png" class="w-6 h-6 object-contain" alt="Panna Cotta">
-              </div>
-              <div>
-                <h3 class="font-serif-luxury font-bold text-lg text-[#1E1612]">Panna Cotta</h3>
-                <p class="text-xs text-[#8C7A6B]">Hũ 50ml & Hũ 120ml</p>
-              </div>
-            </div>
-
-            <div class="space-y-5">
-              
-              <div>
-                <div class="flex justify-between items-center mb-2.5">
-                  <span class="text-xs font-bold text-[#3B6998] uppercase tracking-wider">Hũ 50ml</span>
-                  <span class="text-xs text-stone-500 font-semibold bg-stone-100 px-2 py-0.5 rounded-md">8k / hũ lẻ</span>
-                </div>
-                <div class="bg-[#FAF8F5] border border-[#E8DCC8]/60 rounded-2xl p-4 text-xs sm:text-[13px] space-y-2 text-stone-600">
-                  <div class="flex justify-between">
-                    <span>Combo 6 hũ 50ml:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury font-bold">45k</strong>
-                  </div>
-                  <div class="flex justify-between">
-                    <span>Combo 10 hũ 50ml:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury font-bold">75k</strong>
-                  </div>
-                  <div class="flex justify-between">
-                    <span>Combo 20 hũ 50ml:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury font-bold">150k</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between items-center mb-2.5">
-                  <span class="text-xs font-bold text-[#3B6998] uppercase tracking-wider">Hũ 120ml</span>
-                  <span class="text-xs text-stone-500 font-semibold bg-stone-100 px-2 py-0.5 rounded-md">12k / hũ lẻ</span>
-                </div>
-                <div class="bg-[#FAF8F5] border border-[#E8DCC8]/60 rounded-2xl p-4 text-xs sm:text-[13px] space-y-2 text-stone-600">
-                  <div class="flex justify-between">
-                    <span>Combo 6 hũ 120ml:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury font-bold">65k</strong>
-                  </div>
-                  <div class="flex justify-between">
-                    <span>Combo 10 hũ 120ml:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury font-bold">110k</strong>
-                  </div>
-                  <div class="flex justify-between">
-                    <span>Combo 20 hũ 120ml:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury font-bold">230k</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div class="text-[11px] text-stone-500 italic pt-1">
-                * Có các vị sốt hoa quả tươi mát: Dâu, Xoài, Kiwi, Việt Quất, Trà Xanh...
-              </div>
-
-            </div>
-          </div>
-
-          <div class="layer-3d-z2 pt-6">
-            <button 
-              onclick="renderProducts('pannacotta'); document.getElementById('menu-section').scrollIntoView({behavior: 'smooth'})"
-              class="w-full py-3.5 rounded-full bg-[#1E1612] hover:bg-[#3B6998] text-white text-xs uppercase tracking-wider font-bold transition-all text-center flex items-center justify-center gap-2 shadow-md hover:-translate-y-0.5"
-            >
-              <img src="assets/icons/dessert.png" class="w-4 h-4 object-contain brightness-0 invert" alt="">
-              <span>Đặt Mua Panna Cotta</span>
-            </button>
-          </div>
+        <div class="field">
+          <input id="cPhone" name="phone" type="tel" placeholder=" " required />
+          <label for="cPhone">Số điện thoại / Zalo</label>
         </div>
-
-        <!-- Cột 3: Cupcake & Bánh Sinh Nhật -->
-        <div class="card-3d bg-white rounded-[2.5rem] p-8 sm:p-9 shadow-[0_14px_36px_rgba(30,22,18,0.06)] border border-[#EAE3D9] flex flex-col justify-between hover:shadow-[0_24px_48px_rgba(30,22,18,0.12)] transition-all duration-300">
-          <div class="layer-3d-z1">
-            <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-[#F2ECE4]">
-              <div class="w-12 h-12 rounded-2xl bg-[#FEFCE8] flex items-center justify-center shrink-0 border border-amber-200/60">
-                <img src="assets/icons/cupcake.png" class="w-6 h-6 object-contain" alt="Cupcake">
-              </div>
-              <div>
-                <h3 class="font-serif-luxury font-bold text-lg text-[#1E1612]">Cupcake & Sinh Nhật</h3>
-                <p class="text-xs text-[#8C7A6B]">Tiệc sinh nhật & quà tặng</p>
-              </div>
-            </div>
-
-            <div class="space-y-5">
-              
-              <div>
-                <span class="text-xs font-bold text-[#3B6998] uppercase tracking-wider block mb-2.5">Set Cupcake Xinh Xắn</span>
-                <ul class="text-xs sm:text-[13px] space-y-2.5 text-stone-600">
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Set 4 cái:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">110k</strong>
-                  </li>
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Set 6 cái:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">165k</strong>
-                  </li>
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Set 9 cái:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">240k</strong>
-                  </li>
-                  <li class="flex justify-between py-1.5 border-b border-stone-100">
-                    <span>Set 12 cái:</span>
-                    <strong class="text-[#1E1612] font-serif-luxury text-sm">310k</strong>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="p-4 bg-rose-50/70 border border-rose-200/60 rounded-2xl space-y-2">
-                <span class="text-xs font-bold text-rose-900 flex items-center gap-2">
-                  <img src="assets/icons/birthday-cake.png" class="w-4 h-4 object-contain" alt="">
-                  Bánh Trang Trí Sinh Nhật
-                </span>
-                <p class="text-xs text-rose-800 leading-relaxed">
-                  Giá có thể thay đổi tùy theo mẫu trang trí và yêu cầu riêng của bạn.<br>
-                  <strong>⏰ Đặt trước 1-2 ngày</strong> để tiệm chuẩn bị chu đáo nhất!
-                </p>
-              </div>
-
-            </div>
-          </div>
-
-          <div class="layer-3d-z2 pt-6">
-            <a 
-              href="#custom-cake"
-              class="w-full py-3.5 rounded-full bg-[#3B6998] hover:bg-[#234974] text-white text-xs uppercase tracking-wider font-bold transition-all text-center block shadow-md hover:-translate-y-0.5"
-            >
-              Gửi Mẫu Bánh Muốn Làm →
-            </a>
-          </div>
+        <div class="field">
+          <select id="cTopic" name="topic">
+            <option>Đặt bánh sinh nhật theo mẫu</option>
+            <option>Đặt bánh tươi hàng ngày</option>
+            <option>Đặt combo tiệc trà / số lượng lớn</option>
+          </select>
+          <label for="cTopic" class="is-static">Nhu cầu đặt bánh</label>
         </div>
-
-      </div>
-
-  <!-- Section 4: Form Đặt Bánh Sinh Nhật Theo Yêu Cầu -->
-  <section id="custom-cake" class="py-20 lg:py-32 bg-white border-t border-stone-100 relative">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#3B6998] bg-[#EEF7FD] px-4 py-1.5 rounded-full border border-[#9BC7E8]/30 inline-block">
-          THIẾT KẾ THEO YÊU CẦU
-        </span>
-        <h2 class="font-serif-luxury text-3xl sm:text-5xl font-medium text-[#1E1612]">
-          Đặt Bánh Trang Trí Sinh Nhật
-        </h2>
-        <p class="text-stone-500 text-sm sm:text-base leading-relaxed">
-          Tiệm nhận làm bánh sinh nhật trang trí theo mẫu riêng (Ổ Gato Flan decor, Bento Cake, Cupcake tiệc...)
-        </p>
-      </div>
-
-      <div class="card-3d bg-[#FAF8F5] rounded-[2.5rem] p-8 sm:p-12 shadow-[0_16px_40px_rgba(30,22,18,0.06)] border border-[#E8DCC8]/80">
-        <form id="custom-cake-form" class="space-y-7 layer-3d-z1">
-          
-          <!-- Chọn loại bánh -->
-          <div>
-            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-3.5">
-              1. Bạn muốn đặt loại bánh nào?
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <label class="cursor-pointer">
-                <input type="radio" name="cake_type" value="Ổ Gato Flan Lớn Trang Trí Sinh Nhật" checked class="peer sr-only">
-                <div class="p-4 sm:p-5 rounded-2xl border-2 border-stone-200 text-center peer-checked:border-[#3B6998] peer-checked:bg-[#EEF7FD] bg-white transition-all shadow-xs">
-                  <img src="assets/icons/cake.png" class="w-9 h-9 mx-auto mb-2 object-contain" alt="Flan">
-                  <span class="font-serif-luxury font-bold text-sm block text-[#1E1612]">Ổ Gato Flan Lớn</span>
-                  <span class="text-[11px] text-stone-500 mt-0.5 block">Decor sinh nhật độc đáo</span>
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="cake_type" value="Set Cupcake Trang Trí Tiệc" class="peer sr-only">
-                <div class="p-4 sm:p-5 rounded-2xl border-2 border-stone-200 text-center peer-checked:border-[#3B6998] peer-checked:bg-[#EEF7FD] bg-white transition-all shadow-xs">
-                  <img src="assets/icons/cupcake.png" class="w-9 h-9 mx-auto mb-2 object-contain" alt="Cupcake">
-                  <span class="font-serif-luxury font-bold text-sm block text-[#1E1612]">Set Cupcake Sinh Nhật</span>
-                  <span class="text-[11px] text-stone-500 mt-0.5 block">Set 4, 6, 9, 12 cái</span>
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="cake_type" value="Bánh Kem Sinh Nhật Thiết Kế Riêng" class="peer sr-only">
-                <div class="p-4 sm:p-5 rounded-2xl border-2 border-stone-200 text-center peer-checked:border-[#3B6998] peer-checked:bg-[#EEF7FD] bg-white transition-all shadow-xs">
-                  <img src="assets/icons/birthday-cake.png" class="w-9 h-9 mx-auto mb-2 object-contain" alt="Birthday Cake">
-                  <span class="font-serif-luxury font-bold text-sm block text-[#1E1612]">Bánh Kem Custom</span>
-                  <span class="text-[11px] text-stone-500 mt-0.5 block">Làm theo ảnh mẫu gửi kèm</span>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- Vị bánh & Lời chúc -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label for="custom-flavor" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2.5">
-                2. Vị bánh mong muốn:
-              </label>
-              <select id="custom-flavor" class="w-full px-4 py-3.5 rounded-2xl border border-stone-200 text-sm font-medium focus:ring-2 focus:ring-[#3B6998] focus:outline-none bg-white shadow-xs">
-                <option value="Gato Flan Choco (Vị sô-cô-la béo mịn)">Gato Flan Choco</option>
-                <option value="Gato Flan Matcha (Trà xanh thanh mát)">Gato Flan Matcha</option>
-                <option value="Gato Flan Full Matcha (Đậm vị trà xanh)">Gato Flan Full Matcha</option>
-                <option value="Cupcake mix vị hoa kem">Cupcake mix vị hoa kem</option>
-                <option value="Vani bơ sữa truyền thống">Vani bơ sữa truyền thống</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="custom-text" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2.5">
-                3. Lời chúc ghi lên bánh:
-              </label>
-              <input 
-                type="text" 
-                id="custom-text" 
-                placeholder="VD: Happy Birthday My Love / Chúc mừng sinh nhật..." 
-                class="w-full px-4 py-3.5 rounded-2xl border border-stone-200 text-sm font-medium focus:ring-2 focus:ring-[#3B6998] focus:outline-none bg-white shadow-xs"
-              >
-            </div>
-          </div>
-
-          <!-- Thời gian & SĐT -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label for="custom-date" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2.5">
-                4. Ngày & Giờ Muốn Nhận (Vui lòng đặt trước 1-2 ngày):
-              </label>
-              <input 
-                type="datetime-local" 
-                id="custom-date" 
-                class="w-full px-4 py-3.5 rounded-2xl border border-stone-200 text-sm font-medium focus:ring-2 focus:ring-[#3B6998] focus:outline-none bg-white shadow-xs"
-              >
-            </div>
-
-            <div>
-              <label for="custom-contact" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2.5">
-                5. Số Điện Thoại / Zalo Của Bạn:
-              </label>
-              <input 
-                type="tel" 
-                id="custom-contact" 
-                required 
-                placeholder="Nhập SĐT để shop liên hệ tư vấn" 
-                class="w-full px-4 py-3.5 rounded-2xl border border-stone-200 text-sm font-medium focus:ring-2 focus:ring-[#3B6998] focus:outline-none bg-white shadow-xs"
-              >
-            </div>
-          </div>
-
-          <div>
-            <label for="custom-notes" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2.5">
-              6. Mô tả mẫu trang trí / link ảnh mong muốn:
-            </label>
-            <textarea 
-              id="custom-notes" 
-              rows="3" 
-              placeholder="Bạn có thể mô tả chi tiết hoa văn, màu sắc hoặc hình ảnh bạn muốn shop decor..."
-              class="w-full px-4 py-3.5 rounded-2xl border border-stone-200 text-sm font-medium focus:ring-2 focus:ring-[#3B6998] focus:outline-none bg-white shadow-xs"
-            ></textarea>
-          </div>
-
-          <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/80 text-xs text-amber-950 border border-amber-200/80 flex items-start gap-3">
-            <span class="text-base">ℹ️</span>
-            <span class="leading-relaxed">
-              <strong>Lưu ý:</strong> Giá bánh sinh nhật trang trí sẽ tùy thuộc vào độ chi tiết của mẫu. Sau khi bạn gửi form, thông tin sẽ được chuyển tiếp đến Fanpage M'Vie Cake để shop báo giá chuẩn xác nhất cho bạn nhé!
-            </span>
-          </div>
-
-          <div class="pt-2 flex justify-end layer-3d-z2">
-            <button 
-              type="submit" 
-              class="w-full sm:w-auto px-9 py-4 rounded-full bg-[#1E1612] hover:bg-[#3B6998] text-white font-bold text-xs uppercase tracking-widest shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5"
-            >
-              <span>Gửi Yêu Cầu Cho Tiệm M'Vie Cake</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-          </div>
-
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Section: Why M'Vie Cake? (Clean 4 Features Row with 3D Depth) -->
-  <section id="why-section" class="py-20 lg:py-32 bg-white border-b border-stone-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span id="about-badge-text" class="text-xs font-bold uppercase tracking-[0.2em] text-[#3B6998] bg-[#EEF7FD] px-4 py-1.5 rounded-full border border-[#9BC7E8]/30 mb-3 inline-block">
-        CAM KẾT CHẤT LƯỢNG
-      </span>
-      <h2 id="about-title-text" class="font-serif-luxury text-3xl sm:text-5xl font-medium text-[#1E1612] mb-4">
-        Vì Sao Bạn Sẽ Yêu Thích M’Vie Cake?
-      </h2>
-      <p id="about-desc-text" class="text-stone-500 text-sm sm:text-base max-w-2xl mx-auto mb-14 leading-relaxed">
-        Xuất phát từ niềm đam mê tạo nên những chiếc bánh ngọt lành cho những người thân yêu, M’Vie Cake luôn giữ trọn cam kết trong từng mẻ bánh.
-      </p>
-      
-      <!-- 4 Clean Columns (Rendered dynamically by app.js) -->
-      <div id="about-features-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"></div>
-    </div>
-  </section>
-
-  <!-- Section: Our Story / Gian Bếp M'Vie (Mirrors Scooply's "A Sweeter Tomorrow") -->
-  <section id="about" class="py-20 lg:py-32 bg-[#FAF8F5] border-b border-stone-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        
-        <!-- Left Bakery Photo -->
-        <div class="lg:col-span-6 relative">
-          <div class="card-3d rounded-[2.5rem] overflow-hidden aspect-[4/3] bg-stone-100 shadow-2xl border-4 border-white">
-            <img id="about-main-img" src="assets/baking-process.jpg" alt="Làm bánh tại M'Vie" class="w-full h-full object-cover layer-3d-z1">
-          </div>
-          
-          <!-- Cute Polaroid Sticker -->
-          <div class="absolute -bottom-8 -right-4 sm:right-6 polaroid-card -rotate-3 hidden sm:block z-20">
-            <div class="tape-sticker"></div>
-            <img src="assets/cake-rolls.jpg" class="w-36 h-28 object-cover rounded-md mb-2" alt="Bánh cuộn">
-            <p class="font-handwriting text-stone-700 text-base font-bold text-center">Homemade with love ♡</p>
-          </div>
+        <div class="field">
+          <textarea id="cMsg" name="message" rows="4" placeholder=" " required></textarea>
+          <label for="cMsg">Loại bánh, size, ngày nhận &amp; ghi chú...</label>
         </div>
-
-        <!-- Right Story Text -->
-        <div class="lg:col-span-6 space-y-6 lg:pl-6">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#3B6998] bg-[#EEF7FD] px-4 py-1.5 rounded-full border border-[#9BC7E8]/30 inline-block">
-            CÂU CHUYỆN GIAN BẾP
-          </span>
-          <h2 class="font-serif-luxury text-3xl sm:text-5xl font-medium text-[#1E1612] leading-tight">
-            Vị Ngọt Lành Từ Gian Bếp Nhỏ
-          </h2>
-          <p class="text-stone-600 text-sm sm:text-base leading-relaxed font-light">
-            M’Vie Cake bắt đầu từ gian bếp nhỏ ấm cúng với tình yêu dành cho những mẻ bánh nướng thơm lừng mỗi sáng. Chúng mình luôn tin rằng, một chiếc bánh ngon không cần quá nhiều đường ngọt gắt hay phụ gia tạo màu, mà là sự hòa quyện dịu dàng giữa lớp flan caramel béo mịn và cốt bông lan mềm tan.
-          </p>
-          <p class="text-stone-600 text-sm sm:text-base leading-relaxed font-light">
-            Tất cả các món tráng miệng tại tiệm đều được nướng tươi mới mỗi ngày và giao tận tay bạn trong túi giữ nhiệt mát lạnh.
-          </p>
-          <div class="pt-2">
-            <a 
-              href="#menu-section"
-              class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#1E1612] hover:bg-[#3B6998] text-white text-xs uppercase tracking-widest font-bold shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
-            >
-              <span>Xem Menu Món Bánh</span>
-              <span>→</span>
-            </a>
-          </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="btn btn--solid"><span>Gửi Yêu Cầu Qua Messenger</span></button>
+        <div class="form-success" id="formSuccess" hidden>
+          <h3>Đã sao chép lời nhắn!</h3>
+          <p>Nội dung đặt bánh đã được copy. Hãy dán vào khung chat Messenger M’Vie Cake để tiệm xác nhận ngay nhé!</p>
+          <a href="https://m.me/61589434797320" target="_blank" rel="noopener noreferrer" class="btn btn--solid"><span>Mở Messenger Ngay ↗</span></a>
         </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: Feedbacks & Reviews (Clean Boutique Style) -->
-  <section id="feedbacks" class="py-20 lg:py-32 bg-white border-b border-stone-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header with Google Reviews Trust Summary -->
-      <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
-        
-        <!-- Google Trust Badge -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white shadow-xs border border-stone-200">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-          <span class="text-xs font-bold text-stone-700">Google Maps Reviews</span>
-          <span class="text-stone-300">•</span>
-          <div class="flex items-center text-amber-500 font-bold text-xs gap-1">
-            <span>5.0</span>
-            <span>★★★★★</span>
-          </div>
-        </div>
-
-        <h2 class="font-serif-luxury text-3xl sm:text-5xl font-medium text-[#1E1612]">
-          Đánh Giá 5★ Từ Khách Hàng Trên Google Maps
-        </h2>
-        <p class="text-stone-500 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
-          Tổng hợp những trải nghiệm thực tế từ các khách hàng đã đặt bánh và ghé tiệm M’Vie Cake tại Thuận An, Bình Dương.
-        </p>
-
-        <!-- CTA Buttons to Google Maps -->
-        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <a 
-            href="https://maps.google.com/?cid=7208207137531774292" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 text-xs font-bold shadow-2xs hover:shadow-sm transition-all"
-          >
-            <svg class="w-4 h-4 text-[#4285F4]" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-            <span>Xem Trên Google Maps</span>
-            <span>↗</span>
-          </a>
-          <a 
-            href="https://maps.google.com/?cid=7208207137531774292" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#1E1612] hover:bg-[#3B6998] text-white text-xs font-bold shadow-xs hover:shadow-md transition-all"
-          >
-            <span>⭐ Viết Đánh Giá 5 Sao</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Feedbacks Grid (Rendered dynamically by app.js) -->
-      <div id="feedbacks-container" class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10"></div>
-
-    </div>
-  </section>
-
-  <!-- Section: Call To Action Banner ("Stay in the Loop" in Scooply) -->
-  <section class="py-12 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="card-3d rounded-[2.5rem] p-8 sm:p-12 bg-gradient-to-r from-[#EEF7FD] via-[#FEFCE8]/60 to-[#EEF7FD] border border-stone-200/80 shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
-        <div class="flex items-center gap-6 text-center md:text-left layer-3d-z1">
-          <div class="w-20 h-20 rounded-full overflow-hidden shadow-lg shrink-0 hidden sm:block border-2 border-white">
-            <img src="assets/gato-flan-choco.jpg" alt="Bánh tươi" class="w-full h-full object-cover">
-          </div>
-          <div>
-            <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#1E1612]">
-              Bạn Đã Sẵn Sàng Thưởng Thức Bánh Tươi Hôm Nay?
-            </h3>
-            <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
-              Nhắn tin Fanpage hoặc gọi hotline để đặt bánh và được tiệm tư vấn chu đáo nhất nhé!
-            </p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-3.5 shrink-0 layer-3d-z2">
-          <a 
-            href="https://m.me/61589434797320" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="px-7 py-3.5 rounded-full bg-[#1E1612] hover:bg-[#3B6998] text-white text-xs uppercase tracking-wider font-bold shadow-md hover:-translate-y-0.5 transition-all inline-flex items-center gap-2.5"
-          >
-            <img src="assets/icons/messenger.png" class="w-4 h-4 object-contain brightness-0 invert" alt="">
-            <span>Nhắn Tin Messenger</span>
-          </a>
-          <a 
-            href="tel:0909xxxxxx" 
-            class="store-hotline-text px-7 py-3.5 rounded-full bg-white hover:bg-stone-50 border border-stone-200 text-[#1E1612] text-xs uppercase tracking-wider font-bold shadow-xs hover:-translate-y-0.5 transition-all inline-flex items-center gap-2"
-          >
-            <img src="assets/icons/phone.png" class="w-4 h-4 object-contain" alt="">
-            <span>Hotline Tiệm</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 6: Official Google Map & Location Contact -->
-  <section id="map" class="py-20 lg:py-32 bg-[#FAF8F5] border-t border-stone-100 scroll-mt-24">
-    <div id="contact"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        
-        <div class="lg:col-span-6 space-y-6">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#3B6998] bg-[#EEF7FD] px-4 py-1.5 rounded-full border border-[#9BC7E8]/30 inline-block">
-            VỊ TRÍ & BẢN ĐỒ CHÍNH THỨC
-          </span>
-          <h2 class="font-serif-luxury text-3xl sm:text-5xl font-medium text-[#1E1612]">
-            Bản Đồ Đến Tiệm M’Vie Cake
-          </h2>
-          <p class="text-stone-600 text-sm sm:text-base leading-relaxed font-light">
-            M'Vie Cake tọa lạc tại An Thạnh 73, Thuận An, Bình Dương. Tiệm phục vụ khách lấy bánh trực tiếp và nhận giao hàng hỏa tốc mát lạnh tận nơi khu vực Thuận An, Dĩ An, Thủ Dầu Một & TP.HCM.
-          </p>
-
-          <div class="space-y-4">
-            
-            <div class="card-3d flex items-start gap-4 p-5 rounded-2xl bg-white border border-[#EAE3D9] shadow-xs hover:shadow-md transition-all">
-              <div class="w-12 h-12 rounded-2xl bg-[#EEF7FD] flex items-center justify-center shrink-0 border border-[#9BC7E8]/30 layer-3d-z1">
-                <img src="assets/icons/marker.png" class="w-5 h-5 object-contain" alt="Location">
-              </div>
-              <div class="layer-3d-z1">
-                <h4 class="font-bold text-[11px] uppercase tracking-wider text-stone-400">Địa Chỉ Tiệm</h4>
-                <p class="text-xs sm:text-sm font-bold text-[#1E1612] mt-1 store-address-text">An Thạnh 73, Thuận An, Bình Dương / TP. HCM</p>
-              </div>
-            </div>
-
-            <div class="card-3d flex items-start gap-4 p-5 rounded-2xl bg-white border border-[#EAE3D9] shadow-xs hover:shadow-md transition-all">
-              <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center shrink-0 border border-blue-200/50 layer-3d-z1">
-                <img src="assets/icons/facebook.png" class="w-5 h-5 object-contain" alt="Facebook">
-              </div>
-              <div class="layer-3d-z1">
-                <h4 class="font-bold text-[11px] uppercase tracking-wider text-stone-400">Fanpage Facebook Chính Thức</h4>
-                <a 
-                  href="https://www.facebook.com/profile.php?id=61589434797320" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  class="text-xs sm:text-sm text-[#3B6998] hover:underline font-bold block mt-1"
-                >
-                  facebook.com/profile.php?id=61589434797320 (M'Vie Cake)
-                </a>
-              </div>
-            </div>
-
-            <div class="card-3d flex items-start gap-4 p-5 rounded-2xl bg-white border border-[#EAE3D9] shadow-xs hover:shadow-md transition-all">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0 border border-amber-200/50 layer-3d-z1">
-                <img src="assets/icons/clock.png" class="w-5 h-5 object-contain" alt="Clock">
-              </div>
-              <div class="layer-3d-z1">
-                <h4 class="font-bold text-[11px] uppercase tracking-wider text-stone-400">Thời Gian Đặt Bánh</h4>
-                <p class="text-xs sm:text-sm font-bold text-[#1E1612] mt-1">Vui lòng đặt bánh trước 1-2 ngày để shop chuẩn bị chu đáo nhất</p>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="pt-2 flex flex-wrap gap-3">
-            <a 
-              href="https://m.me/61589434797320" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="px-8 py-4 rounded-full bg-[#1E1612] hover:bg-[#3B6998] text-white text-xs uppercase tracking-widest font-bold shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2.5 group"
-            >
-              <img src="assets/icons/messenger.png" class="w-4 h-4 object-contain group-hover:scale-110 transition-transform" alt="Messenger">
-              <span>Nhắn Tin Messenger Cho Tiệm</span>
-            </a>
-          </div>
-
-        </div>
-
-        <!-- Store Map / Official Location Embed -->
-        <div class="lg:col-span-6 flex flex-col space-y-4">
-          <div class="card-3d bg-white rounded-[2.25rem] p-6 sm:p-7 border border-[#EAE3D9] shadow-[0_12px_32px_rgba(45,35,30,0.06)] hover:shadow-2xl transition-all">
-            <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#F2ECE4]">
-              <div class="flex items-center gap-3.5">
-                <img src="assets/logo.jpg" alt="M'Vie" class="w-13 h-13 rounded-2xl object-cover border-2 border-[#9BC7E8]/40 shadow-xs">
-                <div>
-                  <h3 class="font-serif-luxury font-bold text-lg text-[#1E1612]">Vị Trí Tiệm M’Vie Cake</h3>
-                  <p class="text-xs text-stone-500 flex items-center gap-1.5 mt-0.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-                    <span>An Thạnh 73, Thuận An, Bình Dương</span>
-                  </p>
-                </div>
-              </div>
-              <a 
-                href="https://maps.google.com/?cid=7208207137531774292" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EEF7FD] hover:bg-[#9BC7E8] text-[#3B6998] hover:text-white text-xs font-bold transition-all border border-[#9BC7E8]/30 shadow-2xs"
-              >
-                <span>Chỉ đường</span>
-                <span>↗</span>
-              </a>
-            </div>
-
-            <!-- Official Google Maps Iframe -->
-            <div class="w-full h-80 sm:h-96 lg:h-[420px] rounded-2xl overflow-hidden shadow-inner border border-stone-200/90 relative">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2568.1132289326024!2d106.69651170981918!3d10.9481456260313!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d7005a9e705f%3A0x64087ad7c83fc554!2sM'Vie%20Cake!5e1!3m2!1svi!2s!4v1792040624750!5m2!1svi!2s" 
-                width="100%" 
-                height="100%" 
-                style="border:0;" 
-                allowfullscreen="" 
-                loading="lazy" 
-                referrerpolicy="strict-origin-when-cross-origin"
-                class="w-full h-full"
-                title="Bản đồ chỉ dẫn đến tiệm bánh M'Vie Cake Thuận An"
-              ></iframe>
-            </div>
-
-            <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-stone-600">
-              <div class="flex items-center gap-2">
-                <span class="text-amber-500 font-bold">📍</span>
-                <span>Nhận bánh trực tiếp hoặc giao hỏa tốc giữ lạnh Thuận An, Dĩ An & TP.HCM</span>
-              </div>
-              <a 
-                href="https://maps.google.com/?cid=7208207137531774292" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="text-[#3B6998] font-bold hover:underline shrink-0 flex items-center gap-1"
-              >
-                <span>Mở Google Maps</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-stone-100 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-        
-        <div class="md:col-span-2 space-y-4">
-          <div class="flex items-center gap-3">
-            <img src="assets/logo.jpg" alt="M'Vie" class="w-10 h-10 rounded-xl object-cover">
-            <span class="font-bold text-lg text-mvie-choco">M’Vie Cake</span>
-          </div>
-          <p class="text-xs text-stone-500 max-w-sm leading-relaxed">
-            Tiệm bánh homemade chuyên Gato Flan (Choco & Matcha), Panna Cotta hũ sốt trái cây tươi, Bánh Flan truyền thống, Cupcake và bánh trang trí sinh nhật theo yêu cầu.
-          </p>
-          <div class="text-xs text-stone-400">
-            📍 An Thạnh 73, Thuận An, Bình Dương / TP. HCM
-          </div>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-xs uppercase tracking-wider text-stone-700 mb-3">Menu & Bảng Giá</h4>
-          <ul class="space-y-2 text-xs text-stone-500 font-medium">
-            <li><a href="#menu-section" class="hover:text-mvie-blue">Gato Flan (Choco & Matcha)</a></li>
-            <li><a href="#menu-section" class="hover:text-mvie-blue">Panna Cotta Hũ 50ml & 120ml</a></li>
-            <li><a href="#menu-section" class="hover:text-mvie-blue">Bánh Flan Set 10 cái</a></li>
-            <li><a href="#menu-section" class="hover:text-mvie-blue">Set Cupcake Sinh Nhật</a></li>
-            <li><a href="#price-table" class="hover:text-mvie-blue">Bảng Giá Combo Tiết Kiệm</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-xs uppercase tracking-wider text-stone-700 mb-3">Kênh Mạng Xã Hội</h4>
-          <ul class="space-y-2 text-xs text-stone-500 font-medium">
-            <li>
-              <a href="https://www.facebook.com/profile.php?id=61589434797320" target="_blank" rel="noopener noreferrer" class="hover:text-mvie-blue flex items-center gap-1.5">
-                <span>Facebook M'Vie Cake</span>
-              </a>
-            </li>
-            <li><a href="https://m.me/61589434797320" target="_blank" rel="noopener noreferrer" class="hover:text-mvie-blue">Messenger Đặt Bánh</a></li>
-            <li><a href="#contact" class="hover:text-mvie-blue">Địa Chỉ An Thạnh 73</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="pt-8 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-4">
-        <div>
-          © 2026 M’Vie Cake. All rights reserved. Tiệm Bánh Tươi An Thạnh 73, Thuận An.
-        </div>
-        <div class="flex items-center gap-4">
-          <a href="admin.html" target="_blank" class="hover:text-stone-700 underline flex items-center gap-1.5 font-semibold text-stone-500">
-            <img src="assets/icons/settings.png" class="w-3.5 h-3.5 object-contain" alt="">
-            <span>Quản Trị & Sửa Menu</span>
-          </a>
-          <span class="text-stone-300">•</span>
-          <div class="flex items-center gap-1.5">
-            <span>Tiệm Bánh</span>
-            <span class="font-bold text-mvie-choco">M'Vie Cake</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </footer>
-
-  <!-- Floating Multi-Channel Action Dock (Luxury Speed-Dial) -->
-  <div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
-    <!-- Map Quick View Button -->
-    <a 
-      href="#map" 
-      class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-amber-600 shadow-xl hover:scale-110 hover:shadow-2xl transition-all flex items-center justify-center border border-amber-200/60 group relative"
-      title="Xem bản đồ tiệm bánh"
-      aria-label="Xem bản đồ tiệm bánh"
-    >
-      <img src="assets/icons/marker.png" class="w-5 h-5 object-contain group-hover:scale-110 transition-transform" alt="Bản đồ">
-      <span class="absolute right-full mr-2.5 px-2.5 py-1 rounded-lg bg-[#1E1612] text-white text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md hidden sm:block">
-        📍 Bản đồ chỉ đường
-      </span>
-    </a>
-
-    <!-- Hotline Call Button -->
-    <a 
-      href="tel:0909xxxxxx" 
-      class="store-hotline-link w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-emerald-600 shadow-xl hover:scale-110 hover:shadow-2xl transition-all flex items-center justify-center border border-emerald-100 group relative"
-      title="Gọi hotline tiệm bánh"
-      aria-label="Gọi hotline tiệm bánh"
-    >
-      <svg class="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-      <span class="absolute right-full mr-2.5 px-2.5 py-1 rounded-lg bg-[#1E1612] text-white text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md hidden sm:block">
-        Gọi hotline tiệm
-      </span>
-    </a>
-
-    <!-- Zalo Chat Button -->
-    <a 
-      href="https://zalo.me/0909xxxxxx" 
-      target="_blank" 
-      rel="noopener noreferrer"
-      class="store-zalo-link w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0068FF] text-white shadow-xl hover:scale-110 hover:shadow-2xl transition-all flex items-center justify-center group relative border border-white/20"
-      title="Chat qua Zalo"
-      aria-label="Chat qua Zalo"
-    >
-      <span class="font-black text-xs tracking-tighter">Zalo</span>
-      <span class="absolute right-full mr-2.5 px-2.5 py-1 rounded-lg bg-[#1E1612] text-white text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md hidden sm:block">
-        Tư vấn qua Zalo
-      </span>
-    </a>
-
-    <!-- Messenger Button -->
-    <a 
-      href="https://m.me/61589434797320" 
-      target="_blank" 
-      rel="noopener noreferrer"
-      class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-white text-white shadow-xl hover:scale-110 hover:shadow-2xl transition-all flex items-center justify-center group border border-[#9BC7E8]/40 relative"
-      title="Nhắn tin với tiệm bánh M'Vie qua Messenger"
-      aria-label="Nhắn tin Messenger"
-    >
-      <img src="assets/icons/messenger.png" class="w-6 h-6 sm:w-7 sm:h-7 object-contain group-hover:scale-110 transition-transform" alt="Messenger">
-      <span class="absolute right-full mr-2.5 px-2.5 py-1 rounded-lg bg-[#1E1612] text-white text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md hidden sm:block">
-        Chat Messenger
-      </span>
-    </a>
-
-    <!-- Cart Floating Button (Mobile & Desktop quick access) -->
-    <button 
-      id="cart-btn-floating"
-      onclick="toggleCart(true)"
-      class="relative w-12 h-12 sm:w-13 sm:h-13 p-2.5 rounded-full bg-[#1E1612] text-white shadow-2xl hover:bg-[#3B6998] hover:scale-110 transition-all flex items-center justify-center border border-white/20 group"
-      title="Xem giỏ hàng"
-      aria-label="Xem giỏ hàng"
-    >
-      <img src="assets/icons/shopping-bag.png" class="w-6 h-6 object-contain filter invert" alt="Giỏ hàng">
-      <span 
-        id="cart-badge-mobile" 
-        class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-md hidden"
-      >0</span>
-      <span class="absolute right-full mr-2.5 px-2.5 py-1 rounded-lg bg-[#1E1612] text-white text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md hidden sm:block">
-        Xem giỏ hàng
-      </span>
-    </button>
-  </div>
-
-  <!-- Cart Slide-Over Drawer -->
-  <div id="cart-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300" onclick="toggleCart(false)"></div>
-  <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    
-    <div class="p-5 border-b border-stone-100 flex items-center justify-between bg-mvie-cream">
-      <div class="flex items-center gap-2.5">
-        <img src="assets/icons/shopping-bag.png" class="w-6 h-6 object-contain" alt="Cart">
-        <h3 class="font-bold text-base text-mvie-choco">Giỏ Hàng M'Vie Cake</h3>
-      </div>
-      <button onclick="toggleCart(false)" class="p-2 text-stone-400 hover:text-stone-700 rounded-full hover:bg-stone-100">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
-
-    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
-      <!-- Injected by app.js -->
-    </div>
-
-    <div id="cart-footer" class="p-5 border-t border-stone-100 bg-stone-50 space-y-4 hidden">
-      <div class="flex items-center justify-between text-sm">
-        <span class="text-stone-500">Tạm tính:</span>
-        <span id="cart-total-price" class="font-bold text-lg text-mvie-choco">0đ</span>
-      </div>
-      <p class="text-[11px] text-stone-400 italic">
-        * Phí vận chuyển sẽ được tính dựa trên địa chỉ giao nhận tại Thuận An & TP.HCM.
-      </p>
-      <button 
-        onclick="openCheckout()"
-        class="w-full py-3.5 rounded-2xl bg-[#9BC7E8] hover:bg-[#82b9df] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
-      >
-        <span>Tiến Hành Đặt Hàng</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-      </button>
-    </div>
-
-  </div>
-
-  <!-- Quick View Modal -->
-  <div id="quickview-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden relative border border-stone-100 max-h-[90vh] overflow-y-auto">
-      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/80 hover:bg-white text-stone-500 hover:text-stone-800 flex items-center justify-center shadow-md">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-      <div id="quickview-content"></div>
-    </div>
-  </div>
-
-  <!-- Checkout Information Modal -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl p-6 sm:p-8 relative border border-stone-100 max-h-[90vh] overflow-y-auto">
-      <button onclick="closeCheckout()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-
-      <div class="flex items-center gap-3 mb-6">
-        <img src="assets/logo.jpg" alt="M'Vie" class="w-10 h-10 rounded-xl object-cover">
-        <div>
-          <h3 class="font-bold text-lg text-mvie-choco">Xác Nhận Đặt Bánh</h3>
-          <p class="text-xs text-stone-500">M'Vie Cake Thuận An</p>
-        </div>
-      </div>
-
-      <div class="bg-stone-50 rounded-2xl p-4 mb-6 border border-stone-100">
-        <h4 class="text-xs font-bold text-stone-600 uppercase tracking-wider mb-2">Tóm tắt đơn hàng:</h4>
-        <div id="checkout-items-summary" class="space-y-1 mb-3"></div>
-        <div class="flex justify-between items-center text-sm font-bold border-t border-stone-200 pt-2 text-mvie-choco">
-          <span>Tổng tiền:</span>
-          <span id="checkout-total-price" class="text-mvie-blue text-base">0đ</span>
-        </div>
-      </div>
-
-      <form onsubmit="submitOrder(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Họ & Tên người nhận *</label>
-          <input type="text" id="cust-name" required placeholder="VD: Thảo Vy" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-sm focus:ring-2 focus:ring-[#9BC7E8] focus:outline-none">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Số điện thoại nhận bánh *</label>
-          <input type="tel" id="cust-phone" required placeholder="VD: 0909 xxx xxx" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-sm focus:ring-2 focus:ring-[#9BC7E8] focus:outline-none">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Địa chỉ giao bánh (Thuận An / Bình Dương / TP.HCM) *</label>
-          <input type="text" id="cust-address" required placeholder="Số nhà, đường, phường, quận/huyện..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-sm focus:ring-2 focus:ring-[#9BC7E8] focus:outline-none">
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="block text-xs font-bold text-stone-700">Thời gian mong muốn nhận bánh</label>
-            <span class="text-[10px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md font-semibold">Nướng tươi theo hẹn</span>
-          </div>
-          <div class="flex gap-2 mb-2">
-            <button 
-              type="button" 
-              onclick="setDeliveryPreset('today')"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#EEF7FD] hover:bg-[#9BC7E8] text-[#3B6998] hover:text-white border border-[#9BC7E8]/30 transition-all"
-            >
-              ⚡ Giao gấp trong hôm nay
-            </button>
-            <button 
-              type="button" 
-              onclick="setDeliveryPreset('tomorrow')"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200 transition-all"
-            >
-              🎂 Đặt trước ngày mai
-            </button>
-          </div>
-          <input type="datetime-local" id="cust-date" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-sm focus:ring-2 focus:ring-[#9BC7E8] focus:outline-none">
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Ghi chú thêm cho tiệm</label>
-          <textarea id="cust-note" rows="2" placeholder="VD: Giao trước 17h, vị sốt dâu và xoài..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 text-sm focus:ring-2 focus:ring-[#9BC7E8] focus:outline-none"></textarea>
-        </div>
-
-        <button 
-          type="submit" 
-          class="w-full py-3.5 rounded-2xl bg-[#9BC7E8] hover:bg-[#82b9df] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 mt-4"
-        >
-          <span>Gửi Đơn Qua Messenger M'Vie Cake</span>
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.455 5.513 3.735 7.195V22l3.418-1.876c.905.251 1.865.385 2.847.385 5.523 0 10-4.145 10-9.251C22 6.145 17.523 2 12 2zm1.047 12.447l-2.607-2.78-5.088 2.78 5.6-5.945 2.673 2.78 5.022-2.78-5.6 5.945z"/></svg>
-        </button>
       </form>
     </div>
-  </div>
+  </section>
 
-  <!-- Order Success Notification Modal -->
-  <div id="order-success-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl p-6 sm:p-8 text-center border border-stone-100">
-      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
-        ✓
-      </div>
-      <h3 class="text-xl font-bold text-mvie-choco mb-1">Tạo Đơn Hàng Thành Công!</h3>
-      <p class="text-xs text-stone-500 mb-4">
-        Nội dung đơn hàng đã được sao chép tự động. Hãy dán (Paste) vào tin nhắn Messenger hoặc Fanpage M'Vie Cake để shop chuẩn bị bánh ngay cho bạn nhé!
-      </p>
-      
-      <textarea 
-        id="order-success-text" 
-        readonly 
-        rows="6" 
-        class="w-full p-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-700 mb-6 focus:outline-none"
-      ></textarea>
-
-      <div class="flex gap-3">
-        <a 
-          href="https://m.me/61589434797320" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          class="flex-1 py-3 rounded-2xl bg-[#0084FF] hover:bg-blue-600 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5"
-        >
-          <span>Mở Messenger M'Vie</span>
-        </a>
-        <button 
-          onclick="document.getElementById('order-success-modal').classList.add('hidden')"
-          class="px-5 py-3 rounded-2xl border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-50"
-        >
-          Đóng
-        </button>
-      </div>
+  <!-- ================= GIỎ HÀNG ================= -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart" id="cart" aria-label="Giỏ hàng">
+    <div class="cart__head">
+      <h2>Giỏ Hàng M’Vie</h2>
+      <button class="cart__close" id="cartClose" aria-label="Đóng">×</button>
     </div>
+    <ul class="cart__list" id="cartList"></ul>
+    <p class="cart__empty" id="cartEmpty">Giỏ hàng của bạn đang trống.<br />Hãy vào mục <strong>Đặt Bánh</strong> để chọn Gato Flan, Panna Cotta, Su Kem hoặc Bánh Sinh Nhật nhé!</p>
+    <div class="cart__foot">
+      <p class="cart__note">Bấm gửi đơn sẽ tự động copy chi tiết giỏ hàng &amp; mở Messenger M’Vie Cake để tiệm chốt giờ giao nhanh nhất.</p>
+      <div class="cart__total"><span>Tạm tính</span><strong id="cartTotal">0đ</strong></div>
+      <button class="btn btn--solid cart__checkout" id="checkoutBtn"><span>Gửi Đơn Qua Messenger</span></button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Liên kết nhanh góc phải dưới (chỉ hiện ở Home) -->
+  <div class="socials">
+    <a href="https://www.facebook.com/profile.php?id=61589434797320" target="_blank" rel="noopener noreferrer" aria-label="Facebook M'Vie Cake" title="Facebook M'Vie Cake">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.4V21h3.1z"/></svg>
+    </a>
+    <a href="https://m.me/61589434797320" target="_blank" rel="noopener noreferrer" aria-label="Messenger M'Vie Cake" title="Nhắn tin Messenger">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.14 2 11.26c0 2.91 1.45 5.51 3.74 7.2V22l3.42-1.88c.9.25 1.86.39 2.84.39 5.52 0 10-4.15 10-9.25S17.52 2 12 2zm1.05 12.45-2.61-2.78-5.09 2.78 5.6-5.95 2.67 2.78 5.02-2.78-5.59 5.95z"/></svg>
+    </a>
+    <a href="https://maps.google.com/?cid=7208207137531774292" target="_blank" rel="noopener noreferrer" aria-label="Google Maps M'Vie Cake" title="Chỉ đường Google Maps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6-5.6-6-10a6 6 0 1 1 12 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+    </a>
   </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container"></div>
-
-  <!-- Config & App JS -->
-  <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+  <script src="js/pages.js?v=5"></script>
 </body>
 </html>

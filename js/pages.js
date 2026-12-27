@@ -79,21 +79,21 @@
     })
     .join("");
 
-  // Lọc danh mục sản phẩm
+  // Lọc danh mục sản phẩm (chống kẹt animation khi bấm nhanh)
   $("#filters").addEventListener("click", (e) => {
     const btn = e.target.closest(".filter");
     if (!btn || btn.classList.contains("is-active")) return;
     $$(".filter").forEach((f) => f.classList.toggle("is-active", f === btn));
     const f = btn.dataset.filter;
     const cards = $$(".product");
-    gsap.to(cards, {
-      opacity: 0, y: 18, duration: 0.22, stagger: 0.015, ease: "power2.in",
-      onComplete: () => {
-        const shown = cards.filter((c) => f === "all" || c.dataset.type === f);
-        cards.forEach((c) => (c.style.display = shown.includes(c) ? "" : "none"));
-        gsap.fromTo(shown, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.045, ease: "expo.out", clearProps: "transform,opacity" });
-      },
+    gsap.killTweensOf(cards);
+    const shown = cards.filter((c) => f === "all" || c.dataset.type === f);
+    cards.forEach((c) => {
+      c.style.display = shown.includes(c) ? "" : "none";
+      c.style.opacity = "";
+      c.style.transform = "";
     });
+    gsap.fromTo(shown, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.03, ease: "power3.out", clearProps: "transform,opacity" });
   });
 
   // Chọn size / phân loại ngay trên thẻ bánh
@@ -292,11 +292,11 @@
     }, 5500);
   });
 
-  // ================= CHUYỂN TRANG CURTAIN =================
+  // ================= CHUYỂN TRANG CURTAIN (Chống kẹt khi bấm chuyển tab nhanh) =================
   const views = Object.fromEntries($$(".view").map((v) => [v.dataset.view, v]));
   const curtain = $("#curtain");
   let currentView = null;
-  let switching = false;
+  let pageTl = null;
 
   function setNav(name) {
     $$("[data-link]").forEach((a) => a.classList.toggle("is-active", a.dataset.link === name));
@@ -307,11 +307,13 @@
   function animateIn(name) {
     const v = views[name];
     if (name === "home") {
-      gsap.fromTo(".hero > section", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.95, stagger: 0.09, ease: "expo.out", clearProps: "transform,opacity" });
+      gsap.killTweensOf(".hero > section");
+      gsap.fromTo(".hero > section", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.07, ease: "power3.out", clearProps: "transform,opacity" });
       return;
     }
     const items = $$("[data-anim], .menu-cat, .product:not([style*='none'])", v);
-    gsap.fromTo(items, { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.045, ease: "expo.out", clearProps: "transform,opacity" });
+    gsap.killTweensOf(items);
+    gsap.fromTo(items, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.03, ease: "power3.out", clearProps: "transform,opacity" });
   }
 
   function swap(name) {
@@ -323,24 +325,28 @@
 
   function show(name, { instant = false } = {}) {
     if (!VIEWS.includes(name)) name = "home";
-    if (name === currentView || switching) return;
+    if (name === currentView) return;
     setNav(name);
     closeCart();
+    if (pageTl) {
+      pageTl.kill();
+      pageTl = null;
+      gsap.set(curtain, { scaleY: 0 });
+    }
     if (instant || currentView === null) {
       currentView = name;
       swap(name);
       if (name !== "home") animateIn(name);
       return;
     }
-    switching = true;
     currentView = name;
-    gsap.timeline({ onComplete: () => (switching = false) })
+    pageTl = gsap.timeline({ onComplete: () => (pageTl = null) })
       .set(curtain, { transformOrigin: "bottom" })
-      .to(curtain, { scaleY: 1, duration: 0.55, ease: "power4.inOut" })
+      .to(curtain, { scaleY: 1, duration: 0.36, ease: "power3.inOut" })
       .add(() => swap(name))
       .set(curtain, { transformOrigin: "top" })
-      .to(curtain, { scaleY: 0, duration: 0.65, ease: "power4.inOut" })
-      .add(() => animateIn(name), "-=0.4");
+      .to(curtain, { scaleY: 0, duration: 0.44, ease: "power3.inOut" })
+      .add(() => animateIn(name), "-=0.25");
   }
 
   const fromHash = () => (location.hash || "#home").slice(1);

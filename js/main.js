@@ -1,9 +1,9 @@
 // ============================================================================
-// M'Vie Cake — Hero Slider & GSAP Cinematic Animations (Baby Blue Pastel Edition)
+// M'Vie Cake — Hero Slider & GSAP Smooth Animations (Zero-Glitch Edition)
 // ============================================================================
 (() => {
   const cakes = window.HERO_CAKES;
-  const AUTOPLAY_MS = 6000;
+  const AUTOPLAY_MS = 6500;
 
   const $ = (s) => document.querySelector(s);
   const titleEl = $("#title");
@@ -15,12 +15,11 @@
   const progressBar = $("#progressBar");
 
   let current = 0;
-  let busy = true;
+  let slideTl = null;
   let currentCup = null;
   let currentParticles = [];
   let marqueeTween = null;
   let autoplay = null;
-  const mouse = { x: 0, y: 0 };
 
   const preload = (src) =>
     new Promise((res) => {
@@ -29,9 +28,9 @@
       i.src = src;
     });
 
-  // ---------- Crisp inline SVG pastry sparkles / petals (NO coffee beans!) ----------
+  // ---------- Crisp inline SVG pastry sparkles / petals ----------
   const PARTICLE_SVG = {
-    blue: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 3L23.5 16.5L37 20L23.5 23.5L20 37L16.5 23.5L3 20L16.5 16.5L20 3Z" fill="rgba(255,255,255,0.85)" stroke="rgba(37,80,116,0.22)" stroke-width="1"/></svg>`,
+    blue: `<svg viewBox="0 0 40 40" fill="none"><path d="M20 3L23.5 16.5L37 20L23.5 23.5L20 37L16.5 23.5L3 20L16.5 16.5L20 3Z" fill="rgba(255,255,255,0.85)" stroke="rgba(29,68,102,0.22)" stroke-width="1"/></svg>`,
     berry: `<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" fill="rgba(255,255,255,0.72)" stroke="rgba(155,199,232,0.55)" stroke-width="1.5"/><circle cx="15" cy="14" r="4" fill="rgba(255,255,255,0.95)"/></svg>`,
     matcha: `<svg viewBox="0 0 40 40" fill="none"><path d="M32 8C20 8 10 16 8 32C24 30 32 20 32 8Z" fill="rgba(130,174,116,0.45)" stroke="rgba(53,92,50,0.28)" stroke-width="1.2"/></svg>`,
     butter: `<svg viewBox="0 0 40 40" fill="none"><rect x="10" y="10" width="20" height="20" rx="6" transform="rotate(20 20 20)" fill="rgba(255,244,214,0.82)" stroke="rgba(184,120,56,0.28)" stroke-width="1.2"/></svg>`,
@@ -41,6 +40,7 @@
   cakes.forEach((d, i) => {
     const b = document.createElement("button");
     b.className = "thumb";
+    b.type = "button";
     b.setAttribute("role", "tab");
     b.setAttribute("aria-label", `${d.titleTop} ${d.titleBottom}`);
     b.innerHTML = `<img src="${d.image}" alt="${d.titleTop}">`;
@@ -49,17 +49,14 @@
   });
   const thumbs = [...thumbsEl.children];
 
-  // ---------- Helpers dựng chữ ----------
+  // ---------- Helpers ----------
   function renderTitle(d) {
     titleEl.innerHTML = `<span class="line"><span>${d.titleTop}</span></span><span class="line"><span>${d.titleBottom}</span></span>`;
     return titleEl.querySelectorAll(".line > span");
   }
   function renderDesc(d) {
-    descEl.innerHTML = d.desc
-      .split(" ")
-      .map((w) => `<span class="w">${w}</span>`)
-      .join(" ");
-    return descEl.querySelectorAll(".w");
+    descEl.textContent = d.desc;
+    return descEl;
   }
   function renderMarquee(d) {
     const text = d.marquee;
@@ -68,7 +65,7 @@
     gsap.set(marqueeTrack, { x: 0 });
     marqueeTween = gsap.to(marqueeTrack, {
       x: () => -marqueeTrack.scrollWidth / 2,
-      duration: 42,
+      duration: 46,
       ease: "none",
       repeat: -1,
     });
@@ -81,81 +78,68 @@
     return el;
   }
 
-  // ---------- Hạt ánh sáng / cánh lá pastel bay nhẹ ----------
+  // ---------- Subtle floating particles ----------
   const LAYOUT = [
-    { x: 5, y: 20, s: 28, depth: 0.85, r: -15 },
-    { x: 25, y: 12, s: 20, depth: 0.35, r: 20 },
-    { x: 35, y: 78, s: 24, depth: 0.5, r: 40 },
-    { x: 64, y: 22, s: 26, depth: 0.55, r: -10 },
-    { x: 88, y: 12, s: 32, depth: 0.85, r: 30 },
-    { x: 10, y: 84, s: 30, depth: 0.9, r: 15 },
-    { x: 78, y: 72, s: 22, depth: 0.4, r: 50 },
-    { x: 56, y: 88, s: 26, depth: 0.65, r: -35 },
+    { x: 5, y: 22, s: 24, depth: 0.8, r: -15 },
+    { x: 24, y: 12, s: 18, depth: 0.35, r: 20 },
+    { x: 66, y: 20, s: 22, depth: 0.55, r: -10 },
+    { x: 88, y: 14, s: 28, depth: 0.85, r: 30 },
+    { x: 9, y: 82, s: 26, depth: 0.9, r: 15 },
+    { x: 80, y: 74, s: 20, depth: 0.45, r: 45 },
   ];
   const LAYOUT_MOBILE = [
-    { x: 4, y: 42, s: 24, depth: 0.8, r: -15 },
-    { x: 86, y: 38, s: 24, depth: 0.8, r: 30 },
-    { x: 12, y: 66, s: 18, depth: 0.4, r: 20 },
-    { x: 80, y: 68, s: 20, depth: 0.5, r: 45 },
+    { x: 5, y: 42, s: 20, depth: 0.8, r: -15 },
+    { x: 86, y: 40, s: 20, depth: 0.8, r: 30 },
+    { x: 12, y: 68, s: 16, depth: 0.4, r: 20 },
+    { x: 82, y: 68, s: 18, depth: 0.5, r: 45 },
   ];
 
-  function spawnParticles(d, { instant = false } = {}) {
+  function clearParticlesNow() {
+    currentParticles.forEach((el) => {
+      el._float && el._float.kill();
+      gsap.killTweensOf(el);
+      el.remove();
+    });
+    currentParticles = [];
+  }
+
+  function spawnParticles(d) {
+    clearParticlesNow();
     const isMobile = window.innerWidth < 720;
     const svg = PARTICLE_SVG[d.particle] || PARTICLE_SVG.blue;
-    return (isMobile ? LAYOUT_MOBILE : LAYOUT).map((p, idx) => {
+    currentParticles = (isMobile ? LAYOUT_MOBILE : LAYOUT).map((p, idx) => {
       const el = document.createElement("div");
-      el.className = "particle" + (p.depth > 0.8 ? " is-front" : "");
+      el.className = "particle";
       el.style.width = p.s + "px";
       el.style.left = p.x + "vw";
       el.style.top = p.y + "vh";
-      el.style.opacity = (0.45 + p.depth * 0.45).toFixed(2);
       el.innerHTML = svg;
       el.dataset.depth = p.depth;
       particlesEl.appendChild(el);
 
       const inner = el.firstElementChild;
       gsap.set(inner, { rotation: p.r });
-      const float = gsap.to(inner, {
-        y: `+=${8 + p.depth * 12}`,
-        x: `+=${(idx % 2 ? -1 : 1) * (4 + p.depth * 5)}`,
-        rotation: p.r + (idx % 2 ? -16 : 16),
-        duration: 3.4 + (idx % 4) * 0.7,
+      el._float = gsap.to(inner, {
+        y: `+=${7 + p.depth * 10}`,
+        x: `+=${(idx % 2 ? -1 : 1) * (3 + p.depth * 4)}`,
+        rotation: p.r + (idx % 2 ? -12 : 12),
+        duration: 3.6 + (idx % 3) * 0.8,
         ease: "sine.inOut",
         yoyo: true,
         repeat: -1,
-        delay: idx * 0.15,
+        delay: idx * 0.12,
       });
-      el._float = float;
 
-      if (!instant) {
-        gsap.fromTo(
-          el,
-          { y: 60, opacity: 0, scale: 0.5 },
-          { y: 0, opacity: 0.45 + p.depth * 0.45, scale: 1, duration: 1.1, ease: "expo.out", delay: 0.15 + idx * 0.04 }
-        );
-      }
+      gsap.fromTo(
+        el,
+        { y: 24, opacity: 0, scale: 0.6 },
+        { y: 0, opacity: 0.42 + p.depth * 0.42, scale: 1, duration: 0.75, ease: "power3.out", delay: idx * 0.03 }
+      );
       return el;
     });
   }
 
-  function removeParticles(list) {
-    list.forEach((el, idx) => {
-      gsap.to(el, {
-        y: -70,
-        opacity: 0,
-        scale: 0.5,
-        duration: 0.7,
-        ease: "power2.in",
-        delay: idx * 0.02,
-        onComplete: () => {
-          el._float && el._float.kill();
-          el.remove();
-        },
-      });
-    });
-  }
-
-  // ---------- Chuyển dòng bánh ----------
+  // ---------- Active Theme ----------
   function setActive(i) {
     thumbs.forEach((t, k) => {
       t.classList.toggle("is-active", k === i);
@@ -166,53 +150,77 @@
     document.documentElement.style.setProperty("--accent", d.accent);
   }
 
+  // ---------- Chuyển slide mượt mà, KHÔNG kẹt / KHÔNG mờ chồng ----------
   function goTo(i, { fromAuto = false } = {}) {
-    if (busy || i === current) {
+    if (i === current) {
       if (!fromAuto) restartAutoplay();
       return;
     }
-    busy = true;
+
+    // Hủy animation cũ ngay nếu người dùng bấm nhanh liên tục
+    if (slideTl) {
+      slideTl.kill();
+      slideTl = null;
+    }
+    gsap.killTweensOf([titleEl, descEl, ".hero__actions", marqueeTrack, ...cupStage.children]);
+
     const dir = i > current || (current === cakes.length - 1 && i === 0) ? 1 : -1;
     const next = cakes[i];
     current = i;
     setActive(i);
     restartAutoplay();
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.inOut" }, onComplete: () => (busy = false) });
+    // Dọn sạch các cup cũ thừa nếu có
+    const existingCups = [...cupStage.children];
+    const oldCup = existingCups.pop() || null;
+    existingCups.forEach((c) => c.remove());
 
-    tl.to(titleEl.querySelectorAll(".line > span"), { yPercent: -110, opacity: 0, duration: 0.55, stagger: 0.07, ease: "power3.in" }, 0);
-    tl.to(descEl.querySelectorAll(".w"), { y: -10, opacity: 0, duration: 0.4, stagger: 0.005, ease: "power2.in" }, 0);
-    tl.to(".hero__actions", { opacity: 0, y: -8, duration: 0.35, ease: "power2.in" }, 0.08);
+    const tl = gsap.timeline();
+    slideTl = tl;
 
-    tl.to(marqueeTrack, { opacity: 0, duration: 0.5, ease: "power2.in" }, 0);
-    tl.add(() => renderMarquee(next), 0.55);
-    tl.fromTo(marqueeTrack, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.6);
+    // 1. Thoát mượt chữ + bánh cũ (0.0s -> 0.36s)
+    tl.to(titleEl.querySelectorAll(".line > span"), { yPercent: -105, opacity: 0, duration: 0.32, stagger: 0.04, ease: "power2.in" }, 0);
+    tl.to(descEl, { y: -10, opacity: 0, duration: 0.28, ease: "power2.in" }, 0);
+    tl.to(".hero__actions", { y: -8, opacity: 0, duration: 0.26, ease: "power2.in" }, 0.04);
+    tl.to(marqueeTrack, { opacity: 0, duration: 0.3, ease: "power2.in" }, 0);
 
-    const oldCup = currentCup;
     if (oldCup) {
-      tl.to(oldCup, { yPercent: -50 - 28 * dir, opacity: 0, scale: 0.88, rotation: -5 * dir, duration: 0.8, ease: "power3.in" }, 0.05);
-      tl.add(() => oldCup.remove());
+      tl.to(oldCup, { y: -36 * dir, opacity: 0, scale: 0.92, duration: 0.36, ease: "power2.in" }, 0);
+      tl.add(() => oldCup.remove(), 0.37);
     }
-    const newCup = makeCup(next);
-    currentCup = newCup;
-    gsap.set(newCup, { xPercent: -50, yPercent: -50, left: "50%", top: "50%" });
-    tl.fromTo(
-      newCup,
-      { yPercent: -50 + 42 * dir, opacity: 0, scale: 0.9, rotation: 6 * dir },
-      { yPercent: -50, opacity: 1, scale: 1, rotation: 0, duration: 1.2, ease: "expo.out" },
-      0.45
-    );
 
-    removeParticles(currentParticles);
-    tl.add(() => (currentParticles = spawnParticles(next)), 0.3);
-
+    // 2. Đổi nội dung & bánh mới vào sau khi bánh cũ đã thoát sạch (0.38s -> 1.05s)
     tl.add(() => {
+      renderMarquee(next);
       const lines = renderTitle(next);
-      const words = renderDesc(next);
-      gsap.fromTo(lines, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.09, ease: "expo.out" });
-      gsap.fromTo(words, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.008, ease: "power3.out", delay: 0.16 });
-      gsap.fromTo(".hero__actions", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: 0.28 });
-    }, 0.58);
+      renderDesc(next);
+      spawnParticles(next);
+
+      const newCup = makeCup(next);
+      currentCup = newCup;
+
+      gsap.fromTo(marqueeTrack, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" });
+      gsap.fromTo(
+        newCup,
+        { y: 40 * dir, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.85, ease: "expo.out", clearProps: "transform" }
+      );
+      gsap.fromTo(
+        lines,
+        { yPercent: 105, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.72, stagger: 0.07, ease: "expo.out", clearProps: "transform" }
+      );
+      gsap.fromTo(
+        descEl,
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, delay: 0.1, ease: "power3.out", clearProps: "transform" }
+      );
+      gsap.fromTo(
+        ".hero__actions",
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, delay: 0.18, ease: "power3.out", clearProps: "transform" }
+      );
+    }, 0.38);
   }
 
   // ---------- Autoplay + thanh tiến độ ----------
@@ -225,7 +233,7 @@
         scaleX: 1,
         duration: AUTOPLAY_MS / 1000,
         ease: "none",
-        onComplete: () => goTo((current + 1) % cakes.length, { fromAuto: true }),
+        onComplete: () => onHome() && goTo((current + 1) % cakes.length, { fromAuto: true }),
       }
     );
   }
@@ -236,52 +244,44 @@
     document.hidden || !onHome() ? autoplay.pause() : autoplay.resume();
   });
 
-  // ---------- Điều khiển phím, cuộn, vuốt ----------
+  // ---------- Điều khiển phím & vuốt ngang mobile ----------
   const onHome = () => (document.body.dataset.view || "home") === "home";
   const nextSlide = () => onHome() && goTo((current + 1) % cakes.length);
   const prevSlide = () => onHome() && goTo((current - 1 + cakes.length) % cakes.length);
+
   window.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") nextSlide();
-    if (e.key === "ArrowLeft" || e.key === "ArrowUp") prevSlide();
+    if (!onHome()) return;
+    if (e.key === "ArrowRight") nextSlide();
+    if (e.key === "ArrowLeft") prevSlide();
   });
-  let wheelLock = false;
-  window.addEventListener(
-    "wheel",
-    (e) => {
-      if (!onHome() || wheelLock || Math.abs(e.deltaY) < 25) return;
-      wheelLock = true;
-      e.deltaY > 0 ? nextSlide() : prevSlide();
-      setTimeout(() => (wheelLock = false), 1400);
-    },
-    { passive: true }
-  );
+
   let touchX = null;
-  window.addEventListener("touchstart", (e) => (touchX = e.touches[0].clientX), { passive: true });
+  let touchY = null;
+  window.addEventListener("touchstart", (e) => {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
   window.addEventListener("touchend", (e) => {
     if (touchX === null || !onHome()) return;
     const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) dx < 0 ? nextSlide() : prevSlide();
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      dx < 0 ? nextSlide() : prevSlide();
+    }
     touchX = null;
+    touchY = null;
   });
 
-  // ---------- Parallax mượt theo chuột ----------
+  // ---------- Parallax nhẹ chỉ chạy khi chuột di chuyển ở trang Home ----------
+  const cupX = gsap.quickTo(cupStage, "x", { duration: 0.9, ease: "power3.out" });
+  const cupY = gsap.quickTo(cupStage, "y", { duration: 0.9, ease: "power3.out" });
   window.addEventListener("mousemove", (e) => {
-    mouse.x = e.clientX / window.innerWidth - 0.5;
-    mouse.y = e.clientY / window.innerHeight - 0.5;
-  });
-  const cupX = gsap.quickTo(cupStage, "x", { duration: 1.2, ease: "power3.out" });
-  const cupRot = gsap.quickTo(cupStage, "rotation", { duration: 1.2, ease: "power3.out" });
-  const mqY = gsap.quickTo(".marquee", "y", { duration: 1.4, ease: "power3.out" });
-  gsap.ticker.add(() => {
-    cupX(mouse.x * 14);
-    cupRot(mouse.x * 1.8);
-    mqY(mouse.y * -12);
-    currentParticles.forEach((el) => {
-      const d = +el.dataset.depth;
-      const svg = el.firstElementChild;
-      if (svg) svg.style.translate = `${(-mouse.x * 46 * d).toFixed(1)}px ${(-mouse.y * 32 * d).toFixed(1)}px`;
-    });
-  });
+    if (!onHome()) return;
+    const mx = e.clientX / window.innerWidth - 0.5;
+    const my = e.clientY / window.innerHeight - 0.5;
+    cupX(mx * 12);
+    cupY(my * 8);
+  }, { passive: true });
 
   // ---------- Menu mobile ----------
   $("#burger").addEventListener("click", (e) => {
@@ -294,37 +294,32 @@
     resume: () => autoplay && autoplay.resume(),
   };
 
-  // ---------- Intro mở đầu nhanh & mượt ----------
+  // ---------- Intro mở đầu siêu mượt, không giật ----------
   async function init() {
     const d = cakes[0];
     setActive(0);
     renderMarquee(d);
     const lines = renderTitle(d);
-    const words = renderDesc(d);
+    renderDesc(d);
     currentCup = makeCup(d);
-    gsap.set(currentCup, { xPercent: -50, yPercent: -50, left: "50%", top: "50%" });
 
     await preload(d.image);
     Promise.all(cakes.slice(1).map((c) => preload(c.image)));
 
+    spawnParticles(d);
+
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.from(".bg", { opacity: 0, duration: 0.6, ease: "power2.out" }, 0)
-      .from(marqueeTrack, { opacity: 0, x: 120, duration: 1.1, ease: "power3.out" }, 0.05)
-      .from(currentCup, { yPercent: 14, opacity: 0, scale: 0.92, duration: 1.0 }, 0.08)
-      .from(".hero__eyebrow", { y: 10, opacity: 0, duration: 0.6 }, 0.14)
-      .from(lines, { yPercent: 105, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.18)
-      .from(words, { y: 10, opacity: 0, duration: 0.5, stagger: 0.006, ease: "power3.out" }, 0.3)
-      .from(".hero__actions", { y: 10, opacity: 0, duration: 0.65 }, 0.42)
-      .from(".tagline", { y: 12, opacity: 0, duration: 0.7 }, 0.25)
-      .from(".tagline-desc", { y: 12, opacity: 0, duration: 0.7 }, 0.32)
-      .from(".thumb", { y: 22, opacity: 0, duration: 0.7, stagger: 0.06, clearProps: "transform,opacity" }, 0.38)
-      .from(".progress, .socials a", { opacity: 0, duration: 0.6, stagger: 0.05 }, 0.55)
-      .add(() => (currentParticles = spawnParticles(d)), 0.18)
+    tl.fromTo(currentCup, { y: 24, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.9, clearProps: "transform" }, 0.05)
+      .fromTo(".hero__eyebrow", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, clearProps: "transform" }, 0.08)
+      .fromTo(lines, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.75, stagger: 0.08, clearProps: "transform" }, 0.12)
+      .fromTo(descEl, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, clearProps: "transform" }, 0.22)
+      .fromTo(".hero__actions", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, clearProps: "transform" }, 0.3)
+      .fromTo(".tagline, .tagline-desc", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.07, clearProps: "transform" }, 0.18)
+      .fromTo(".thumb", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.05, clearProps: "transform,opacity" }, 0.28)
       .add(() => {
-        busy = false;
         restartAutoplay();
         if (!onHome()) autoplay.pause();
-      }, 0.85);
+      }, 0.6);
   }
 
   init();

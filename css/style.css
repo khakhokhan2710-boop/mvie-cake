@@ -143,7 +143,7 @@ body[data-theme="bltm"] .bg__layer[data-bg="bltm"] { opacity: 1; }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; z-index: 5;
+  position: relative;
   height: 100vh; height: 100svh;
   display: grid;
   grid-template-columns: 1fr minmax(300px, 36vw) 1fr;
@@ -215,37 +215,37 @@ body[data-theme="bltm"] .bg__layer[data-bg="bltm"] { opacity: 1; }
 }
 .btn--ghost-link:hover { color: var(--text); border-color: var(--text); }
 
-/* Bánh ở trung tâm — đặt trên bệ sáng sứ tinh khiết để mix-blend-mode: multiply mượt 100% không viền */
+/* Bánh ở trung tâm — KHÔNG đặt z-index để mix-blend-mode: multiply hòa tan 100% nền trắng vào Baby Blue */
 .hero__center {
   position: relative;
   height: 100%;
   display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
 }
 .cup-glow {
   position: absolute; left: 50%; top: 52%;
   width: 96%; aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 50%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.25) 50%, transparent 72%);
   pointer-events: none;
 }
 .cup-stage {
   position: relative;
   width: 100%; height: 64vh;
   display: flex; align-items: center; justify-content: center;
+  mix-blend-mode: multiply;
 }
 .cup {
   position: absolute; left: 50%; top: 50%;
   width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
   transform: translate(-50%, -50%);
-  will-change: transform, opacity;
 }
 .cup img {
-  max-height: 86%; max-width: 92%;
+  max-height: 84%; max-width: 90%;
   width: auto; height: auto;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
 /* Cột phải */
@@ -335,12 +335,12 @@ body[data-theme="bltm"] .bg__layer[data-bg="bltm"] { opacity: 1; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .hero { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; padding-top: 104px; }
+  .hero { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; padding-top: 96px; gap: 18px 24px; }
   .hero__left { grid-column: 1; grid-row: 1; padding-top: 0; }
   .hero__right { grid-column: 2; grid-row: 1; padding-top: 0; }
-  .hero__center { grid-column: 1 / -1; grid-row: 2; height: 100%; }
-  .cup-stage { height: 100%; max-height: 46vh; }
-  .marquee { top: auto; bottom: 28vh; }
+  .hero__center { grid-column: 1 / -1; grid-row: 2; height: 100%; padding-top: 12px; }
+  .cup-stage { height: 100%; max-height: 44vh; }
+  .marquee { top: auto; bottom: 26vh; }
 }
 @media (max-width: 720px) {
   body { overflow: hidden; }

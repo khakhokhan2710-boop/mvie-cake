@@ -248,7 +248,6 @@ body:not([data-view="home"]) .header {
   position: relative;
   width: 100%; height: 60vh;
   display: flex; align-items: center; justify-content: center;
-  mix-blend-mode: multiply;
 }
 .cup {
   position: absolute;
@@ -259,6 +258,7 @@ body:not([data-view="home"]) .header {
   max-height: 82%; max-width: 90%;
   width: auto; height: auto;
   object-fit: contain;
+  filter: drop-shadow(0 28px 34px rgba(29, 68, 102, 0.22));
 }
 
 /* Cột phải */
@@ -298,7 +298,7 @@ body:not([data-view="home"]) .header {
   max-height: 84%; max-width: 88%;
   width: auto; height: auto;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  filter: drop-shadow(0 6px 12px rgba(29, 68, 102, 0.16));
   transition: transform 0.5s var(--ease);
 }
 .thumb:hover { transform: translateY(-3px); border-color: rgba(29, 68, 102, 0.45); background: #ffffff; }
